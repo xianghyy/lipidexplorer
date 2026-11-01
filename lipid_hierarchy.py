@@ -113,13 +113,13 @@ def resolve_candidate_nomenclature(
     is_block_grade = orig_grade in ('Grade A', 'A', 'Grade B', 'B')
 
     # Reconstruct multi-chains (Diacyl, MLCL, CL, TG) from verified chain fragments if only sum was given
-    DIACYL_CLASSES = {'PC', 'PE', 'PG', 'PS', 'PI', 'PA', 'LBPA', 'BMP', 'DG', 'MGDG', 'DGDG', 'SQDG'}
+    DIACYL_CLASSES = {'PC', 'PE', 'PG', 'PS', 'PI', 'PA', 'LBPA', 'BMP', 'DG', 'MGDG', 'DGDG', 'SQDG', 'LNAPE', 'LNAPS'}
     is_diacyl_candidate = ck in DIACYL_CLASSES or any(ck.startswith(c) for c in DIACYL_CLASSES)
     
     # Determine target number of acyl chains
     if ck in ('MLCL', 'LCL'):
         target_chains = 3
-    elif ck in ('CL',):
+    elif ck in ('CL', 'LipidA'):
         target_chains = 4
     elif ck in ('TG', 'EtherTG', 'OxTG', 'ADGGA') or ck.endswith('TG'):
         target_chains = 3
@@ -251,8 +251,8 @@ def resolve_candidate_nomenclature(
     # -------------------------------------------------------------------------
     is_lyso = (
         ck.startswith('L') or ck in LYSO_BACKBONE_DELTA_NEG
-    ) and ck not in ('LBPA', 'BMP', 'LNAPE')
-    is_single = ((num_chains == 1 and not is_diacyl_candidate) or is_lyso or ck in ('FA', 'OxFA', 'CAR', 'MG', 'MAG', 'CE'))
+    ) and ck not in ('LBPA', 'BMP', 'LNAPE', 'LNAPS', 'LipidA')
+    is_single = ((num_chains == 1 and not is_diacyl_candidate) or is_lyso or ck in ('FA', 'OxFA', 'CAR', 'MG', 'MAG', 'CE')) and ck not in ('LBPA', 'BMP', 'LNAPE', 'LNAPS', 'LipidA')
     
     if is_single:
         single_chain_str = chains_expected[0] if chains_expected else f"{total_c}:{total_db}"
@@ -283,16 +283,16 @@ def resolve_candidate_nomenclature(
         }
 
     # -------------------------------------------------------------------------
-    # Family 4: Cardiolipin & 4-Chain Lipids (CL, 4 chains)
+    # Family 4: Cardiolipin & 4-Chain Lipids (CL, LipidA, 4 chains)
     # -------------------------------------------------------------------------
-    if ck == 'CL' or num_chains == 4:
+    if ck in ('CL', 'LipidA') or num_chains == 4:
         cl_chains_confirmed = (len(verified_chain_keys) >= 2 or (is_block_grade and len(verified_chain_keys) >= 1))
         if cl_chains_confirmed and chains_expected:
             id_level = "MolecularSpeciesLevel"
-            reported_name = f"CL({'_'.join(chains_expected)})"
+            reported_name = f"{ck}({'_'.join(chains_expected)})"
         else:
             id_level = "SpeciesLevel"
-            reported_name = f"CL({prefix_tag}{total_c}:{total_db}{mod_tag})"
+            reported_name = f"{ck}({prefix_tag}{total_c}:{total_db}{mod_tag})"
             
         return reported_name, id_level, grade, {
             'total_c': total_c, 'total_db': total_db, 'verified_chains': list(verified_chain_keys),
