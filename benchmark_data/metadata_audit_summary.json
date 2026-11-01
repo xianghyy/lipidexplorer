@@ -1,0 +1,303 @@
+{
+  "title": "LipidExplorer 150,000 Metadata Index Audit & Quality Summary",
+  "audit_summary_version": "1.0",
+  "total_indexed_records": 150000,
+  "source_dataset_distribution": {
+    "MoNA": 67830,
+    "LipidSearch": 44948,
+    "MS2Lipid": 35779,
+    "lipidmaps": 1443
+  },
+  "instrument_distribution": {
+    "Unspecified / Hybrid": 138109,
+    "in-silico QTOF": 10444,
+    "Waters Xevo TQ-XS Triple Quadrupole": 301,
+    "Thermo Scientific Orbitrap Exploris 240": 293,
+    "Sciex 6500+/QTrap": 202,
+    "Sciex 5500, QqQ": 201,
+    "Thermo QExactive HF": 195,
+    "Thermo Fisher Orbitrap ID-X Tribrid": 117,
+    "Thermo Scientific Q Exactive Focus Orbitrap LC-MS/MS System": 71,
+    "SCIEX QTRAP 6500 LC-MS/MS System": 44,
+    "Q Exactive Plus": 19
+  },
+  "resolution_distribution": {
+    "unknown": 80723,
+    "theoretical": 67830,
+    "low_resolution_supported": 748,
+    "high_resolution_supported": 695
+  },
+  "instrument_by_resolution": {
+    "Q Exactive Plus": {
+      "high_resolution_supported": 19
+    },
+    "SCIEX QTRAP 6500 LC-MS/MS System": {
+      "low_resolution_supported": 44
+    },
+    "Sciex 5500, QqQ": {
+      "low_resolution_supported": 201
+    },
+    "Sciex 6500+/QTrap": {
+      "low_resolution_supported": 202
+    },
+    "Thermo Fisher Orbitrap ID-X Tribrid": {
+      "high_resolution_supported": 117
+    },
+    "Thermo QExactive HF": {
+      "high_resolution_supported": 195
+    },
+    "Thermo Scientific Orbitrap Exploris 240": {
+      "high_resolution_supported": 293
+    },
+    "Thermo Scientific Q Exactive Focus Orbitrap LC-MS/MS System": {
+      "high_resolution_supported": 71
+    },
+    "Unspecified / Hybrid": {
+      "unknown": 80723,
+      "theoretical": 57386,
+      "Unknown": 4
+    },
+    "Waters Xevo TQ-XS Triple Quadrupole": {
+      "low_resolution_supported": 301
+    },
+    "in-silico QTOF": {
+      "theoretical": 10444
+    }
+  },
+  "missing_rate_analysis": {
+    "collision_energy_CE": {
+      "total_evaluated": 150000,
+      "missing_count": 138113,
+      "valid_count": 11887,
+      "missing_rate_percent": 92.08,
+      "valid_rate_percent": 7.92
+    },
+    "retention_time_RT": {
+      "total_evaluated": 150000,
+      "missing_count": 0,
+      "valid_count": 150000,
+      "missing_rate_percent": 0.0,
+      "valid_rate_percent": 100.0
+    },
+    "adduct": {
+      "total_evaluated": 150000,
+      "missing_count": 18700,
+      "valid_count": 131300,
+      "missing_rate_percent": 12.47,
+      "valid_rate_percent": 87.53
+    },
+    "polarity": {
+      "total_evaluated": 150000,
+      "missing_count": 4,
+      "valid_count": 149996,
+      "missing_rate_percent": 0.0,
+      "valid_rate_percent": 100.0
+    }
+  },
+  "lipid_category_stats": {
+    "total_unique_classes": 78,
+    "total_unique_subclasses": 222,
+    "all_classes_distribution": {
+      "TG": 44228,
+      "PC": 19963,
+      "Unknown": 18700,
+      "FA": 10103,
+      "PE": 9800,
+      "DG": 5377,
+      "PFAA": 3552,
+      "Cer": 3407,
+      "CL": 3332,
+      "PI": 2976,
+      "LPC": 2791,
+      "PS": 2640,
+      "PG": 2210,
+      "MG": 1869,
+      "HexCer": 1760,
+      "CE": 1646,
+      "LPE": 1628,
+      "WE": 1393,
+      "OxFA": 1337,
+      "SPB": 1283,
+      "NAGly": 1071,
+      "CAR": 835,
+      "LBPA": 822,
+      "FAHFA": 740,
+      "NAGlySer": 572,
+      "ADGGA": 457,
+      "PA": 434,
+      "SMGDG": 396,
+      "SM": 351,
+      "NAOrn": 346,
+      "DGCC": 340,
+      "NAE": 334,
+      "LPI": 310,
+      "PMe": 302,
+      "PEth": 268,
+      "SQDG": 237,
+      "LPG": 201,
+      "DGGA": 181,
+      "MGDG": 169,
+      "LPS": 163,
+      "Hex2Cer": 158,
+      "DAP": 147,
+      "DLCL": 133,
+      "SSulfate": 125,
+      "SHexCer": 120,
+      "DG[D5]": 109,
+      "CoQ": 102,
+      "CerPE": 76,
+      "DGMG": 66,
+      "PIP3": 42,
+      "DGDG": 42,
+      "BisMePA": 38,
+      "BiotinylPE": 38,
+      "LPA": 36,
+      "PIP": 35,
+      "MGMG": 35,
+      "MLCL": 20,
+      "MePC": 20,
+      "LSM": 19,
+      "BisMePS": 18,
+      "CerP": 16,
+      "IPC": 12,
+      "LPMe": 11,
+      "VAE": 8,
+      "SL": 7,
+      "CPA": 6,
+      "OxPC": 6,
+      "BisMePG": 6,
+      "PIP2": 5,
+      "LPEth": 4,
+      "BisMeLPA": 4,
+      "CerPG": 4,
+      "OxPE": 2,
+      "TG[D5]": 2,
+      "CE[D7]": 1,
+      "SPBP": 1,
+      "LPIP3": 1,
+      "SQMG": 1
+    },
+    "top_30_subclasses_distribution": {
+      "triacyl": 39243,
+      "diacyl": 29149,
+      "Unknown": 18700,
+      "alkyl-acyl": 14101,
+      "monoacyl": 5933,
+      "Straight chain fatty acids": 5380,
+      "Unsaturated fatty acids": 4723,
+      "Primary amides": 3552,
+      "diacyl-diacyl": 3157,
+      "aldehyde": 3081,
+      "acylsphingosines": 2413,
+      "carboxylic": 2218,
+      "alkenyl-acyl": 1739,
+      "sterolEsters": 1646,
+      "Wax monoesters": 1393,
+      "Ceramide monosaccharides": 1324,
+      "FAHFA glycines": 1071,
+      "Sphinganine": 1024,
+      "monoalkyl": 952,
+      "Fatty acyl carnitines": 835,
+      "Monoacylglycerophosphomonoradylglycerols": 822,
+      "hydroxy fatty acid esters": 740,
+      "FAHFA glycylserines": 572,
+      "acylsphingosines_alpha_hydroxy": 403,
+      "EtherSMGDG": 396,
+      "Ornithine lipids": 346,
+      "t-Ceramide monosaccharides": 340,
+      "N-acyl ethanolamines": 334,
+      "phytoceramides": 282,
+      "dihydrosphingomyelins": 282
+    }
+  },
+  "uniqueness_and_redundancy": {
+    "total_records": 150000,
+    "unique_spectrum_uids": 150000,
+    "unique_exact_spectrum_hashes": 126399,
+    "unique_annotated_lipids": 60256,
+    "duplicate_exact_hash_records": 23601,
+    "duplicate_exact_hash_rate_percent": 15.73
+  },
+  "run_batch_sample_counts": {
+    "total_distinct_run_batches": 98533,
+    "top_50_run_batches_sample_counts": {
+      "Batch_117_1655": 1644,
+      "Batch_97_1495": 1494,
+      "Batch_01_001": 1443,
+      "Batch_96_1128": 1124,
+      "Batch_95_1107": 1102,
+      "Batch_94_1094": 1093,
+      "Batch_88_1078": 1076,
+      "Batch_91_1068": 1065,
+      "Batch_106_1057": 1056,
+      "Batch_37_2893": 1012,
+      "Batch_108_1005": 1003,
+      "Batch_107_982": 978,
+      "Batch_93_962": 961,
+      "Batch_113_897": 892,
+      "Batch_89_890": 889,
+      "Batch_116_882": 872,
+      "Batch_92_852": 850,
+      "Batch_90_823": 822,
+      "Batch_111_800": 800,
+      "Batch_109_777": 775,
+      "Batch_110_777": 774,
+      "Batch_108_630": 627,
+      "Batch_112_559": 558,
+      "Batch_68_452": 452,
+      "Batch_67_356": 356,
+      "Batch_122_341": 341,
+      "Batch_116_322": 322,
+      "Batch_124_307": 307,
+      "Batch_117_305": 304,
+      "Batch_119_295": 295,
+      "Batch_110_290": 289,
+      "Batch_123_287": 287,
+      "Batch_118_286": 286,
+      "Batch_120_277": 277,
+      "Batch_109_276": 276,
+      "Batch_62_267": 267,
+      "Batch_75_263": 263,
+      "Batch_111_262": 262,
+      "Batch_112_261": 261,
+      "Batch_65_252": 251,
+      "Batch_125_252": 251,
+      "Batch_44_247": 247,
+      "Batch_76_245": 245,
+      "Batch_63_244": 244,
+      "Batch_86_238": 238,
+      "Batch_103_238": 237,
+      "Batch_46_237": 237,
+      "Batch_99_235": 235,
+      "Batch_105_234": 234,
+      "Batch_74_233": 233
+    }
+  },
+  "cross_dataset_duplicate_overlap": {
+    "description": "Cross-dataset comparison across exact SHA256 peak hash, near-spectrum hash, and annotated lipid IDs",
+    "exact_hash_overlap": {
+      "LipidSearch vs MS2Lipid": 0,
+      "LipidSearch vs MoNA": 0,
+      "LipidSearch vs lipidmaps": 0,
+      "MS2Lipid vs MoNA": 0,
+      "MS2Lipid vs lipidmaps": 0,
+      "MoNA vs lipidmaps": 0
+    },
+    "near_hash_overlap": {
+      "LipidSearch vs MS2Lipid": 1,
+      "LipidSearch vs MoNA": 0,
+      "LipidSearch vs lipidmaps": 0,
+      "MS2Lipid vs MoNA": 2,
+      "MS2Lipid vs lipidmaps": 0,
+      "MoNA vs lipidmaps": 0
+    },
+    "lipid_species_overlap": {
+      "LipidSearch vs MS2Lipid": 751,
+      "LipidSearch vs MoNA": 489,
+      "LipidSearch vs lipidmaps": 3,
+      "MS2Lipid vs MoNA": 667,
+      "MS2Lipid vs lipidmaps": 3,
+      "MoNA vs lipidmaps": 0
+    }
+  }
+}

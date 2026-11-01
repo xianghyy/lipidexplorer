@@ -8,6 +8,7 @@ This directory provides the benchmark evaluation dataset, stratified JSON sample
 
 ```text
 benchmark_data/
+├── metadata_audit_summary.json        # Comprehensive quality & statistics audit for the 150k dataset
 ├── metadata_index_150k.parquet        # Complete 150,000-record metadata index (fast query)
 ├── metadata_index_150k.tsv.gz         # Gzipped TSV metadata index (text/universal format)
 ├── samples/                           # Stratified samples (2,000 files total, 500 per grade)
@@ -25,8 +26,14 @@ benchmark_data/
 
 ## 2. Deliverables Summary
 
-### (1) 150,000-Record Metadata Index Table
-- **Files**: `metadata_index_150k.parquet` (13.87 MB) and `metadata_index_150k.tsv.gz` (9.33 MB).
+### (1) 150,000-Record Metadata Index Table & Audit Summary
+- **Audit File**: `metadata_audit_summary.json` provides an aggregate quality audit across all 150k entries:
+  - **Dataset Sources**: MoNA (67,830), LipidSearch (44,948), MS2Lipid (35,779), lipidmaps (1,443).
+  - **Missing Rates**: RT (0.0%), Polarity (0.0%), Adduct (12.47%), CE (92.08% — unpopulated in public batch runs, explicitly given in dedicated challenge subsets).
+  - **Lipid Categories**: 78 unique classes (TG: 44,228, PC: 19,963, FA: 10,103, PE: 9,800, etc.) and 222 subclasses.
+  - **Uniqueness**: 150,000 unique spectrum UIDs, 126,399 unique exact spectrum hashes, 60,256 unique annotated lipid species.
+  - **Cross-Source Overlap**: Independent acquisitions retain 0 raw bitwise exact hash overlap, with 751 shared molecular species between LipidSearch and MS2Lipid.
+- **Index Files**: `metadata_index_150k.parquet` (14 MB) and `metadata_index_150k.tsv.gz` (9 MB).
 - **Contents**: 150,000 records, comprising all 82,170 real experimental runs (`LipidSearch`, `MS2Lipid`, `lipidmaps`) and 67,830 evaluation benchmark spectra.
 - **Traceability Fields**:
   - `spectrum_uid`: Unique spectrum identifier.
