@@ -1,0 +1,82 @@
+{
+  "source_file": "100_200_start_115__FA(28:7)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "FA(28:7)-H",
+    "lipid_id": "FA(28:7)-H",
+    "subclass_name": "Unsaturated fatty acids",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "FA(28:7)-H"
+  },
+  "input": {
+    "precursor_mz": 409.31155572355294,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 10.446481221607721,
+    "area": 1314611.0033020978,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 2,
+    "base_peak_mz": 409.31138500759977,
+    "base_peak_intensity": 1913988.7673324505,
+    "peaks": [
+      [
+        229.277045,
+        22054.94
+      ],
+      [
+        409.311385,
+        1913988.77
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "FA",
+      "name": "FA(28:7)",
+      "class_keyID": "FA(28:7)",
+      "formula": "C28 H42 O2",
+      "subclass_key": "Unsaturated fatty acids",
+      "subclass_name": "Unsaturated fatty acids",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.9886082419793044,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 409.3112041404791,
+      "precursor_ppm_error": 0.8589627410147079,
+      "intensity_score": 0.994287806411858,
+      "total_score": 0.5002357704415281,
+      "final_score": 0.48568819724243173,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 1,
+            "theoretical_mz": 409.3112041404791,
+            "observed_mz": 409.31138500759977,
+            "ppm_error": 0.4418816754395812,
+            "intensity": 1913988.7673324505
+          }
+        ]
+      },
+      "csa_key": [
+        "FA",
+        "Unsaturated fatty acids",
+        "-H"
+      ]
+    }
+  ]
+}

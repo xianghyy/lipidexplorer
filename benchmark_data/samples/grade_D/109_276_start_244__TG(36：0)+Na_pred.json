@@ -1,0 +1,361 @@
+{
+  "source_file": "109_276_start_244__TG(36:0)+Na.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(36:0)+Na",
+    "lipid_id": "TG(18:0_18:0)+Na",
+    "subclass_name": "Triacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(18:0_18:0)+Na"
+  },
+  "input": {
+    "precursor_mz": 661.53609693615,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 10.413173540488254,
+    "area": 385401.22426108725,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 4,
+    "base_peak_mz": 661.5362630673163,
+    "base_peak_intensity": 2532324.258797424,
+    "peaks": [
+      [
+        229.299899,
+        45968.72
+      ],
+      [
+        321.239016,
+        70991.85
+      ],
+      [
+        377.266355,
+        26369.33
+      ],
+      [
+        661.536263,
+        2532324.26
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(36:0)",
+      "class_keyID": "TG(9:0_9:0_18:0)",
+      "formula": "C39 H74 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.009855282675297552,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 661.537760804531,
+      "precursor_ppm_error": -2.51515254243084,
+      "intensity_score": 0.09927377637270354,
+      "total_score": 0.10995122911691778,
+      "final_score": 0.10995122911691778,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R3]",
+            "peak_index": 2,
+            "theoretical_mz": 377.2662304051109,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": 0.331404963994978,
+            "intensity": 26369.328017901993
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "TG",
+      "name": "TG(38:3)",
+      "class_keyID": "TG(4:0_18:0_16:3)",
+      "formula": "C41 H72 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.009855282675297552,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 661.540166490301,
+      "precursor_ppm_error": -6.15163576926558,
+      "intensity_score": 0.09927377637270354,
+      "total_score": 0.10995122911691778,
+      "final_score": 0.10995122911691778,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "HexCer",
+      "name": "HexCer(30:1)",
+      "class_keyID": "HexCer(d12:1_18:0)",
+      "formula": "C36 H69 N1 O8",
+      "subclass_key": "Ceramide monosaccharides",
+      "subclass_name": "Ceramide monosaccharides",
+      "adduct": "+NH4",
+      "grade": "C",
+      "id_score": 0.009855282675297552,
+      "matched_ions": 1,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 661.5361437383009,
+      "precursor_ppm_error": -0.0707476852897969,
+      "intensity_score": 0.09927377637270354,
+      "total_score": 0.0018889291794320306,
+      "final_score": 0.0008347395578729076,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2,H2O]",
+            "peak_index": 2,
+            "theoretical_mz": 377.26461333888096,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": 4.6176982145554275,
+            "intensity": 26369.328017901993
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "HexCer",
+      "name": "HexCer(30:1)",
+      "class_keyID": "HexCer(d24:1_6:0)",
+      "formula": "C36 H69 N1 O8",
+      "subclass_key": "Ceramide monosaccharides_dihydrosphingosine",
+      "subclass_name": "Dihydroceramide monosaccharides (HexCer_NDS)",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 661.5361437383008,
+      "precursor_ppm_error": -0.07074768511794412,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides_dihydrosphingosine",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "HexCer",
+      "name": "HexCer(30:1)",
+      "class_keyID": "HexCer(d23:1_7:0)",
+      "formula": "C36 H69 N1 O8",
+      "subclass_key": "Ceramide monosaccharides_dihydrosphingosine",
+      "subclass_name": "Dihydroceramide monosaccharides (HexCer_NDS)",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 661.5361437383008,
+      "precursor_ppm_error": -0.07074768511794412,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides_dihydrosphingosine",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "HexCer",
+      "name": "HexCer(30:1)",
+      "class_keyID": "HexCer(d24:1_6:0)",
+      "formula": "C36 H69 N1 O8",
+      "subclass_key": "Ceramide monosaccharides",
+      "subclass_name": "Ceramide monosaccharides",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 661.5361437383008,
+      "precursor_ppm_error": -0.07074768511794412,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "TG",
+      "name": "TG(36:0)",
+      "class_keyID": "TG(8:0_18:0_10:0)",
+      "formula": "C39 H74 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.009855282675297552,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 661.537760804531,
+      "precursor_ppm_error": -2.51515254243084,
+      "intensity_score": 0.09927377637270354,
+      "total_score": 0.10995122911691778,
+      "final_score": 0.10995122911691778,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 2,
+            "theoretical_mz": 377.2662304051109,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": 0.331404963994978,
+            "intensity": 26369.328017901993
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "TG",
+      "name": "TG(38:3)",
+      "class_keyID": "TG(3:0_18:0_17:3)",
+      "formula": "C41 H72 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.009855282675297552,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 661.540166490301,
+      "precursor_ppm_error": -6.15163576926558,
+      "intensity_score": 0.09927377637270354,
+      "total_score": 0.10995122911691778,
+      "final_score": 0.10995122911691778,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 377.2686360908809,
+            "observed_mz": 377.2663554330124,
+            "ppm_error": -6.045182796305397,
+            "intensity": 26369.328017901993
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+H"
+      ]
+    }
+  ]
+}

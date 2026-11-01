@@ -1,0 +1,636 @@
+{
+  "source_file": "10_138_start_115__TG(45:10)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(45:10)+NH4",
+    "lipid_id": "TG(21:4_24:6)+NH4",
+    "subclass_name": "Triacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(21:4_24:6)+NH4"
+  },
+  "input": {
+    "precursor_mz": 762.5654451402194,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.9274024075747698,
+    "area": 27184.28793607444,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 25,
+    "base_peak_mz": 763.56561499526,
+    "base_peak_intensity": 375744.5206337354,
+    "peaks": [
+      [
+        87.043953,
+        4703.81
+      ],
+      [
+        89.059444,
+        7828.13
+      ],
+      [
+        90.977766,
+        4477.49
+      ],
+      [
+        104.969758,
+        3984.53
+      ],
+      [
+        158.963538,
+        4197.34
+      ],
+      [
+        166.764606,
+        3986.92
+      ],
+      [
+        198.421899,
+        4273.31
+      ],
+      [
+        212.423988,
+        3811.74
+      ],
+      [
+        218.919967,
+        4200.94
+      ],
+      [
+        226.95146,
+        4986.55
+      ],
+      [
+        229.292127,
+        54059.04
+      ],
+      [
+        266.260548,
+        4671.57
+      ],
+      [
+        288.922478,
+        7185.11
+      ],
+      [
+        311.912414,
+        4260.05
+      ],
+      [
+        381.294517,
+        9632.81
+      ],
+      [
+        406.297751,
+        12559.7
+      ],
+      [
+        424.910094,
+        4103.09
+      ],
+      [
+        429.274773,
+        26449.58
+      ],
+      [
+        491.242785,
+        21937.73
+      ],
+      [
+        498.111541,
+        4135.52
+      ],
+      [
+        559.232436,
+        13398.57
+      ],
+      [
+        627.21903,
+        15296.65
+      ],
+      [
+        638.662073,
+        3857.96
+      ],
+      [
+        746.594037,
+        68803.66
+      ],
+      [
+        763.565615,
+        375744.52
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(45:10)",
+      "class_keyID": "TG(3:0_24:6_18:4)",
+      "formula": "C48 H72 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.018674853710285075,
+      "matched_ions": 1,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 762.5667155914209,
+      "precursor_ppm_error": -1.6660197404020913,
+      "intensity_score": 0.13665596844003952,
+      "total_score": 0.16793598950193533,
+      "final_score": 0.16793598950193533,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 15,
+            "theoretical_mz": 406.29518519200093,
+            "observed_mz": 406.29775108382216,
+            "ppm_error": 6.315338981981276,
+            "intensity": 12559.704474126893
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PG",
+      "name": "PG(35:3)",
+      "class_keyID": "PG(O-20:3_15:0)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.10112791793272496,
+      "matched_ions": 1,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.5643466097009,
+      "precursor_ppm_error": 1.4405741932882614,
+      "intensity_score": 0.31800616021191314,
+      "total_score": 0.0133961657521272,
+      "final_score": 0.003578238968849376,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH2CH(OH)CH(OH)_lv3",
+            "peak_index": 17,
+            "theoretical_mz": 429.27643787002086,
+            "observed_mz": 429.2747733021712,
+            "ppm_error": -3.8776128918982447,
+            "intensity": 26449.582004057964
+          }
+        ]
+      },
+      "csa_key": [
+        "PG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PG",
+      "name": "PG(35:2)",
+      "class_keyID": "PG(P-20:2_15:0)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1Z-alkenylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.10112791793272496,
+      "matched_ions": 1,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.5643466097009,
+      "precursor_ppm_error": 1.4405741932882614,
+      "intensity_score": 0.31800616021191314,
+      "total_score": 0.0133961657521272,
+      "final_score": 0.003578238968849376,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH2CH(OH)CH(OH)_lv3",
+            "peak_index": 17,
+            "theoretical_mz": 429.27643787002086,
+            "observed_mz": 429.2747733021712,
+            "ppm_error": -3.8776128918982447,
+            "intensity": 26449.582004057964
+          }
+        ]
+      },
+      "csa_key": [
+        "PG",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "OxPA",
+      "name": "OxPA(20:1)",
+      "class_keyID": "OxPA(20:1_Ricinoleic_acid)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "OxPA",
+      "name": "OxPA(20:1)",
+      "class_keyID": "OxPA(20:1_Lycaonic_acid)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "PS",
+      "name": "PS(35:1)",
+      "class_keyID": "PS(O-5:0_30:1)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "PS",
+      "name": "PS(35:1)",
+      "class_keyID": "PS(O-29:1_6:0)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "PG",
+      "name": "PG(35:3)",
+      "class_keyID": "PG(O-24:3_11:0)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "PG",
+      "name": "PG(35:2)",
+      "class_keyID": "PG(P-7:0_28:2)",
+      "formula": "C41 H77 O9 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1Z-alkenylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PG",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "PE",
+      "name": "PE(28:0)",
+      "class_keyID": "PE(28:0_8:0CHO)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "aldehyde",
+      "subclass_name": "aldehyde-Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "aldehyde",
+        "+H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "PE",
+      "name": "PE(24:0)",
+      "class_keyID": "PE(24:0_12:0CHO)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "aldehyde",
+      "subclass_name": "aldehyde-Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "aldehyde",
+        "+H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "PC",
+      "name": "PC(18:0)",
+      "class_keyID": "PC(18:0_15:0CHO)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "aldehyde",
+      "subclass_name": "aldehyde-Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PC",
+        "aldehyde",
+        "+H"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "PC",
+      "name": "PC(13:0)",
+      "class_keyID": "PC(13:0_20:0CHO)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "aldehyde",
+      "subclass_name": "aldehyde-Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 762.564346609701,
+      "precursor_ppm_error": 1.4405741931391762,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PC",
+        "aldehyde",
+        "+H"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "PS",
+      "name": "PS(35:0)",
+      "class_keyID": "PS(P-9:0_26:0)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.5643466097009,
+      "precursor_ppm_error": 1.4405741932882614,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "PS",
+      "name": "PS(35:0)",
+      "class_keyID": "PS(P-7:0_28:0)",
+      "formula": "C41 H80 N1 O9 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 762.5643466097009,
+      "precursor_ppm_error": 1.4405741932882614,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "TG",
+      "name": "TG(45:10)",
+      "class_keyID": "TG(2:0_24:6_19:4)",
+      "formula": "C48 H72 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.018674853710285075,
+      "matched_ions": 1,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 762.5667155914209,
+      "precursor_ppm_error": -1.6660197404020913,
+      "intensity_score": 0.13665596844003952,
+      "total_score": 0.16793598950193533,
+      "final_score": 0.16793598950193533,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 15,
+            "theoretical_mz": 406.2951851920009,
+            "observed_mz": 406.29775108382216,
+            "ppm_error": 6.315338982121184,
+            "intensity": 12559.704474126893
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

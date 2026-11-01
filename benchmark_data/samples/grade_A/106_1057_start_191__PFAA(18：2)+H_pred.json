@@ -1,0 +1,254 @@
+{
+  "source_file": "106_1057_start_191__PFAA(18:2)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "PFAA(18:2)+H",
+    "lipid_id": "PFAA(18:2)+H",
+    "subclass_name": "Primary amides",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "PFAA(18:2)+H"
+  },
+  "input": {
+    "precursor_mz": 280.2635932800052,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 1.9525598768229167,
+    "area": 13768.771733444466,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 24,
+    "base_peak_mz": 280.0961668181547,
+    "base_peak_intensity": 28408.402619523302,
+    "peaks": [
+      [
+        50.011257,
+        3119.79
+      ],
+      [
+        57.070123,
+        5115.16
+      ],
+      [
+        59.777751,
+        3537.58
+      ],
+      [
+        63.610694,
+        3408.14
+      ],
+      [
+        67.037698,
+        3142.22
+      ],
+      [
+        67.054368,
+        5312.7
+      ],
+      [
+        68.649969,
+        21444.58
+      ],
+      [
+        69.070174,
+        2925.83
+      ],
+      [
+        81.069677,
+        5035.9
+      ],
+      [
+        82.944905,
+        9626.11
+      ],
+      [
+        83.085619,
+        4547.19
+      ],
+      [
+        84.95976,
+        3762.0
+      ],
+      [
+        95.085602,
+        8515.02
+      ],
+      [
+        96.834899,
+        5939.67
+      ],
+      [
+        96.841574,
+        4370.16
+      ],
+      [
+        97.581872,
+        3111.44
+      ],
+      [
+        103.735093,
+        3122.92
+      ],
+      [
+        109.18096,
+        3038.86
+      ],
+      [
+        128.115028,
+        2949.88
+      ],
+      [
+        173.012844,
+        3235.82
+      ],
+      [
+        192.945277,
+        3056.16
+      ],
+      [
+        245.226717,
+        4845.26
+      ],
+      [
+        280.096167,
+        28408.4
+      ],
+      [
+        280.26354,
+        7708.96
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PFAA",
+      "name": "PFAA(18:2)",
+      "class_keyID": "PFAA(18:2)",
+      "formula": "C18 H33 N1 O1",
+      "subclass_key": "Primary amides",
+      "subclass_name": "Primary amides",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.18394089033766053,
+      "matched_ions": 2,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 280.26349113991097,
+      "precursor_ppm_error": 0.3644430953106914,
+      "intensity_score": 0.42888330620071996,
+      "total_score": 0.1274447597339505,
+      "final_score": 0.08240015737840409,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[C4 H9]",
+            "peak_index": 1,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.070122785534075,
+            "ppm_error": 4.311825911084195,
+            "intensity": 5115.164149255916
+          },
+          {
+            "product_key": "R-H2O-NH3",
+            "peak_index": 21,
+            "theoretical_mz": 245.22637735476096,
+            "observed_mz": 245.22671703599187,
+            "ppm_error": 1.385174117793155,
+            "intensity": 4845.263902623929
+          }
+        ]
+      },
+      "csa_key": [
+        "PFAA",
+        "Primary amides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "Cer",
+      "name": "Cer(18:1)",
+      "class_keyID": "Cer(m16:1_2:0)",
+      "formula": "C18 H35 N1 O2",
+      "subclass_key": "1-deoxyceramides",
+      "subclass_name": "1-deoxyceramides",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.009515155427188619,
+      "matched_ions": 1,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 280.26349113991097,
+      "precursor_ppm_error": 0.3644430953106914,
+      "intensity_score": 0.09754565816677141,
+      "total_score": 0.00026972662854590323,
+      "final_score": 6.8523396404958e-05,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H2O",
+            "peak_index": 23,
+            "theoretical_mz": 280.26349113991097,
+            "observed_mz": 280.2635399726744,
+            "ppm_error": 0.1742387608639059,
+            "intensity": 7708.955254783479
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "1-deoxyceramides",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "Cer",
+      "name": "Cer(18:1)",
+      "class_keyID": "Cer(m14:1_4:0)",
+      "formula": "C18 H35 N1 O2",
+      "subclass_key": "1-deoxyceramides",
+      "subclass_name": "1-deoxyceramides",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.009515155427188619,
+      "matched_ions": 1,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 280.26349113991097,
+      "precursor_ppm_error": 0.3644430953106914,
+      "intensity_score": 0.09754565816677141,
+      "total_score": 0.00026972662854590323,
+      "final_score": 6.8523396404958e-05,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H2O",
+            "peak_index": 23,
+            "theoretical_mz": 280.26349113991097,
+            "observed_mz": 280.2635399726744,
+            "ppm_error": 0.1742387608639059,
+            "intensity": 7708.955254783479
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "1-deoxyceramides",
+        "+H-H2O"
+      ]
+    }
+  ]
+}

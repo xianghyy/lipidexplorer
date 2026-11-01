@@ -1,0 +1,328 @@
+{
+  "source_file": "111_262_start_165__TG(66:12)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(66:12)+NH4",
+    "lipid_id": "TG(48:12_18:0)+NH4",
+    "subclass_name": "Triacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(48:12_18:0)+NH4"
+  },
+  "input": {
+    "precursor_mz": 1052.86552255077,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.5808005899603983,
+    "area": 213229.97604981455,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 18,
+    "base_peak_mz": 229.29822610665616,
+    "base_peak_intensity": 54947.81895123391,
+    "peaks": [
+      [
+        123.116538,
+        5164.37
+      ],
+      [
+        135.116844,
+        4865.76
+      ],
+      [
+        151.506858,
+        4594.1
+      ],
+      [
+        154.935309,
+        4245.66
+      ],
+      [
+        158.964338,
+        6406.71
+      ],
+      [
+        167.854185,
+        4318.65
+      ],
+      [
+        226.951463,
+        13723.74
+      ],
+      [
+        229.298226,
+        54947.82
+      ],
+      [
+        281.549829,
+        4384.25
+      ],
+      [
+        288.922818,
+        7342.36
+      ],
+      [
+        313.270963,
+        5110.32
+      ],
+      [
+        384.327754,
+        6349.61
+      ],
+      [
+        401.244562,
+        13522.06
+      ],
+      [
+        402.171169,
+        5369.22
+      ],
+      [
+        650.532913,
+        6691.04
+      ],
+      [
+        712.512976,
+        14987.93
+      ],
+      [
+        751.567574,
+        24527.54
+      ],
+      [
+        1052.869529,
+        48440.44
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(66:12)",
+      "class_keyID": "TG(30:8_18:4_18:0)",
+      "formula": "C69 H110 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.1470591965615557,
+      "matched_ions": 3,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 1052.8640668161609,
+      "precursor_ppm_error": 1.38264250349306,
+      "intensity_score": 0.38348298079778675,
+      "total_score": 0.339869297624958,
+      "final_score": 0.339869297624958,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 16,
+            "theoretical_mz": 751.565987315621,
+            "observed_mz": 751.5675744963795,
+            "ppm_error": 2.111831542814878,
+            "intensity": 24527.54320894229
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 751.565987315621,
+            "observed_mz": 751.5675744963795,
+            "ppm_error": 2.111831542814878,
+            "intensity": 24527.54320894229
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 0,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11653813823246,
+            "ppm_error": -2.3454576904332756,
+            "intensity": 5164.36808988083
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 1,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.1168436303057,
+            "ppm_error": 0.12379483123790683,
+            "intensity": 4865.763387040917
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "OxTG",
+      "name": "OxTG(43:0)",
+      "class_keyID": "OxTG(22:0_21:0_Tetranor-PGFM)",
+      "formula": "C62 H114 O11",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized triradylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0637807281511098,
+      "matched_ions": 1,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 1052.8699400429311,
+      "precursor_ppm_error": -4.195667473353906,
+      "intensity_score": 0.2525484669347842,
+      "total_score": 0.030614749512532704,
+      "final_score": 0.006672116489976897,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "DG(R2/R3)+H",
+            "peak_index": 15,
+            "theoretical_mz": 712.511999936351,
+            "observed_mz": 712.5129757156494,
+            "ppm_error": 1.3694917397907729,
+            "intensity": 14987.934833106408
+          }
+        ]
+      },
+      "csa_key": [
+        "OxTG",
+        "oxidized",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "DGGA",
+      "name": "DGGA(53:2)",
+      "class_keyID": "DGGA(34:2_19:0)",
+      "formula": "C62 H114 O11",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglyceryl glucuronide",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 1052.8699400429307,
+      "precursor_ppm_error": -4.195667472921995,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DGGA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "DGGA",
+      "name": "DGGA(53:2)",
+      "class_keyID": "DGGA(34:1_19:1)",
+      "formula": "C62 H114 O11",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglyceryl glucuronide",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 1052.8699400429307,
+      "precursor_ppm_error": -4.195667472921995,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DGGA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "TG",
+      "name": "TG(66:12)",
+      "class_keyID": "TG(29:8_19:4_18:0)",
+      "formula": "C69 H110 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.1470591965615557,
+      "matched_ions": 3,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 1052.8640668161609,
+      "precursor_ppm_error": 1.38264250349306,
+      "intensity_score": 0.38348298079778675,
+      "total_score": 0.339869297624958,
+      "final_score": 0.339869297624958,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 16,
+            "theoretical_mz": 751.565987315621,
+            "observed_mz": 751.5675744963795,
+            "ppm_error": 2.111831542814878,
+            "intensity": 24527.54320894229
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 751.565987315621,
+            "observed_mz": 751.5675744963795,
+            "ppm_error": 2.111831542814878,
+            "intensity": 24527.54320894229
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 0,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11653813823246,
+            "ppm_error": -2.3454576904332756,
+            "intensity": 5164.36808988083
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 1,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.1168436303057,
+            "ppm_error": 0.12379483123790683,
+            "intensity": 4865.763387040917
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

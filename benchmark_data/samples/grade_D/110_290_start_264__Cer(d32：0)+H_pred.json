@@ -1,0 +1,299 @@
+{
+  "source_file": "110_290_start_264__Cer(d32:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "Cer(d32:0)+H",
+    "lipid_id": "Cer(d16:0_16:0)+H",
+    "subclass_name": "N-acylsphinganines (dihydroceramides)",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "Cer(d16:0_16:0)+H"
+  },
+  "input": {
+    "precursor_mz": 512.5021559926425,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 10.435469899098626,
+    "area": 101788.16567872514,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 14,
+    "base_peak_mz": 512.5025058891779,
+    "base_peak_intensity": 322256.1182102785,
+    "peaks": [
+      [
+        70.065076,
+        3879.63
+      ],
+      [
+        85.100952,
+        4158.02
+      ],
+      [
+        88.075533,
+        10969.69
+      ],
+      [
+        89.0596,
+        38094.5
+      ],
+      [
+        102.091044,
+        9114.99
+      ],
+      [
+        133.085731,
+        31654.79
+      ],
+      [
+        133.100063,
+        5611.59
+      ],
+      [
+        177.111939,
+        9047.43
+      ],
+      [
+        229.309235,
+        9704.04
+      ],
+      [
+        256.263072,
+        156381.01
+      ],
+      [
+        274.27346,
+        7964.81
+      ],
+      [
+        283.262728,
+        120145.56
+      ],
+      [
+        327.201123,
+        21946.27
+      ],
+      [
+        512.502506,
+        322256.12
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "Cer",
+      "name": "Cer(32:0)",
+      "class_keyID": "Cer(d16:0_16:0)",
+      "formula": "C32 H65 N1 O3",
+      "subclass_key": "acylsphinganines",
+      "subclass_name": "N-acylsphinganines (dihydroceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.6565704979298915,
+      "matched_ions": 2,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.054451515082186,
+      "intensity_score": 0.8102903787716423,
+      "total_score": 0.32828524896494576,
+      "final_score": 0.10290531925495978,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "NL[H2O]_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O",
+            "peak_index": 9,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26307157096176,
+            "ppm_error": -1.63725604177546,
+            "intensity": 156381.011640874
+          },
+          {
+            "product_key": "SPH(R1)+H",
+            "peak_index": 10,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2734599724243,
+            "ppm_error": -2.172467661285504,
+            "intensity": 7964.806556170579
+          },
+          {
+            "product_key": "SPH(R1)+Na",
+            "peak_index": 10,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2734599724243,
+            "ppm_error": -2.172467661285504,
+            "intensity": 7964.806556170579
+          },
+          {
+            "product_key": "SPH(R1)+NH4",
+            "peak_index": 10,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2734599724243,
+            "ppm_error": -2.172467661285504,
+            "intensity": 7964.806556170579
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "MG",
+      "name": "MG(29:2)",
+      "class_keyID": "MG(O-29:2)",
+      "formula": "C32 H62 O3",
+      "subclass_key": "monoalkyl",
+      "subclass_name": "Monoalkylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.005537166409463137,
+      "matched_ions": 1,
+      "total_theoretical_ions": 27,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.054451515082186,
+      "intensity_score": 0.07441213885827458,
+      "total_score": 0.0011074332818926274,
+      "final_score": 0.0009413182896087333,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C6H13",
+            "peak_index": 1,
+            "theoretical_mz": 85.10117683908094,
+            "observed_mz": 85.10095217224978,
+            "ppm_error": -2.6399967603660897,
+            "intensity": 4158.0156902827275
+          }
+        ]
+      },
+      "csa_key": [
+        "MG",
+        "monoalkyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "MG",
+      "name": "MG(29:1)",
+      "class_keyID": "MG(P-29:1)",
+      "formula": "C32 H62 O3",
+      "subclass_key": "monoalkenyl",
+      "subclass_name": "Mono-(1Z-alkenyl)-glycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.005537166409463137,
+      "matched_ions": 1,
+      "total_theoretical_ions": 27,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.054451515082186,
+      "intensity_score": 0.07441213885827458,
+      "total_score": 0.0011074332818926274,
+      "final_score": 0.0009413182896087333,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C6H13",
+            "peak_index": 1,
+            "theoretical_mz": 85.10117683908094,
+            "observed_mz": 85.10095217224978,
+            "ppm_error": -2.6399967603660897,
+            "intensity": 4158.0156902827275
+          }
+        ]
+      },
+      "csa_key": [
+        "MG",
+        "monoalkenyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "Cer",
+      "name": "Cer(32:0)",
+      "class_keyID": "Cer(d24:0_8:0)",
+      "formula": "C32 H65 N1 O3",
+      "subclass_key": "acylsphinganines",
+      "subclass_name": "N-acylsphinganines (dihydroceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.054451515082186,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines",
+        "+H"
+      ]
+    }
+  ]
+}

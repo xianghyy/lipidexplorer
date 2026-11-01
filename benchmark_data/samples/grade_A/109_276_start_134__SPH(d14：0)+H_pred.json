@@ -1,0 +1,98 @@
+{
+  "source_file": "109_276_start_134__SPH(d14:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "SPH(d14:0)+H",
+    "lipid_id": "SPH(d14:0)+H",
+    "subclass_name": "deoxysphingolipids",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "SPH(d14:0)+H"
+  },
+  "input": {
+    "precursor_mz": 230.246944301188,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 1.5529509684335159,
+    "area": 777938.2896037855,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 6,
+    "base_peak_mz": 230.24729444456284,
+    "base_peak_intensity": 2482614.0609717434,
+    "peaks": [
+      [
+        57.069767,
+        87830.0
+      ],
+      [
+        62.05991,
+        130154.92
+      ],
+      [
+        71.085407,
+        49450.63
+      ],
+      [
+        212.236955,
+        98744.08
+      ],
+      [
+        229.299898,
+        49646.03
+      ],
+      [
+        230.247294,
+        2482614.06
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "SPB",
+      "name": "SPB(14:0)",
+      "class_keyID": "SPB(d14:0)",
+      "formula": "C14 H31 N1 O1",
+      "subclass_key": "deoxySphinganine",
+      "subclass_name": "deoxysphingolipids",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.03406801099469352,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 230.24784107545094,
+      "precursor_ppm_error": -3.8948215920383475,
+      "intensity_score": 0.18457521771541682,
+      "total_score": 0.01567128505755902,
+      "final_score": 0.005552574727582808,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 3,
+            "theoretical_mz": 212.23727639142092,
+            "observed_mz": 212.23695463277951,
+            "ppm_error": -1.516032653999294,
+            "intensity": 98744.07630856107
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "deoxySphinganine",
+        "+H"
+      ]
+    }
+  ]
+}

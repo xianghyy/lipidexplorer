@@ -1,0 +1,165 @@
+{
+  "source_file": "111_262_start_134__SPH(d16:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "SPH(d16:0)+H",
+    "lipid_id": "SPH(d16:0)+H",
+    "subclass_name": "Sphinganine base",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "SPH(d16:0)+H"
+  },
+  "input": {
+    "precursor_mz": 274.27299823421737,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.0601324909575194,
+    "area": 98977.47804862403,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 6,
+    "base_peak_mz": 274.2735960807061,
+    "base_peak_intensity": 542841.1477449251,
+    "peaks": [
+      [
+        88.075347,
+        14959.55
+      ],
+      [
+        90.976512,
+        34182.86
+      ],
+      [
+        106.086098,
+        16669.55
+      ],
+      [
+        229.295585,
+        9600.75
+      ],
+      [
+        256.263787,
+        17448.11
+      ],
+      [
+        274.273596,
+        542841.15
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "SPB",
+      "name": "SPB(16:0)",
+      "class_keyID": "SPB(d16:0)",
+      "formula": "C16 H35 N1 O2",
+      "subclass_key": "Sphinganine",
+      "subclass_name": "Sphinganine base",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.0274469995037661,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 274.2740558239409,
+      "precursor_ppm_error": -3.8559597638675283,
+      "intensity_score": 0.16567135993818033,
+      "total_score": 0.012625619771732407,
+      "final_score": 0.004527672998610603,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 4,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2637867796559,
+            "ppm_error": 1.1536553397395262,
+            "intensity": 17448.11136975821
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "Sphinganine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "WE",
+      "name": "WE(16:0)",
+      "class_keyID": "WE(O-12:0_4:0)",
+      "formula": "C16 H32 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.026222266767846322,
+      "matched_ions": 1,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 274.2740558239409,
+      "precursor_ppm_error": -3.8559597638675283,
+      "intensity_score": 0.16193290823006398,
+      "total_score": 0.002960578506047165,
+      "final_score": 0.0006136585187396917,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2+H",
+            "peak_index": 2,
+            "theoretical_mz": 106.0862550504209,
+            "observed_mz": 106.08609800758116,
+            "ppm_error": -1.4803316383547884,
+            "intensity": 16669.54636954444
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "WE",
+      "name": "WE(16:0)",
+      "class_keyID": "WE(O-9:0_7:0)",
+      "formula": "C16 H32 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 274.2740558239409,
+      "precursor_ppm_error": -3.8559597638675283,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    }
+  ]
+}

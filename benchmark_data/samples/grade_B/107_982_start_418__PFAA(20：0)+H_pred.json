@@ -1,0 +1,192 @@
+{
+  "source_file": "107_982_start_418__PFAA(20:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "PFAA(20:0)+H",
+    "lipid_id": "PFAA(20:0)+H",
+    "subclass_name": "Primary amides",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "PFAA(20:0)+H"
+  },
+  "input": {
+    "precursor_mz": 312.32608279188656,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.333958907329053,
+    "area": 16038.834980113781,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 20,
+    "base_peak_mz": 312.32588982121877,
+    "base_peak_intensity": 170135.63802645748,
+    "peaks": [
+      [
+        55.054555,
+        3511.8
+      ],
+      [
+        57.070229,
+        6086.84
+      ],
+      [
+        62.060336,
+        5820.12
+      ],
+      [
+        69.06991,
+        9533.41
+      ],
+      [
+        69.081637,
+        8072.99
+      ],
+      [
+        72.851698,
+        2337.11
+      ],
+      [
+        73.028458,
+        2595.84
+      ],
+      [
+        80.947952,
+        3701.01
+      ],
+      [
+        83.085778,
+        4069.92
+      ],
+      [
+        90.976708,
+        11775.9
+      ],
+      [
+        96.836037,
+        4535.71
+      ],
+      [
+        107.966675,
+        8372.71
+      ],
+      [
+        118.655264,
+        2670.66
+      ],
+      [
+        131.52412,
+        2410.99
+      ],
+      [
+        164.919383,
+        3882.5
+      ],
+      [
+        164.931364,
+        4068.98
+      ],
+      [
+        188.842076,
+        2539.63
+      ],
+      [
+        294.315639,
+        4991.18
+      ],
+      [
+        312.32589,
+        170135.64
+      ],
+      [
+        313.176565,
+        7138.02
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PFAA",
+      "name": "PFAA(20:0)",
+      "class_keyID": "PFAA(20:0)",
+      "formula": "C20 H41 N1 O1",
+      "subclass_key": "Primary amides",
+      "subclass_name": "Primary amides",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.0680725538364774,
+      "matched_ions": 1,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 312.32609139775093,
+      "precursor_ppm_error": -0.027554100035332617,
+      "intensity_score": 0.26090717475086306,
+      "total_score": 0.03743990461006257,
+      "final_score": 0.02433519894632419,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[C4 H9]",
+            "peak_index": 1,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.070229274505806,
+            "ppm_error": 6.1777660159154895,
+            "intensity": 6086.8428156646505
+          }
+        ]
+      },
+      "csa_key": [
+        "PFAA",
+        "Primary amides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "SPB",
+      "name": "SPB(20:1)",
+      "class_keyID": "SPB(d20:1)",
+      "formula": "C20 H41 N1 O1",
+      "subclass_key": "deoxySphingosine",
+      "subclass_name": "deoxysphingolipids",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.01860639411326981,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 312.32609139775093,
+      "precursor_ppm_error": -0.027554100035332617,
+      "intensity_score": 0.1364052569121506,
+      "total_score": 0.008558941292104112,
+      "final_score": 0.00556314288945285,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 17,
+            "theoretical_mz": 294.31552671372094,
+            "observed_mz": 294.31563906901675,
+            "ppm_error": 0.38175116707750795,
+            "intensity": 4991.1832280821345
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "deoxySphingosine",
+        "+H"
+      ]
+    }
+  ]
+}

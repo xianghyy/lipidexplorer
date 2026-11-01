@@ -1,0 +1,177 @@
+{
+  "source_file": "111_262_start_132__SPH(d17:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "SPH(d17:0)+H",
+    "lipid_id": "SPH(d17:0)+H",
+    "subclass_name": "Sphinganine base",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "SPH(d17:0)+H"
+  },
+  "input": {
+    "precursor_mz": 288.2889465018724,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 1.93005140368026,
+    "area": 40514.269924871005,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 9,
+    "base_peak_mz": 90.97640625377184,
+    "base_peak_intensity": 445401.4534883171,
+    "peaks": [
+      [
+        88.075369,
+        31402.7
+      ],
+      [
+        90.976406,
+        445401.45
+      ],
+      [
+        106.086015,
+        41338.98
+      ],
+      [
+        220.933971,
+        196472.42
+      ],
+      [
+        227.200156,
+        9406.5
+      ],
+      [
+        229.306591,
+        6545.12
+      ],
+      [
+        270.278651,
+        9509.59
+      ],
+      [
+        288.288939,
+        275412.47
+      ],
+      [
+        288.921007,
+        10366.07
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "SPB",
+      "name": "SPB(17:0)",
+      "class_keyID": "SPB(d17:0)",
+      "formula": "C17 H37 N1 O2",
+      "subclass_key": "Sphinganine",
+      "subclass_name": "Sphinganine base",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.00926991227947538,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 288.28970588840093,
+      "precursor_ppm_error": -2.634109068226944,
+      "intensity_score": 0.09628038366913262,
+      "total_score": 0.0042641596485586755,
+      "final_score": 0.0020999656506644673,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 6,
+            "theoretical_mz": 270.2791412043709,
+            "observed_mz": 270.2786511628355,
+            "ppm_error": -1.813094170723871,
+            "intensity": 9509.588602980659
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "Sphinganine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "WE",
+      "name": "WE(17:0)",
+      "class_keyID": "WE(O-13:0_4:0)",
+      "formula": "C17 H34 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.040297084850756115,
+      "matched_ions": 1,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 288.28970588840093,
+      "precursor_ppm_error": -2.634109068226944,
+      "intensity_score": 0.20074133817118017,
+      "total_score": 0.0045496708702466564,
+      "final_score": 0.0012950500517467667,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2+H",
+            "peak_index": 2,
+            "theoretical_mz": 106.08625505042096,
+            "observed_mz": 106.08601479254885,
+            "ppm_error": -2.264740818622289,
+            "intensity": 41338.97789718698
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "WE",
+      "name": "WE(17:0)",
+      "class_keyID": "WE(O-9:0_8:0)",
+      "formula": "C17 H34 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 288.28970588840093,
+      "precursor_ppm_error": -2.634109068226944,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    }
+  ]
+}

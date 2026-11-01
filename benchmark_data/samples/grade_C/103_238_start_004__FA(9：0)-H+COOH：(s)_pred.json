@@ -1,0 +1,240 @@
+{
+  "source_file": "103_238_start_004__FA(9:0)-H+COOH:(s).json",
+  "ground_truth": {
+    "lipid_group_key": "FA(9:0)-H+COOH:(s)",
+    "lipid_id": "FA(9:0)-H+COOH:(s)",
+    "subclass_name": "Straight chain fatty acids",
+    "base_modification": "",
+    "sub_modification": "+COOH@R1",
+    "ion_formula": "",
+    "name": "FA(9:0)-H+COOH:(s)"
+  },
+  "input": {
+    "precursor_mz": 187.09783840041976,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 0.6417257576162659,
+    "area": 12567.07165044653,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 21,
+    "base_peak_mz": 187.09766625146062,
+    "base_peak_intensity": 51572.830285481294,
+    "peaks": [
+      [
+        44.998368,
+        11949.84
+      ],
+      [
+        57.034494,
+        2686.58
+      ],
+      [
+        59.014004,
+        3394.28
+      ],
+      [
+        61.711855,
+        3129.44
+      ],
+      [
+        73.051562,
+        2585.6
+      ],
+      [
+        74.557384,
+        2481.42
+      ],
+      [
+        74.872913,
+        2658.07
+      ],
+      [
+        78.959318,
+        6605.95
+      ],
+      [
+        90.010281,
+        3372.37
+      ],
+      [
+        97.065844,
+        5454.02
+      ],
+      [
+        98.954614,
+        5072.5
+      ],
+      [
+        125.097456,
+        49649.68
+      ],
+      [
+        142.943177,
+        3052.46
+      ],
+      [
+        143.108705,
+        2675.73
+      ],
+      [
+        158.945933,
+        3381.89
+      ],
+      [
+        169.087041,
+        3578.0
+      ],
+      [
+        186.930557,
+        4272.04
+      ],
+      [
+        187.043245,
+        3336.29
+      ],
+      [
+        187.064643,
+        12154.34
+      ],
+      [
+        187.097666,
+        51572.83
+      ],
+      [
+        187.132288,
+        3393.75
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "OxFA",
+      "name": "OxFA(9:0COOH)",
+      "class_keyID": "OxFA(9:0COOH)",
+      "formula": "C9 H16 O4",
+      "subclass_key": "dicarboxylic",
+      "subclass_name": "Dicarboxylic fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.5764127476360071,
+      "matched_ions": 4,
+      "total_theoretical_ions": 6,
+      "precursor_theoretical_mz": 187.09758254163907,
+      "precursor_ppm_error": 1.3675151608829061,
+      "intensity_score": 0.7592185111257543,
+      "total_score": 0.4519075941466296,
+      "final_score": 0.8386730942336657,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 19,
+            "theoretical_mz": 187.0975825416391,
+            "observed_mz": 187.09766625146062,
+            "ppm_error": 0.4474126302815834,
+            "intensity": 51572.830285481294
+          },
+          {
+            "product_key": "M-H-H2O-CO2",
+            "peak_index": 11,
+            "theoretical_mz": 125.09718861846909,
+            "observed_mz": 125.09745649301601,
+            "ppm_error": 2.141331470990167,
+            "intensity": 49649.68231202783
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 15,
+            "theoretical_mz": 169.08701785760908,
+            "observed_mz": 169.08704111483817,
+            "ppm_error": 0.13754591797191335,
+            "intensity": 3577.9970492144316
+          },
+          {
+            "product_key": "M-H-CO2",
+            "peak_index": 13,
+            "theoretical_mz": 143.1077533024991,
+            "observed_mz": 143.10870517679686,
+            "ppm_error": 6.651451621511564,
+            "intensity": 2675.7323773623507
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "dicarboxylic",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "FA",
+      "name": "FA(9:0)",
+      "class_keyID": "FA(9:0)",
+      "formula": "C9 H16 O4",
+      "subclass_key": "Straight chain fatty acids",
+      "subclass_name": "Straight chain fatty acids",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 3,
+      "precursor_theoretical_mz": 187.09758254163907,
+      "precursor_ppm_error": 1.3675151608829061,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FA",
+        "Straight chain fatty acids",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "FA",
+      "name": "FA(8:0)",
+      "class_keyID": "FA(8:0)",
+      "formula": "C9 H16 O4",
+      "subclass_key": "Straight chain fatty acids",
+      "subclass_name": "Straight chain fatty acids",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 3,
+      "precursor_theoretical_mz": 187.09758254163907,
+      "precursor_ppm_error": 1.3675151608829061,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FA",
+        "Straight chain fatty acids",
+        "-H"
+      ]
+    }
+  ]
+}

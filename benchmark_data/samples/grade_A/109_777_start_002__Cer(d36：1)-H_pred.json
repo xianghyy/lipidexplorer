@@ -1,0 +1,292 @@
+{
+  "source_file": "109_777_start_002__Cer(d36:1)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "Cer(d36:1)-H",
+    "lipid_id": "Cer(d18:1_18:0)-H",
+    "subclass_name": "N-acylsphingosines (ceramides)",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C36 H70 N1 O3",
+    "name": "Cer(d18:1_18:0)-H"
+  },
+  "input": {
+    "precursor_mz": 564.5354641100741,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 10.489265465084745,
+    "area": 37380.10313140576,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 23,
+    "base_peak_mz": 564.5364522694133,
+    "base_peak_intensity": 208275.6052125409,
+    "peaks": [
+      [
+        54.872277,
+        2242.73
+      ],
+      [
+        56.202265,
+        2277.05
+      ],
+      [
+        57.034386,
+        3733.31
+      ],
+      [
+        64.927141,
+        2179.59
+      ],
+      [
+        75.381793,
+        2208.19
+      ],
+      [
+        75.872691,
+        2100.15
+      ],
+      [
+        94.664448,
+        2777.79
+      ],
+      [
+        103.501471,
+        2351.2
+      ],
+      [
+        131.682877,
+        2602.83
+      ],
+      [
+        229.121652,
+        3220.39
+      ],
+      [
+        237.222454,
+        40188.49
+      ],
+      [
+        263.239217,
+        12181.69
+      ],
+      [
+        265.253667,
+        50692.52
+      ],
+      [
+        268.265594,
+        5572.61
+      ],
+      [
+        281.284588,
+        8042.64
+      ],
+      [
+        282.335261,
+        2362.74
+      ],
+      [
+        308.295854,
+        151665.04
+      ],
+      [
+        324.290053,
+        12428.49
+      ],
+      [
+        359.066624,
+        2409.12
+      ],
+      [
+        516.516127,
+        12408.8
+      ],
+      [
+        532.50891,
+        5851.03
+      ],
+      [
+        534.523848,
+        5466.88
+      ],
+      [
+        564.536452,
+        208275.61
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "Cer",
+      "name": "Cer(36:1)",
+      "class_keyID": "Cer(d18:1_18:0)",
+      "formula": "C36 H71 N1 O3",
+      "subclass_key": "acylsphingosines",
+      "subclass_name": "N-acylsphingosines (ceramides)",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 1.0,
+      "matched_ions": 8,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 564.5361186991489,
+      "precursor_ppm_error": -1.1595167307958743,
+      "intensity_score": 1.0,
+      "total_score": 0.34,
+      "final_score": 0.21571160247085783,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R1,H2O]",
+            "peak_index": 16,
+            "theoretical_mz": 308.2958884286491,
+            "observed_mz": 308.2958544032623,
+            "ppm_error": -0.11036600904320464,
+            "intensity": 151665.0391657695
+          },
+          {
+            "product_key": "FRAG[R1]-H",
+            "peak_index": 10,
+            "theoretical_mz": 237.2223891341491,
+            "observed_mz": 237.22245437612517,
+            "ppm_error": 0.27502452998715177,
+            "intensity": 40188.489890138946
+          },
+          {
+            "product_key": "NL[R1,H2]",
+            "peak_index": 17,
+            "theoretical_mz": 324.29080304821906,
+            "observed_mz": 324.29005301583857,
+            "ppm_error": -2.3128388885676645,
+            "intensity": 12428.48833502766
+          },
+          {
+            "product_key": "M-H-H2O-H2CO",
+            "peak_index": 19,
+            "theoretical_mz": 516.514989331089,
+            "observed_mz": 516.5161270166617,
+            "ppm_error": 2.2026186967338304,
+            "intensity": 12408.80278412966
+          },
+          {
+            "product_key": "NL[H2O,FAMIDE(R2)]",
+            "peak_index": 11,
+            "theoretical_mz": 263.2380391986091,
+            "observed_mz": 263.2392169460933,
+            "ppm_error": 4.474077864139075,
+            "intensity": 12181.693702999406
+          },
+          {
+            "product_key": "M-H-H2-H2CO",
+            "peak_index": 20,
+            "theoretical_mz": 532.509903950659,
+            "observed_mz": 532.5089098584402,
+            "ppm_error": -1.8668051268156924,
+            "intensity": 5851.033854461176
+          },
+          {
+            "product_key": "FAMIDE(R2)-CH2-H",
+            "peak_index": 13,
+            "theoretical_mz": 268.2645882997291,
+            "observed_mz": 268.26559357123745,
+            "ppm_error": 3.7473134815107465,
+            "intensity": 5572.606229534309
+          },
+          {
+            "product_key": "M-H-H2CO",
+            "peak_index": 21,
+            "theoretical_mz": 534.525554015119,
+            "observed_mz": 534.5238481938154,
+            "ppm_error": -3.1912811105425254,
+            "intensity": 5466.878636439346
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "Cer",
+      "name": "Cer(36:1)",
+      "class_keyID": "Cer(d16:0_20:1)",
+      "formula": "C36 H71 N1 O3",
+      "subclass_key": "acylsphingosines",
+      "subclass_name": "N-acylsphingosines (ceramides)",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.8509130663367499,
+      "matched_ions": 5,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 564.5361186991489,
+      "precursor_ppm_error": -1.1595167307958743,
+      "intensity_score": 0.9224494925668016,
+      "total_score": 0.28931044255449495,
+      "final_score": 0.12481523834996634,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "FAMIDE(R2)-H",
+            "peak_index": 16,
+            "theoretical_mz": 308.29588842864905,
+            "observed_mz": 308.2958544032623,
+            "ppm_error": -0.11036600885882523,
+            "intensity": 151665.0391657695
+          },
+          {
+            "product_key": "NL[H2O,FAMIDE(R2)]",
+            "peak_index": 10,
+            "theoretical_mz": 237.2223891341491,
+            "observed_mz": 237.22245437612517,
+            "ppm_error": 0.27502452998715177,
+            "intensity": 40188.489890138946
+          },
+          {
+            "product_key": "M-H-H2O-H2CO",
+            "peak_index": 19,
+            "theoretical_mz": 516.514989331089,
+            "observed_mz": 516.5161270166617,
+            "ppm_error": 2.2026186967338304,
+            "intensity": 12408.80278412966
+          },
+          {
+            "product_key": "M-H-H2-H2CO",
+            "peak_index": 20,
+            "theoretical_mz": 532.509903950659,
+            "observed_mz": 532.5089098584402,
+            "ppm_error": -1.8668051268156924,
+            "intensity": 5851.033854461176
+          },
+          {
+            "product_key": "M-H-H2CO",
+            "peak_index": 21,
+            "theoretical_mz": 534.525554015119,
+            "observed_mz": 534.5238481938154,
+            "ppm_error": -3.1912811105425254,
+            "intensity": 5466.878636439346
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines",
+        "-H"
+      ]
+    }
+  ]
+}

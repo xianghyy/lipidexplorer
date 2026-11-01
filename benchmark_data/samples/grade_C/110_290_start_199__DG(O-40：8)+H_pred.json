@@ -1,0 +1,639 @@
+{
+  "source_file": "110_290_start_199__DG(O-40:8)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "DG(O-40:8)+H",
+    "lipid_id": "DG(O-24:8_16:0)+H",
+    "subclass_name": "\"1-alkyl,2-acylglycerols\"",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "DG(O-24:8_16:0)+H"
+  },
+  "input": {
+    "precursor_mz": 651.5346226566032,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.5832396519201772,
+    "area": 621543.9272337067,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 9,
+    "base_peak_mz": 651.5346918722407,
+    "base_peak_intensity": 5643462.08491768,
+    "peaks": [
+      [
+        219.210231,
+        238075.92
+      ],
+      [
+        226.950421,
+        133954.23
+      ],
+      [
+        229.304943,
+        109013.65
+      ],
+      [
+        237.220915,
+        280841.46
+      ],
+      [
+        239.236297,
+        115897.83
+      ],
+      [
+        277.251361,
+        72985.45
+      ],
+      [
+        357.280538,
+        119557.65
+      ],
+      [
+        395.295042,
+        301487.3
+      ],
+      [
+        651.534692,
+        5643462.08
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "DG",
+      "name": "DG(40:7)",
+      "class_keyID": "DG(P-24:7_16:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.059496611241386825,
+      "matched_ions": 2,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 651.5346871867009,
+      "precursor_ppm_error": -0.09904322664248887,
+      "intensity_score": 0.24391927197617416,
+      "total_score": 0.4297533117954241,
+      "final_score": 0.4297533117954241,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 7,
+            "theoretical_mz": 395.2944569162009,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 1.4803147265611583,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 7,
+            "theoretical_mz": 395.2944569162009,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 1.4803147265611583,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 4,
+            "theoretical_mz": 239.23694203879094,
+            "observed_mz": 239.23629653396168,
+            "ppm_error": -2.6981820774167873,
+            "intensity": 115897.82629839792
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "DG",
+      "name": "DG(40:8)",
+      "class_keyID": "DG(O-24:8_16:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.059496611241386825,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 651.534687186701,
+      "precursor_ppm_error": -0.09904322681697969,
+      "intensity_score": 0.24391927197617416,
+      "total_score": 0.4297533117954241,
+      "final_score": 0.4297533117954241,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 7,
+            "theoretical_mz": 395.2944569162009,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 1.4803147265611583,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 7,
+            "theoretical_mz": 395.2944569162009,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 1.4803147265611583,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 4,
+            "theoretical_mz": 239.23694203879094,
+            "observed_mz": 239.23629653396168,
+            "ppm_error": -2.6981820774167873,
+            "intensity": 115897.82629839792
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "DG",
+      "name": "DG(38:5)",
+      "class_keyID": "DG(O-22:5_16:0)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.059496611241386825,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 651.5322815009309,
+      "precursor_ppm_error": 3.5933072524117144,
+      "intensity_score": 0.24391927197617416,
+      "total_score": 0.4297533117954241,
+      "final_score": 0.4297533117954241,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 7,
+            "theoretical_mz": 395.29205123043096,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 7.566167765126261,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 4,
+            "theoretical_mz": 239.23694203879094,
+            "observed_mz": 239.23629653396168,
+            "ppm_error": -2.6981820774167873,
+            "intensity": 115897.82629839792
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "DG",
+      "name": "DG(38:4)",
+      "class_keyID": "DG(P-22:4_16:0)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.059496611241386825,
+      "matched_ions": 2,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 651.5322815009309,
+      "precursor_ppm_error": 3.5933072524117144,
+      "intensity_score": 0.24391927197617416,
+      "total_score": 0.4297533117954241,
+      "final_score": 0.4297533117954241,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 7,
+            "theoretical_mz": 395.2920512304309,
+            "observed_mz": 395.2950420764068,
+            "ppm_error": 7.566167765270063,
+            "intensity": 301487.2963325132
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 4,
+            "theoretical_mz": 239.23694203879094,
+            "observed_mz": 239.23629653396168,
+            "ppm_error": -2.6981820774167873,
+            "intensity": 115897.82629839792
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "DG",
+      "name": "DG(40:8)",
+      "class_keyID": "DG(O-21:6_19:2)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.027446262397589762,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 651.534687186701,
+      "precursor_ppm_error": -0.09904322681697969,
+      "intensity_score": 0.16566913531973831,
+      "total_score": 0.293138652834643,
+      "final_score": 0.293138652834643,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 6,
+            "theoretical_mz": 357.2788068517409,
+            "observed_mz": 357.2805377496133,
+            "ppm_error": 4.844669874611525,
+            "intensity": 119557.64572053711
+          },
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 6,
+            "theoretical_mz": 357.2788068517409,
+            "observed_mz": 357.2805377496133,
+            "ppm_error": 4.844669874611525,
+            "intensity": 119557.64572053711
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 5,
+            "theoretical_mz": 277.2525921032509,
+            "observed_mz": 277.25136140577337,
+            "ppm_error": -4.4389034136276875,
+            "intensity": 72985.44803821163
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "DG",
+      "name": "DG(40:7)",
+      "class_keyID": "DG(P-21:5_19:2)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.027446262397589762,
+      "matched_ions": 2,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 651.534687186701,
+      "precursor_ppm_error": -0.09904322681697969,
+      "intensity_score": 0.16566913531973831,
+      "total_score": 0.293138652834643,
+      "final_score": 0.293138652834643,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 6,
+            "theoretical_mz": 357.2788068517409,
+            "observed_mz": 357.2805377496133,
+            "ppm_error": 4.844669874611525,
+            "intensity": 119557.64572053711
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 6,
+            "theoretical_mz": 357.27880685174085,
+            "observed_mz": 357.2805377496133,
+            "ppm_error": 4.844669874770627,
+            "intensity": 119557.64572053711
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 5,
+            "theoretical_mz": 277.2525921032509,
+            "observed_mz": 277.25136140577337,
+            "ppm_error": -4.4389034136276875,
+            "intensity": 72985.44803821163
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "DAP",
+      "name": "DAP(35:3)",
+      "class_keyID": "DAP(O-16:3_O-19:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "dialkyl",
+      "subclass_name": "dialkyl phthalates",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.03393678795954851,
+      "matched_ions": 1,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 651.534687186701,
+      "precursor_ppm_error": -0.09904322681697969,
+      "intensity_score": 0.1842194016914302,
+      "total_score": 0.014986485562936622,
+      "final_score": 0.005628213780461426,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1",
+            "peak_index": 0,
+            "theoretical_mz": 219.21072729030095,
+            "observed_mz": 219.21023134171097,
+            "ppm_error": -2.262428468335143,
+            "intensity": 238075.9190927193
+          }
+        ]
+      },
+      "csa_key": [
+        "DAP",
+        "dialkyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "DG",
+      "name": "DG(38:5)",
+      "class_keyID": "DG(O-22:4_16:1)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.04003284762242177,
+      "matched_ions": 1,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 651.5322815009309,
+      "precursor_ppm_error": 3.5933072524117144,
+      "intensity_score": 0.20008210220412462,
+      "total_score": 0.0040032847622421775,
+      "final_score": 0.0040032847622421775,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-OH",
+            "peak_index": 3,
+            "theoretical_mz": 237.22129197433094,
+            "observed_mz": 237.2209148797394,
+            "ppm_error": -1.5896321463783185,
+            "intensity": 280841.45744633523
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "DG",
+      "name": "DG(38:4)",
+      "class_keyID": "DG(P-22:3_16:1)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.04003284762242177,
+      "matched_ions": 1,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 651.5322815009309,
+      "precursor_ppm_error": 3.5933072524117144,
+      "intensity_score": 0.20008210220412462,
+      "total_score": 0.0040032847622421775,
+      "final_score": 0.0040032847622421775,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-OH",
+            "peak_index": 3,
+            "theoretical_mz": 237.22129197433094,
+            "observed_mz": 237.2209148797394,
+            "ppm_error": -1.5896321463783185,
+            "intensity": 280841.45744633523
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "FAHFA",
+      "name": "FAHFA(43:7)",
+      "class_keyID": "FAHFA(29:7_14:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 651.5346871867009,
+      "precursor_ppm_error": -0.09904322664248887,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "FAHFA",
+      "name": "FAHFA(43:7)",
+      "class_keyID": "FAHFA(25:7_18:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 651.5346871867009,
+      "precursor_ppm_error": -0.09904322664248887,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "DAP",
+      "name": "DAP(35:3)",
+      "class_keyID": "DAP(O-25:3_O-10:0)",
+      "formula": "C43 H70 O4",
+      "subclass_key": "dialkyl",
+      "subclass_name": "dialkyl phthalates",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 651.5346871867009,
+      "precursor_ppm_error": -0.09904322664248887,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DAP",
+        "dialkyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "FAHFA",
+      "name": "FAHFA(41:4)",
+      "class_keyID": "FAHFA(29:4_12:0)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 651.532281500931,
+      "precursor_ppm_error": 3.593307252237222,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "FAHFA",
+      "name": "FAHFA(41:4)",
+      "class_keyID": "FAHFA(27:3_14:1)",
+      "formula": "C41 H72 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 651.532281500931,
+      "precursor_ppm_error": 3.593307252237222,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+Na"
+      ]
+    }
+  ]
+}

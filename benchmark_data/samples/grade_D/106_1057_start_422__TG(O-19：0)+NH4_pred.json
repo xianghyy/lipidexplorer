@@ -1,0 +1,452 @@
+{
+  "source_file": "106_1057_start_422__TG(O-19:0)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(O-19:0)+NH4",
+    "lipid_id": "TG(O-8:0_9:0_2:0)+NH4",
+    "subclass_name": "Alkyldiacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(O-8:0_9:0_2:0)+NH4"
+  },
+  "input": {
+    "precursor_mz": 404.3371277171034,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.319685371875,
+    "area": 134031.5352888668,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 25,
+    "base_peak_mz": 186.18558787215335,
+    "base_peak_intensity": 433924.5681869817,
+    "peaks": [
+      [
+        55.054643,
+        6257.08
+      ],
+      [
+        68.872329,
+        10329.07
+      ],
+      [
+        69.070084,
+        7893.48
+      ],
+      [
+        70.065366,
+        17492.58
+      ],
+      [
+        74.060147,
+        32393.53
+      ],
+      [
+        81.06997,
+        9269.01
+      ],
+      [
+        87.067841,
+        6271.51
+      ],
+      [
+        88.0758,
+        112979.21
+      ],
+      [
+        90.976743,
+        5446.52
+      ],
+      [
+        102.091502,
+        16746.25
+      ],
+      [
+        106.086526,
+        26677.49
+      ],
+      [
+        118.086419,
+        21965.35
+      ],
+      [
+        142.159191,
+        17680.23
+      ],
+      [
+        186.185588,
+        433924.57
+      ],
+      [
+        202.180794,
+        16844.82
+      ],
+      [
+        214.180787,
+        5411.0
+      ],
+      [
+        214.216429,
+        6037.38
+      ],
+      [
+        216.196139,
+        17522.18
+      ],
+      [
+        218.211968,
+        6498.46
+      ],
+      [
+        228.195905,
+        45072.25
+      ],
+      [
+        244.191009,
+        47876.62
+      ],
+      [
+        246.206526,
+        145364.75
+      ],
+      [
+        262.201439,
+        87688.04
+      ],
+      [
+        274.237525,
+        5475.96
+      ],
+      [
+        404.334368,
+        9017.77
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(19:0)",
+      "class_keyID": "TG(O-8:0_9:0_2:0)",
+      "formula": "C22 H42 O5",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "Alkyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.5334344669949788,
+      "matched_ions": 4,
+      "total_theoretical_ions": 51,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 0.7303659815428007,
+      "total_score": 0.6785207659332217,
+      "final_score": 0.6785207659332217,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2-R3]",
+            "peak_index": 13,
+            "theoretical_mz": 186.18524081761095,
+            "observed_mz": 186.18558787215335,
+            "ppm_error": 1.8640282166201663,
+            "intensity": 433924.5681869817
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 21,
+            "theoretical_mz": 246.2063701856709,
+            "observed_mz": 246.20652551657182,
+            "ppm_error": 0.6308971648733577,
+            "intensity": 145364.7500980937
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06996973844953,
+            "ppm_error": 1.1475074634875544,
+            "intensity": 9269.007746364565
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 2,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.07008356749924,
+            "ppm_error": 2.994899486595928,
+            "intensity": 7893.479393345748
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "Cer",
+      "name": "Cer(22:0)",
+      "class_keyID": "Cer(t12:0_h10:0)",
+      "formula": "C22 H45 N1 O5",
+      "subclass_key": "phytoceramides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy phytoceramides (Cer_AP)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 1.0,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 1.0,
+      "total_score": 0.644,
+      "final_score": 0.5969235342742281,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 13,
+            "theoretical_mz": 186.18524081761095,
+            "observed_mz": 186.18558787215335,
+            "ppm_error": 1.8640282166201663,
+            "intensity": 433924.5681869817
+          },
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 17,
+            "theoretical_mz": 216.19580550164093,
+            "observed_mz": 216.19613861041438,
+            "ppm_error": 1.5407735255256034,
+            "intensity": 17522.175199838566
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides_alpha_hydroxy",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "DG",
+      "name": "DG(19:0)",
+      "class_keyID": "DG(9:0_10:0)",
+      "formula": "C22 H42 O5",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.1453556337319986,
+      "matched_ions": 3,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 0.38125533928326644,
+      "total_score": 0.5072677816865999,
+      "final_score": 0.4311776144336099,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R1]",
+            "peak_index": 21,
+            "theoretical_mz": 246.20637018567092,
+            "observed_mz": 246.20652551657182,
+            "ppm_error": 0.6308971647579189,
+            "intensity": 145364.7500980937
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06996973844953,
+            "ppm_error": 1.1475074634875544,
+            "intensity": 9269.007746364565
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 2,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.07008356749924,
+            "ppm_error": 2.994899486595928,
+            "intensity": 7893.479393345748
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "DG",
+      "name": "DG(19:0)",
+      "class_keyID": "DG(10:0_9:0)",
+      "formula": "C22 H42 O5",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.1453556337319986,
+      "matched_ions": 3,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 0.38125533928326644,
+      "total_score": 0.5072677816865999,
+      "final_score": 0.4311776144336099,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 21,
+            "theoretical_mz": 246.20637018567092,
+            "observed_mz": 246.20652551657182,
+            "ppm_error": 0.6308971647579189,
+            "intensity": 145364.7500980937
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06996973844953,
+            "ppm_error": 1.1475074634875544,
+            "intensity": 9269.007746364565
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 2,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.07008356749924,
+            "ppm_error": 2.994899486595928,
+            "intensity": 7893.479393345748
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "Cer",
+      "name": "Cer(22:0)",
+      "class_keyID": "Cer(t11:0_h11:0)",
+      "formula": "C22 H45 N1 O5",
+      "subclass_key": "phytoceramides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy phytoceramides (Cer_AP)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.045195318166475595,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 0.21259190522330712,
+      "total_score": 0.029105784899210282,
+      "final_score": 0.015520121509429972,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 14,
+            "theoretical_mz": 202.18015543718093,
+            "observed_mz": 202.1807944991306,
+            "ppm_error": 3.1608539833596896,
+            "intensity": 16844.823988095573
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides_alpha_hydroxy",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "TG",
+      "name": "TG(19:0)",
+      "class_keyID": "TG(O-8:0_7:0_4:0)",
+      "formula": "C22 H42 O5",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "Alkyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.4083254455415846,
+      "matched_ions": 4,
+      "total_theoretical_ions": 51,
+      "precursor_theoretical_mz": 404.3370500049509,
+      "precursor_ppm_error": 0.19219646693200937,
+      "intensity_score": 0.639003478505074,
+      "total_score": 0.46323620805556714,
+      "final_score": 0.46323620805556714,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2-R3]",
+            "peak_index": 13,
+            "theoretical_mz": 186.18524081761095,
+            "observed_mz": 186.18558787215335,
+            "ppm_error": 1.8640282166201663,
+            "intensity": 433924.5681869817
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06996973844953,
+            "ppm_error": 1.1475074634875544,
+            "intensity": 9269.007746364565
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 2,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.07008356749924,
+            "ppm_error": 2.994899486595928,
+            "intensity": 7893.479393345748
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 23,
+            "theoretical_mz": 274.23767031459084,
+            "observed_mz": 274.23752512227986,
+            "ppm_error": -0.5294397039423671,
+            "intensity": 5475.960869354898
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

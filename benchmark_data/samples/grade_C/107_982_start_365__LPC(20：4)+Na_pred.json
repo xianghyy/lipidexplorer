@@ -1,0 +1,978 @@
+{
+  "source_file": "107_982_start_365__LPC(20:4)+Na.json",
+  "ground_truth": {
+    "lipid_group_key": "LPC(20:4)+Na",
+    "lipid_id": "LPC(20:4)+Na",
+    "subclass_name": "Monoacylglycerophosphocholines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "LPC(20:4)+Na"
+  },
+  "input": {
+    "precursor_mz": 566.3219989509419,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.311090879835391,
+    "area": 7149.025514760645,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 33,
+    "base_peak_mz": 104.10706052668401,
+    "base_peak_intensity": 39517.48547044787,
+    "peaks": [
+      [
+        53.837633,
+        2476.73
+      ],
+      [
+        55.054476,
+        2365.27
+      ],
+      [
+        55.569427,
+        2342.51
+      ],
+      [
+        64.38475,
+        2142.86
+      ],
+      [
+        70.08058,
+        5285.64
+      ],
+      [
+        71.049221,
+        5830.32
+      ],
+      [
+        79.410602,
+        2255.83
+      ],
+      [
+        80.947848,
+        4206.63
+      ],
+      [
+        84.08824,
+        2281.67
+      ],
+      [
+        86.096501,
+        6673.4
+      ],
+      [
+        89.05973,
+        3922.06
+      ],
+      [
+        96.905621,
+        2841.97
+      ],
+      [
+        100.112047,
+        8401.66
+      ],
+      [
+        101.059656,
+        3934.07
+      ],
+      [
+        102.789804,
+        2634.82
+      ],
+      [
+        104.107061,
+        39517.49
+      ],
+      [
+        107.967174,
+        4233.12
+      ],
+      [
+        126.88163,
+        2160.3
+      ],
+      [
+        132.55337,
+        2666.72
+      ],
+      [
+        146.981982,
+        5407.44
+      ],
+      [
+        160.460263,
+        2246.0
+      ],
+      [
+        182.154101,
+        4671.62
+      ],
+      [
+        209.165575,
+        6166.34
+      ],
+      [
+        210.149061,
+        12396.52
+      ],
+      [
+        213.929976,
+        2551.12
+      ],
+      [
+        236.965053,
+        2494.17
+      ],
+      [
+        502.898439,
+        4554.29
+      ],
+      [
+        507.248612,
+        26045.78
+      ],
+      [
+        557.421824,
+        3705.57
+      ],
+      [
+        566.32115,
+        7689.09
+      ],
+      [
+        566.426001,
+        11775.52
+      ],
+      [
+        566.930315,
+        4227.64
+      ],
+      [
+        569.473214,
+        3739.02
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "LPC",
+      "name": "LPC(20:4)",
+      "class_keyID": "LPC(20:4)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.5283790195876332,
+      "matched_ions": 3,
+      "total_theoretical_ions": 38,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.7268968424664075,
+      "total_score": 0.34722049858615905,
+      "final_score": 0.3544816023429749,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M+Na-N(CH3)3",
+            "peak_index": 27,
+            "theoretical_mz": 507.2482113589309,
+            "observed_mz": 507.2486118334459,
+            "ppm_error": 0.7895040456254208,
+            "intensity": 26045.77937648482
+          },
+          {
+            "product_key": "C5H12N",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 19,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.9819823565657,
+            "ppm_error": 1.4696831462129916,
+            "intensity": 5407.444375592473
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PC",
+      "name": "PC(20:4)",
+      "class_keyID": "PC(O-18:4_2:0)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.9161033475101724,
+      "matched_ions": 4,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.9571328787112959,
+      "total_score": 0.5496620085061036,
+      "final_score": 0.35056699763452004,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H14N1O1_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 104.10699049531094,
+            "observed_mz": 104.10706052668401,
+            "ppm_error": 0.6726865577151863,
+            "intensity": 39517.48547044787
+          },
+          {
+            "product_key": "M+Na-N(CH3)3",
+            "peak_index": 27,
+            "theoretical_mz": 507.24821135893086,
+            "observed_mz": 507.2486118334459,
+            "ppm_error": 0.7895040457374832,
+            "intensity": 26045.77937648482
+          },
+          {
+            "product_key": "C5H12N",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N1_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 19,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.9819823565657,
+            "ppm_error": 1.4696831462129916,
+            "intensity": 5407.444375592473
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PC",
+      "name": "PC(20:3)",
+      "class_keyID": "PC(P-4:0_16:3)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.9161033475101724,
+      "matched_ions": 4,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.9571328787112959,
+      "total_score": 0.5496620085061036,
+      "final_score": 0.35056699763452004,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H14N1O1_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 104.10699049531094,
+            "observed_mz": 104.10706052668401,
+            "ppm_error": 0.6726865577151863,
+            "intensity": 39517.48547044787
+          },
+          {
+            "product_key": "M+Na-N(CH3)3",
+            "peak_index": 27,
+            "theoretical_mz": 507.2482113589308,
+            "observed_mz": 507.2486118334459,
+            "ppm_error": 0.7895040458495456,
+            "intensity": 26045.77937648482
+          },
+          {
+            "product_key": "C5H12N",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N1_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 19,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.9819823565657,
+            "ppm_error": 1.4696831462129916,
+            "intensity": 5407.444375592473
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PC",
+      "name": "PC(20:3)",
+      "class_keyID": "PC(P-18:3_2:0)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.9161033475101724,
+      "matched_ions": 4,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.9571328787112959,
+      "total_score": 0.5496620085061036,
+      "final_score": 0.35056699763452004,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H14N1O1_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 104.10699049531094,
+            "observed_mz": 104.10706052668401,
+            "ppm_error": 0.6726865577151863,
+            "intensity": 39517.48547044787
+          },
+          {
+            "product_key": "M+Na-N(CH3)3",
+            "peak_index": 27,
+            "theoretical_mz": 507.24821135893086,
+            "observed_mz": 507.2486118334459,
+            "ppm_error": 0.7895040457374832,
+            "intensity": 26045.77937648482
+          },
+          {
+            "product_key": "C5H12N",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N1_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 19,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.9819823565657,
+            "ppm_error": 1.4696831462129916,
+            "intensity": 5407.444375592473
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "PC",
+      "name": "PC(22:6)",
+      "class_keyID": "PC(P-20:6_2:0)",
+      "formula": "C30 H48 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.45320015813374054,
+      "matched_ions": 2,
+      "total_theoretical_ions": 47,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.6732014246373373,
+      "total_score": 0.1542809048965925,
+      "final_score": 0.04978453410728382,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H14N1O1",
+            "peak_index": 15,
+            "theoretical_mz": 104.10699049531094,
+            "observed_mz": 104.10706052668401,
+            "ppm_error": 0.6726865577151863,
+            "intensity": 39517.48547044787
+          },
+          {
+            "product_key": "C5H14N1O1_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 104.10699049531094,
+            "observed_mz": 104.10706052668401,
+            "ppm_error": 0.6726865577151863,
+            "intensity": 39517.48547044787
+          },
+          {
+            "product_key": "C5H12N1",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          },
+          {
+            "product_key": "C5H12N1_lv3",
+            "peak_index": 9,
+            "theoretical_mz": 86.09642581128094,
+            "observed_mz": 86.0965011137892,
+            "ppm_error": 0.8746298996144706,
+            "intensity": 6673.401648280352
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "PA",
+      "name": "PA(27:7)",
+      "class_keyID": "PA(P-23:7_4:0)",
+      "formula": "C30 H45 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-(1Z-alkenyl),2-acylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "C",
+      "id_score": 0.028602004747158925,
+      "matched_ions": 1,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 566.324116339201,
+      "precursor_ppm_error": -3.7388276396931976,
+      "intensity_score": 0.16912127230824314,
+      "total_score": 0.01263064529634538,
+      "final_score": 0.0037437654711401434,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-OH",
+            "peak_index": 5,
+            "theoretical_mz": 71.04914126527089,
+            "observed_mz": 71.04922141051472,
+            "ppm_error": 1.128025510244008,
+            "intensity": 5830.32441156153
+          }
+        ]
+      },
+      "csa_key": [
+        "PA",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "PE",
+      "name": "PE(23:4)",
+      "class_keyID": "PE(O-5:0_18:4)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 44,
+      "precursor_theoretical_mz": 566.3217106534311,
+      "precursor_ppm_error": 0.5090702075674408,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "PE",
+      "name": "PE(23:4)",
+      "class_keyID": "PE(O-4:0_19:4)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 44,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "PE",
+      "name": "PE(23:3)",
+      "class_keyID": "PE(P-7:0_16:3)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 44,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "PE",
+      "name": "PE(23:3)",
+      "class_keyID": "PE(P-6:0_17:3)",
+      "formula": "C28 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 44,
+      "precursor_theoretical_mz": 566.321710653431,
+      "precursor_ppm_error": 0.5090702077681868,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "LPA",
+      "name": "LPA(27:8)",
+      "class_keyID": "LPA(27:8)",
+      "formula": "C30 H45 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 2,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "LPA",
+        "monoacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "BisMeLPA",
+      "name": "BisMeLPA(25:8)",
+      "class_keyID": "BisMeLPA(25:8)",
+      "formula": "C30 H45 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Bis-methyl Monoacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "BisMeLPA",
+        "monoacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "PA",
+      "name": "PA(27:8)",
+      "class_keyID": "PA(O-25:8_2:0)",
+      "formula": "C30 H45 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PA",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "PA",
+      "name": "PA(27:7)",
+      "class_keyID": "PA(P-5:0_22:7)",
+      "formula": "C30 H45 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-(1Z-alkenyl),2-acylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PA",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "LPE",
+      "name": "LPE(25:7)",
+      "class_keyID": "LPE(25:7)",
+      "formula": "C30 H48 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 30,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "LPE",
+        "monoacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "PE",
+      "name": "PE(25:7)",
+      "class_keyID": "PE(O-23:7_2:0)",
+      "formula": "C30 H48 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 42,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 17,
+      "class_key": "PE",
+      "name": "PE(25:6)",
+      "class_keyID": "PE(P-5:0_20:6)",
+      "formula": "C30 H48 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 43,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 18,
+      "class_key": "PE",
+      "name": "PE(25:6)",
+      "class_keyID": "PE(P-4:0_21:6)",
+      "formula": "C30 H48 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 43,
+      "precursor_theoretical_mz": 566.3241163392009,
+      "precursor_ppm_error": -3.7388276394924533,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 19,
+      "class_key": "GM3",
+      "name": "GM3(33:5)",
+      "class_keyID": "GM3(21:5_d12:0)",
+      "formula": "C56 H94 N2 O21",
+      "subclass_key": "Gangliosides",
+      "subclass_name": "Gangliosides_GM3",
+      "adduct": "+2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 566.3247304770459,
+      "precursor_ppm_error": -4.823250614131443,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "GM3",
+        "Gangliosides",
+        "+2H"
+      ]
+    },
+    {
+      "rank": 20,
+      "class_key": "GM3",
+      "name": "GM3(33:5)",
+      "class_keyID": "GM3(20:5_d13:0)",
+      "formula": "C56 H94 N2 O21",
+      "subclass_key": "Gangliosides",
+      "subclass_name": "Gangliosides_GM3",
+      "adduct": "+2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 13,
+      "precursor_theoretical_mz": 566.3247304770459,
+      "precursor_ppm_error": -4.823250614131443,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "GM3",
+        "Gangliosides",
+        "+2H"
+      ]
+    }
+  ]
+}

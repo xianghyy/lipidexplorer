@@ -1,0 +1,807 @@
+{
+  "source_file": "102_215_start_057__FA(18:1)-H+OX:(s).json",
+  "ground_truth": {
+    "lipid_group_key": "FA(18:1)-H+OX:(s)",
+    "lipid_id": "FA(18:1)-H+OX:(s)",
+    "subclass_name": "Unsaturated fatty acids",
+    "base_modification": "",
+    "sub_modification": "+OX@R1",
+    "ion_formula": "",
+    "name": "FA(18:1)-H+OX:(s)"
+  },
+  "input": {
+    "precursor_mz": 295.22857540228813,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 2.0103703981140515,
+    "area": 13751.68807022702,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 28,
+    "base_peak_mz": 295.2282361401511,
+    "base_peak_intensity": 77062.65297910373,
+    "peaks": [
+      [
+        60.815923,
+        3673.8
+      ],
+      [
+        61.988492,
+        5670.14
+      ],
+      [
+        76.949917,
+        3913.06
+      ],
+      [
+        111.659028,
+        3644.05
+      ],
+      [
+        120.939649,
+        24085.69
+      ],
+      [
+        120.961203,
+        4683.56
+      ],
+      [
+        130.98405,
+        8447.62
+      ],
+      [
+        136.932246,
+        20192.48
+      ],
+      [
+        146.960921,
+        32136.52
+      ],
+      [
+        148.957096,
+        12877.86
+      ],
+      [
+        158.978751,
+        16415.57
+      ],
+      [
+        164.927604,
+        62169.6
+      ],
+      [
+        174.956266,
+        49092.92
+      ],
+      [
+        180.903983,
+        4084.0
+      ],
+      [
+        180.922718,
+        11700.81
+      ],
+      [
+        195.139253,
+        10891.05
+      ],
+      [
+        226.967318,
+        5476.99
+      ],
+      [
+        229.264904,
+        9334.88
+      ],
+      [
+        238.894267,
+        20727.81
+      ],
+      [
+        248.910418,
+        11144.85
+      ],
+      [
+        250.897396,
+        32713.3
+      ],
+      [
+        266.890277,
+        10550.94
+      ],
+      [
+        270.432521,
+        3589.56
+      ],
+      [
+        273.204048,
+        3640.84
+      ],
+      [
+        277.217748,
+        12489.77
+      ],
+      [
+        294.886282,
+        25959.08
+      ],
+      [
+        295.228236,
+        77062.65
+      ],
+      [
+        318.948294,
+        3593.61
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "OxFA",
+      "name": "OxFA(13-keto-9Z-octadecenoic_acid)",
+      "class_keyID": "OxFA(13-keto-9Z-octadecenoic_acid)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "OxoODE_13",
+      "subclass_name": "Oxo fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.20500214509077047,
+      "matched_ions": 3,
+      "total_theoretical_ions": 8,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4527716257571475,
+      "total_score": 0.12812634068173154,
+      "final_score": 0.13880442525843456,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          },
+          {
+            "product_key": "diag_195_oxo",
+            "peak_index": 15,
+            "theoretical_mz": 195.13905343141906,
+            "observed_mz": 195.13925250899135,
+            "ppm_error": 1.02018314012255,
+            "intensity": 10891.04740323947
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "OxoODE_13",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "OxFA",
+      "name": "OxFA(12,13-EpOME)",
+      "class_keyID": "OxFA(12,13-EpOME)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "EpOME_12_13",
+      "subclass_name": "Epoxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.20500214509077047,
+      "matched_ions": 3,
+      "total_theoretical_ions": 8,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4527716257571475,
+      "total_score": 0.12812634068173154,
+      "final_score": 0.13880442525843456,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          },
+          {
+            "product_key": "diag_195_epome",
+            "peak_index": 15,
+            "theoretical_mz": 195.13905343141906,
+            "observed_mz": 195.13925250899135,
+            "ppm_error": 1.02018314012255,
+            "intensity": 10891.04740323947
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "EpOME_12_13",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "OxFA",
+      "name": "OxFA(Coriolic_acid)",
+      "class_keyID": "OxFA(Coriolic_acid)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "HODE_13",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.20500214509077047,
+      "matched_ions": 3,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4527716257571475,
+      "total_score": 0.12300128705446228,
+      "final_score": 0.1332522482480972,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          },
+          {
+            "product_key": "diag_195_hode",
+            "peak_index": 15,
+            "theoretical_mz": 195.13905343141906,
+            "observed_mz": 195.13925250899135,
+            "ppm_error": 1.02018314012255,
+            "intensity": 10891.04740323947
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "HODE_13",
+        "-H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "OxFA",
+      "name": "OxFA(13-HODE)",
+      "class_keyID": "OxFA(13-HODE)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "HODE_13",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.20500214509077047,
+      "matched_ions": 3,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4527716257571475,
+      "total_score": 0.12300128705446228,
+      "final_score": 0.1332522482480972,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          },
+          {
+            "product_key": "diag_195_hode",
+            "peak_index": 15,
+            "theoretical_mz": 195.13905343141906,
+            "observed_mz": 195.13925250899135,
+            "ppm_error": 1.02018314012255,
+            "intensity": 10891.04740323947
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "HODE_13",
+        "-H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "OxFA",
+      "name": "OxFA(6Z-10-oxo-OME)",
+      "class_keyID": "OxFA(6Z-10-oxo-OME)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "keto",
+      "subclass_name": "Oxo fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 6,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10747101777580971,
+      "final_score": 0.10124146264666069,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "keto",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "OxFA",
+      "name": "OxFA(15Z-10-oxo-OME)",
+      "class_keyID": "OxFA(15Z-10-oxo-OME)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "keto",
+      "subclass_name": "Oxo fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 6,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10747101777580971,
+      "final_score": 0.10124146264666069,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "keto",
+        "-H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "OxFA",
+      "name": "OxFA(8E12Z-10-HODE)",
+      "class_keyID": "OxFA(8E12Z-10-HODE)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "hydroxy",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 6,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10747101777580971,
+      "final_score": 0.10124146264666069,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "hydroxy",
+        "-H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "OxFA",
+      "name": "OxFA(6Z12Z-10-HODE)",
+      "class_keyID": "OxFA(6Z12Z-10-HODE)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "hydroxy",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 6,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10747101777580971,
+      "final_score": 0.10124146264666069,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "hydroxy",
+        "-H"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "OxFA",
+      "name": "OxFA(9-HODE)",
+      "class_keyID": "OxFA(9-HODE)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "HODE_9",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10444219414558767,
+      "final_score": 0.09838820471006869,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "HODE_9",
+        "-H"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "OxFA",
+      "name": "OxFA(9,10-EpOME)",
+      "class_keyID": "OxFA(9,10-EpOME)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "EpOME_9_10",
+      "subclass_name": "Epoxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.10444219414558767,
+      "final_score": 0.09838820471006869,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "EpOME_9_10",
+        "-H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "OxFA",
+      "name": "OxFA(9Z13E-12-HODE)",
+      "class_keyID": "OxFA(9Z13E-12-HODE)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "HODE_12",
+      "subclass_name": "Hydroxy fatty acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.0974793812025485,
+      "final_score": 0.09182899106273079,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "M-H-H2O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "OxFA",
+        "HODE_12",
+        "-H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "FA",
+      "name": "FA(18:2)",
+      "class_keyID": "FA(18:2)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "Unsaturated fatty acids",
+      "subclass_name": "Unsaturated fatty acids",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.11770635280207731,
+      "final_score": 0.06986988450425169,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "R1-H3O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "FA",
+        "Unsaturated fatty acids",
+        "-H"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "FA",
+      "name": "FA(18:1)",
+      "class_keyID": "FA(18:1)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "Unsaturated fatty acids",
+      "subclass_name": "Unsaturated fatty acids",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.18277383975477843,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.4275205723176119,
+      "total_score": 0.11770635280207731,
+      "final_score": 0.06986988450425169,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 26,
+            "theoretical_mz": 295.2278684377491,
+            "observed_mz": 295.2282361401511,
+            "ppm_error": 1.2454867623029167,
+            "intensity": 77062.65297910373
+          },
+          {
+            "product_key": "R1-H3O",
+            "peak_index": 24,
+            "theoretical_mz": 277.21730375371914,
+            "observed_mz": 277.2177478400548,
+            "ppm_error": 1.6019430593365942,
+            "intensity": 12489.767808378116
+          }
+        ]
+      },
+      "csa_key": [
+        "FA",
+        "Unsaturated fatty acids",
+        "-H"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "MG",
+      "name": "MG(15:2)",
+      "class_keyID": "MG(P-15:2)",
+      "formula": "C18 H32 O3",
+      "subclass_key": "monoalkenyl",
+      "subclass_name": "Mono-(1Z-alkenyl)-glycerols",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 295.22786843774907,
+      "precursor_ppm_error": 2.394640258062244,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "MG",
+        "monoalkenyl",
+        "-H"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "source_file": "107_982_start_251__PC(43:8COOH)+Na.json",
+  "ground_truth": {
+    "lipid_group_key": "PC(43:8COOH)+Na",
+    "lipid_id": "PC(22:6_21:2COOH)+Na",
+    "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "PC(22:6_21:2COOH)+Na"
+  },
+  "input": {
+    "precursor_mz": 924.5710085613725,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 9.211540582010581,
+    "area": 679165.0113529934,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 40,
+    "base_peak_mz": 856.5818026745449,
+    "base_peak_intensity": 464786.130817049,
+    "peaks": [
+      [
+        67.053269,
+        16117.07
+      ],
+      [
+        69.068954,
+        1294.36
+      ],
+      [
+        71.071808,
+        17531.26
+      ],
+      [
+        71.084455,
+        16262.74
+      ],
+      [
+        79.053044,
+        15196.05
+      ],
+      [
+        81.068776,
+        15116.81
+      ],
+      [
+        83.084483,
+        6727.49
+      ],
+      [
+        85.099973,
+        13639.27
+      ],
+      [
+        86.095055,
+        211765.45
+      ],
+      [
+        89.058754,
+        1329.62
+      ],
+      [
+        91.053014,
+        2481.29
+      ],
+      [
+        91.053965,
+        14146.24
+      ],
+      [
+        93.068513,
+        13044.09
+      ],
+      [
+        95.084119,
+        21007.15
+      ],
+      [
+        96.836407,
+        7167.56
+      ],
+      [
+        96.838726,
+        2204.39
+      ],
+      [
+        97.099824,
+        8884.83
+      ],
+      [
+        105.068428,
+        2512.52
+      ],
+      [
+        105.070051,
+        10410.37
+      ],
+      [
+        107.084613,
+        4961.97
+      ],
+      [
+        109.099578,
+        11865.94
+      ],
+      [
+        117.06863,
+        9675.5
+      ],
+      [
+        119.084184,
+        10231.61
+      ],
+      [
+        123.115721,
+        4271.22
+      ],
+      [
+        131.084039,
+        2702.21
+      ],
+      [
+        131.085776,
+        11047.57
+      ],
+      [
+        145.100085,
+        6229.64
+      ],
+      [
+        146.981723,
+        349012.99
+      ],
+      [
+        146.992171,
+        10847.0
+      ],
+      [
+        164.991246,
+        1173.16
+      ],
+      [
+        184.072689,
+        6751.33
+      ],
+      [
+        469.268394,
+        10277.49
+      ],
+      [
+        506.357286,
+        1243.49
+      ],
+      [
+        506.364186,
+        3783.42
+      ],
+      [
+        513.239037,
+        18956.57
+      ],
+      [
+        550.331771,
+        8651.86
+      ],
+      [
+        651.533137,
+        51435.9
+      ],
+      [
+        673.515216,
+        432417.26
+      ],
+      [
+        797.508293,
+        268159.97
+      ],
+      [
+        856.581803,
+        464786.13
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PC",
+      "name": "PC(22:6)",
+      "class_keyID": "PC(22:6_21:2COOH)",
+      "formula": "C51 H84 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "A",
+      "id_score": 0.5420738903350859,
+      "matched_ions": 4,
+      "total_theoretical_ions": 58,
+      "precursor_theoretical_mz": 924.5725056079608,
+      "precursor_ppm_error": -1.6191770566283192,
+      "intensity_score": 0.7362566742210802,
+      "total_score": 0.33982242819211794,
+      "final_score": 0.09043491358121634,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 27,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.98172325426935,
+            "ppm_error": -0.29313616672839105,
+            "intensity": 349012.9891756925
+          },
+          {
+            "product_key": "M+Na-N(CH3)3-R2",
+            "peak_index": 34,
+            "theoretical_mz": 513.237646674901,
+            "observed_mz": 513.2390370848977,
+            "ppm_error": 2.709095885132664,
+            "intensity": 18956.57429032963
+          },
+          {
+            "product_key": "LPC(R1)-OH",
+            "peak_index": 35,
+            "theoretical_mz": 550.329201719631,
+            "observed_mz": 550.3317706773964,
+            "ppm_error": 4.668038253140518,
+            "intensity": 8651.862285188918
+          },
+          {
+            "product_key": "(P-Cho)+H_lv3",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PC",
+      "name": "PC(30:8)",
+      "class_keyID": "PC(30:8_13:0COOH)",
+      "formula": "C51 H84 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.5118123605962224,
+      "matched_ions": 2,
+      "total_theoretical_ions": 58,
+      "precursor_theoretical_mz": 924.5725056079608,
+      "precursor_ppm_error": -1.6191770566283192,
+      "intensity_score": 0.7154106237652768,
+      "total_score": 0.1456017922385805,
+      "final_score": 0.020216418529168636,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C2H5O4NaP",
+            "peak_index": 27,
+            "theoretical_mz": 146.98176633994092,
+            "observed_mz": 146.98172325426935,
+            "ppm_error": -0.29313616672839105,
+            "intensity": 349012.9891756925
+          },
+          {
+            "product_key": "(P-Cho)+H_lv3",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PC",
+      "name": "PC(30:8)",
+      "class_keyID": "PC(30:8_15:3COOH)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.009712655112400149,
+      "matched_ions": 1,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.09855280367599975,
+      "total_score": 0.0036422456671500554,
+      "final_score": 0.0007291447031854425,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "(P-Cho)+H",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          },
+          {
+            "product_key": "(P-Cho)+H_lv3",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "+H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PC",
+      "name": "PC(28:8)",
+      "class_keyID": "PC(28:8_17:3COOH)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.009712655112400149,
+      "matched_ions": 1,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.09855280367599975,
+      "total_score": 0.0036422456671500554,
+      "final_score": 0.0007291447031854425,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "(P-Cho)+H",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          },
+          {
+            "product_key": "(P-Cho)+H_lv3",
+            "peak_index": 30,
+            "theoretical_mz": 184.07332138467092,
+            "observed_mz": 184.07268929786497,
+            "ppm_error": -3.433886025392445,
+            "intensity": 6751.333961339216
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "PE",
+      "name": "PE(25:6)",
+      "class_keyID": "PE(25:6_21:2COOH)",
+      "formula": "C51 H84 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.004148935846714418,
+      "matched_ions": 1,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 924.5725056079609,
+      "precursor_ppm_error": -1.6191770567512804,
+      "intensity_score": 0.0644122336727614,
+      "total_score": 0.00017453456085938054,
+      "final_score": 7.793855930595709e-06,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "LPE(R1)-OH",
+            "peak_index": 35,
+            "theoretical_mz": 550.3292017196309,
+            "observed_mz": 550.3317706773964,
+            "ppm_error": 4.668038253347098,
+            "intensity": 8651.862285188918
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "PE",
+      "name": "PE(27:2)",
+      "class_keyID": "PE(27:2_19:6COOH)",
+      "formula": "C51 H84 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 924.5725056079607,
+      "precursor_ppm_error": -1.619177056505358,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "DGDG",
+      "name": "DGDG(34:7)",
+      "class_keyID": "DGDG(30:7_4:0)",
+      "formula": "C49 H78 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 924.5678973609308,
+      "precursor_ppm_error": 3.3650318712003284,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "DGDG",
+      "name": "DGDG(34:7)",
+      "class_keyID": "DGDG(29:7_5:0)",
+      "formula": "C49 H78 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 924.5678973609308,
+      "precursor_ppm_error": 3.3650318712003284,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "OxPA",
+      "name": "OxPA(30:7)",
+      "class_keyID": "OxPA(30:7_PGB3)",
+      "formula": "C53 H79 O10 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "OxPA",
+      "name": "OxPA(28:8)",
+      "class_keyID": "OxPA(28:8_78-DiHDPE)",
+      "formula": "C53 H79 O10 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "PS",
+      "name": "PS(47:11)",
+      "class_keyID": "PS(28:8_19:3)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 39,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "PS",
+      "name": "PS(47:11)",
+      "class_keyID": "PS(27:8_20:3)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoserines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 39,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PS",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "PG",
+      "name": "PG(47:13)",
+      "class_keyID": "PG(27:8_20:5)",
+      "formula": "C53 H79 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 39,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "PG",
+      "name": "PG(47:13)",
+      "class_keyID": "PG(27:7_20:6)",
+      "formula": "C53 H79 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 39,
+      "precursor_theoretical_mz": 924.5749112937308,
+      "precursor_ppm_error": -4.221109950728502,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "PE",
+      "name": "PE(30:8)",
+      "class_keyID": "PE(30:8_18:3COOH)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 924.5749112937309,
+      "precursor_ppm_error": -4.221109950851463,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "+H"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "PE",
+      "name": "PE(30:7)",
+      "class_keyID": "PE(30:7_18:4COOH)",
+      "formula": "C53 H82 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 924.5749112937309,
+      "precursor_ppm_error": -4.221109950851463,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "+H"
+      ]
+    }
+  ]
+}

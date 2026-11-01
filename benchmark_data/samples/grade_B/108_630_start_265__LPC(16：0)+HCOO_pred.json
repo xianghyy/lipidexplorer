@@ -1,0 +1,731 @@
+{
+  "source_file": "108_630_start_265__LPC(16:0)+HCOO.json",
+  "ground_truth": {
+    "lipid_group_key": "LPC(16:0)+HCOO",
+    "lipid_id": "LPC(16:0)+HCOO",
+    "subclass_name": "Monoacylglycerophosphocholines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C25 H51 N1 O9 P1",
+    "name": "LPC(16:0)+HCOO"
+  },
+  "input": {
+    "precursor_mz": 540.3306976317031,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 3.298455173758865,
+    "area": 15161.539900638809,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 13,
+    "base_peak_mz": 255.23351852737372,
+    "base_peak_intensity": 29218.482408620257,
+    "peaks": [
+      [
+        65.487014,
+        2151.81
+      ],
+      [
+        67.652043,
+        2272.0
+      ],
+      [
+        70.522113,
+        2291.0
+      ],
+      [
+        70.526107,
+        3847.26
+      ],
+      [
+        78.959058,
+        2645.73
+      ],
+      [
+        154.184561,
+        2527.05
+      ],
+      [
+        179.920042,
+        2472.52
+      ],
+      [
+        206.351231,
+        2435.07
+      ],
+      [
+        255.233519,
+        29218.48
+      ],
+      [
+        367.330328,
+        2654.26
+      ],
+      [
+        480.30945,
+        12807.0
+      ],
+      [
+        531.503654,
+        2815.67
+      ],
+      [
+        563.073349,
+        2801.6
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "LPC",
+      "name": "LPC(16:0)",
+      "class_keyID": "LPC(16:0)",
+      "formula": "C24 H50 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3306928026191,
+      "precursor_ppm_error": 0.008937274997845529,
+      "intensity_score": 1.0,
+      "total_score": 0.6543478260869565,
+      "final_score": 0.6870630222246189,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          },
+          {
+            "product_key": "R1-H_M-CH3_lv3",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          },
+          {
+            "product_key": "M-CH3",
+            "peak_index": 10,
+            "theoretical_mz": 480.30956343455904,
+            "observed_mz": 480.30945007886976,
+            "ppm_error": -0.23600548044273836,
+            "intensity": 12807.004605716727
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95905803143005,
+            "ppm_error": 0.045522214022299584,
+            "intensity": 2645.727670891468
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoacyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PC",
+      "name": "PC(16:0)",
+      "class_keyID": "PC(O-14:0_2:0)",
+      "formula": "C24 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "B",
+      "id_score": 0.5788984549634784,
+      "matched_ions": 2,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 540.3306928026191,
+      "precursor_ppm_error": 0.008937274997845529,
+      "intensity_score": 0.7608537671349721,
+      "total_score": 0.4052289184744348,
+      "final_score": 0.16587433564985304,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH3",
+            "peak_index": 10,
+            "theoretical_mz": 480.30956343455904,
+            "observed_mz": 480.30945007886976,
+            "ppm_error": -0.23600548044273836,
+            "intensity": 12807.004605716727
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 10,
+            "theoretical_mz": 480.30956343455915,
+            "observed_mz": 480.30945007886976,
+            "ppm_error": -0.23600548067943325,
+            "intensity": 12807.004605716727
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95905803143005,
+            "ppm_error": 0.045522214022299584,
+            "intensity": 2645.727670891468
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PC",
+      "name": "PC(16:0)",
+      "class_keyID": "PC(O-9:0_7:0)",
+      "formula": "C24 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "C",
+      "id_score": 0.5788984549634784,
+      "matched_ions": 2,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 540.3306928026192,
+      "precursor_ppm_error": 0.008937274787443194,
+      "intensity_score": 0.7608537671349721,
+      "total_score": 0.2449185770999332,
+      "final_score": 0.06391174608487744,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH3",
+            "peak_index": 10,
+            "theoretical_mz": 480.309563434559,
+            "observed_mz": 480.30945007886976,
+            "ppm_error": -0.23600548032439095,
+            "intensity": 12807.004605716727
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95905803143005,
+            "ppm_error": 0.045522214022299584,
+            "intensity": 2645.727670891468
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PC",
+      "name": "PC(15:0)",
+      "class_keyID": "PC(O-13:0_2:0)",
+      "formula": "C23 H48 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "D",
+      "id_score": 0.44994538786348776,
+      "matched_ions": 2,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 540.3306928026191,
+      "precursor_ppm_error": 0.008937274997845529,
+      "intensity_score": 0.6707796865316419,
+      "total_score": 0.15636838341959122,
+      "final_score": 0.060959081301533144,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 10,
+            "theoretical_mz": 480.309563434559,
+            "observed_mz": 480.30945007886976,
+            "ppm_error": -0.23600548032439095,
+            "intensity": 12807.004605716727
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95905803143005,
+            "ppm_error": 0.045522214022299584,
+            "intensity": 2645.727670891468
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "CL",
+      "name": "CL(46:2)",
+      "class_keyID": "CL(16:0_16:0_14:2)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "diacyl-monoacyl",
+      "subclass_name": "Diacylglycerophosphoglycerophosphomonoacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.332704178619,
+      "precursor_ppm_error": -3.7135396403341905,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06315480204924859,
+      "final_score": 0.0033273242117400417,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          },
+          {
+            "product_key": "R2-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "diacyl-monoacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "CL",
+      "name": "CL(46:2)",
+      "class_keyID": "CL(16:0_14:2_16:0)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "diacyl-monoacyl",
+      "subclass_name": "Diacylglycerophosphoglycerophosphomonoacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.332704178619,
+      "precursor_ppm_error": -3.7135396403341905,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06315480204924859,
+      "final_score": 0.0033273242117400417,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          },
+          {
+            "product_key": "R3-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "diacyl-monoacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "CL",
+      "name": "CL(42:1)",
+      "class_keyID": "CL(O-26:1_16:0_4:1CHO)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "aldehyde monoalkyl-diacyl",
+      "subclass_name": "aldehyde-Monoalkylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3327041786189,
+      "precursor_ppm_error": -3.7135396401237895,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06315480204924859,
+      "final_score": 0.002495493158961016,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "aldehyde monoalkyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "CL",
+      "name": "CL(24:0)",
+      "class_keyID": "CL(O-8:0_16:0_22:2CHO)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "aldehyde monoalkyl-diacyl",
+      "subclass_name": "aldehyde-Monoalkylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.332704178619,
+      "precursor_ppm_error": -3.7135396403341905,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06315480204924859,
+      "final_score": 0.0024954931588050313,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "aldehyde monoalkyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "CL",
+      "name": "CL(46:2)",
+      "class_keyID": "CL(O-4:0_16:0_14:2_12:0)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "alkylacyl-diacyl",
+      "subclass_name": "alkylacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3327041786191,
+      "precursor_ppm_error": -3.7135396405445906,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06864652396657456,
+      "final_score": 0.0015370791194577467,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "alkylacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "CL",
+      "name": "CL(46:2)",
+      "class_keyID": "CL(O-4:0_16:0_12:0_14:2)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "alkylacyl-diacyl",
+      "subclass_name": "alkylacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.4118791437994474,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3327041786191,
+      "precursor_ppm_error": -3.7135396405445906,
+      "intensity_score": 0.6417781110317237,
+      "total_score": 0.06864652396657456,
+      "final_score": 0.0015370791194577467,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 8,
+            "theoretical_mz": 255.23295381817908,
+            "observed_mz": 255.23351852737372,
+            "ppm_error": 2.212524621866203,
+            "intensity": 29218.482408620257
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "alkylacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "PC",
+      "name": "PC(15:0)",
+      "class_keyID": "PC(O-9:0_6:0)",
+      "formula": "C23 H48 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "D",
+      "id_score": 0.037295573143517766,
+      "matched_ions": 1,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 540.3306928026191,
+      "precursor_ppm_error": 0.008937274997845529,
+      "intensity_score": 0.19312061812120881,
+      "total_score": 0.0024385567055377,
+      "final_score": 0.0006060417101463905,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95905803143005,
+            "ppm_error": 0.045522214022299584,
+            "intensity": 2645.727670891468
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "LPC",
+      "name": "LPC(15:0)",
+      "class_keyID": "LPC(15:0)",
+      "formula": "C23 H48 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 540.3306928026191,
+      "precursor_ppm_error": 0.008937274997845529,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "LPC",
+        "monoacyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "MLCL",
+      "name": "MLCL(46:2)",
+      "class_keyID": "MLCL(8:0_4:0_34:2)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "triacyl",
+      "subclass_name": "Monolysocardiolipin",
+      "adduct": "-2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 540.3327041786189,
+      "precursor_ppm_error": -3.7135396401237895,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "MLCL",
+        "triacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "MLCL",
+      "name": "MLCL(46:2)",
+      "class_keyID": "MLCL(8:0_34:2_4:0)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "triacyl",
+      "subclass_name": "Monolysocardiolipin",
+      "adduct": "-2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 540.3327041786189,
+      "precursor_ppm_error": -3.7135396401237895,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "MLCL",
+        "triacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "CL",
+      "name": "CL(46:1)",
+      "class_keyID": "CL(P-7:0_15:1_12:0_12:0)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "alkenylacyl-diacyl",
+      "subclass_name": "1Z-alkenylacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3327041786189,
+      "precursor_ppm_error": -3.7135396401237895,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "CL",
+        "alkenylacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "CL",
+      "name": "CL(46:1)",
+      "class_keyID": "CL(P-7:0_12:0_15:1_12:0)",
+      "formula": "C55 H104 O16 P2",
+      "subclass_key": "alkenylacyl-diacyl",
+      "subclass_name": "1Z-alkenylacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 540.3327041786189,
+      "precursor_ppm_error": -3.7135396401237895,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "CL",
+        "alkenylacyl-diacyl",
+        "-2H"
+      ]
+    }
+  ]
+}

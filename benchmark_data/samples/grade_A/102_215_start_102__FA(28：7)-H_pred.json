@@ -1,0 +1,110 @@
+{
+  "source_file": "102_215_start_102__FA(28:7)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "FA(28:7)-H",
+    "lipid_id": "FA(28:7)-H",
+    "subclass_name": "Unsaturated fatty acids",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "FA(28:7)-H"
+  },
+  "input": {
+    "precursor_mz": 409.31173251011217,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 7.315888996504006,
+    "area": 36008.91019422061,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 9,
+    "base_peak_mz": 409.3114354656467,
+    "base_peak_intensity": 202417.45366442404,
+    "peaks": [
+      [
+        69.958559,
+        2190.6
+      ],
+      [
+        121.839138,
+        2172.93
+      ],
+      [
+        148.957196,
+        14930.69
+      ],
+      [
+        174.956703,
+        6403.9
+      ],
+      [
+        229.291142,
+        2915.32
+      ],
+      [
+        250.920436,
+        9472.64
+      ],
+      [
+        278.915062,
+        20215.22
+      ],
+      [
+        408.877002,
+        3626.05
+      ],
+      [
+        409.311435,
+        202417.45
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "FA",
+      "name": "FA(28:7)",
+      "class_keyID": "FA(28:7)",
+      "formula": "C28 H42 O2",
+      "subclass_key": "Unsaturated fatty acids",
+      "subclass_name": "Unsaturated fatty acids",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.7657326629920277,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 409.3112041404791,
+      "precursor_ppm_error": 1.2908750791928352,
+      "intensity_score": 0.8750615195470703,
+      "total_score": 0.38746072747396604,
+      "final_score": 0.3624766855128562,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 8,
+            "theoretical_mz": 409.3112041404791,
+            "observed_mz": 409.3114354656467,
+            "ppm_error": 0.5651571841914804,
+            "intensity": 202417.45366442404
+          }
+        ]
+      },
+      "csa_key": [
+        "FA",
+        "Unsaturated fatty acids",
+        "-H"
+      ]
+    }
+  ]
+}

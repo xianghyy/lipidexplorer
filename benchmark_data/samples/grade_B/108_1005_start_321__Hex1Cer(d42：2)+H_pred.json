@@ -1,0 +1,876 @@
+{
+  "source_file": "108_1005_start_321__Hex1Cer(d42:2)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "Hex1Cer(d42:2)+H",
+    "lipid_id": "Hex1Cer(d18:1_24:1)+H",
+    "subclass_name": "Ceramide monosaccharides",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "Hex1Cer(d18:1_24:1)+H"
+  },
+  "input": {
+    "precursor_mz": 810.6816518238048,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 11.609896639156444,
+    "area": 354620.70425694593,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 30,
+    "base_peak_mz": 264.2684787799302,
+    "base_peak_intensity": 5108658.807258249,
+    "peaks": [
+      [
+        57.070202,
+        63222.52
+      ],
+      [
+        60.044683,
+        95187.38
+      ],
+      [
+        67.054405,
+        112424.04
+      ],
+      [
+        69.070016,
+        94032.83
+      ],
+      [
+        79.054295,
+        70527.25
+      ],
+      [
+        81.069977,
+        131790.13
+      ],
+      [
+        83.085581,
+        84929.44
+      ],
+      [
+        85.028514,
+        55898.9
+      ],
+      [
+        86.096461,
+        57844.71
+      ],
+      [
+        93.069938,
+        69923.19
+      ],
+      [
+        95.085582,
+        137473.55
+      ],
+      [
+        97.101272,
+        88913.85
+      ],
+      [
+        107.085431,
+        52336.67
+      ],
+      [
+        109.101239,
+        81103.6
+      ],
+      [
+        121.101102,
+        96934.28
+      ],
+      [
+        135.116855,
+        81679.74
+      ],
+      [
+        146.981838,
+        52239.88
+      ],
+      [
+        184.073575,
+        349073.92
+      ],
+      [
+        247.242099,
+        68338.36
+      ],
+      [
+        252.268565,
+        772530.79
+      ],
+      [
+        264.268479,
+        5108658.81
+      ],
+      [
+        266.284022,
+        77508.4
+      ],
+      [
+        282.27892,
+        311169.98
+      ],
+      [
+        366.373883,
+        61078.51
+      ],
+      [
+        384.383123,
+        146550.34
+      ],
+      [
+        618.617026,
+        167547.05
+      ],
+      [
+        630.617983,
+        1053249.54
+      ],
+      [
+        632.633844,
+        230029.61
+      ],
+      [
+        648.628097,
+        296454.29
+      ],
+      [
+        810.687804,
+        141184.22
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "HexCer",
+      "name": "HexCer(42:2)",
+      "class_keyID": "HexCer(d18:1_24:1)",
+      "formula": "C48 H91 N1 O8",
+      "subclass_key": "Ceramide monosaccharides_dihydrosphingosine",
+      "subclass_name": "Dihydroceramide monosaccharides (HexCer_NDS)",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.6158323303175138,
+      "matched_ions": 4,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 810.681745346241,
+      "precursor_ppm_error": -0.1153627014330184,
+      "intensity_score": 0.7847498520659394,
+      "total_score": 0.5665657438921128,
+      "final_score": 0.6546014352569757,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 20,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2684787799302,
+            "ppm_error": -0.36985256431820096,
+            "intensity": 5108658.807258249
+          },
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 19,
+            "theoretical_mz": 252.26857652034093,
+            "observed_mz": 252.26856459131508,
+            "ppm_error": -0.047287006609741715,
+            "intensity": 772530.7890237819
+          },
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.2791412043709,
+            "observed_mz": 282.2789199310352,
+            "ppm_error": -0.7838812841030243,
+            "intensity": 311169.9819725549
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides_dihydrosphingosine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "HexCer",
+      "name": "HexCer(42:2)",
+      "class_keyID": "HexCer(d18:1_24:1)",
+      "formula": "C48 H91 N1 O8",
+      "subclass_key": "Ceramide monosaccharides",
+      "subclass_name": "Ceramide monosaccharides",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.7480287586401938,
+      "matched_ions": 6,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 810.681745346241,
+      "precursor_ppm_error": -0.1153627014330184,
+      "intensity_score": 0.8648865582492271,
+      "total_score": 0.6133835820849589,
+      "final_score": 0.41687885456677565,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 20,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2684787799302,
+            "ppm_error": -0.36985256431820096,
+            "intensity": 5108658.807258249
+          },
+          {
+            "product_key": "NL[G1]",
+            "peak_index": 26,
+            "theoretical_mz": 630.6183572420609,
+            "observed_mz": 630.6179833137554,
+            "ppm_error": -0.5929549960397759,
+            "intensity": 1053249.5379661715
+          },
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 19,
+            "theoretical_mz": 252.26857652034093,
+            "observed_mz": 252.26856459131508,
+            "ppm_error": -0.047287006609741715,
+            "intensity": 772530.7890237819
+          },
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.2789199310352,
+            "ppm_error": -0.7838812843043973,
+            "intensity": 311169.9819725549
+          },
+          {
+            "product_key": "M-1Glcb",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260909,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049567343069,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "HexCer",
+      "name": "HexCer(42:1)",
+      "class_keyID": "HexCer(t18:0_24:1)",
+      "formula": "C48 H93 N1 O9",
+      "subclass_key": "t-Ceramide monosaccharides",
+      "subclass_name": "t-Ceramide monosaccharides",
+      "adduct": "+H-H2O",
+      "grade": "B",
+      "id_score": 0.7618570139475506,
+      "matched_ions": 7,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 810.6817453462411,
+      "precursor_ppm_error": -0.11536270157325447,
+      "intensity_score": 0.8728442094369135,
+      "total_score": 0.6247227514369915,
+      "final_score": 0.3246829423286913,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 20,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2684787799302,
+            "ppm_error": -0.36985256453329807,
+            "intensity": 5108658.807258249
+          },
+          {
+            "product_key": "NL[G1,H2O]",
+            "peak_index": 26,
+            "theoretical_mz": 630.6183572420612,
+            "observed_mz": 630.6179833137554,
+            "ppm_error": -0.5929549964003324,
+            "intensity": 1053249.5379661715
+          },
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 19,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26856459131508,
+            "ppm_error": -0.04728700683507068,
+            "intensity": 772530.7890237819
+          },
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.2789199310352,
+            "ppm_error": -0.7838812843043973,
+            "intensity": 311169.9819725549
+          },
+          {
+            "product_key": "NL[G1]",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260912,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049570848514,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "M-1Glcb",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260912,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049570848514,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 29,
+            "theoretical_mz": 810.6817453462411,
+            "observed_mz": 810.6878040123719,
+            "ppm_error": 7.473544538998254,
+            "intensity": 141184.21585298888
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "t-Ceramide monosaccharides",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "HexCer",
+      "name": "HexCer(42:2)",
+      "class_keyID": "HexCer(d19:2_23:0)",
+      "formula": "C48 H91 N1 O8",
+      "subclass_key": "Ceramide monosaccharides",
+      "subclass_name": "Ceramide monosaccharides",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.6418859377336357,
+      "matched_ions": 4,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 810.681745346241,
+      "precursor_ppm_error": -0.1153627014330184,
+      "intensity_score": 0.8011778440107014,
+      "total_score": 0.4236447189041996,
+      "final_score": 0.2879250933970785,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2684787799302,
+            "ppm_error": -0.36985256431820096,
+            "intensity": 5108658.807258249
+          },
+          {
+            "product_key": "NL[G1]",
+            "peak_index": 26,
+            "theoretical_mz": 630.6183572420609,
+            "observed_mz": 630.6179833137554,
+            "ppm_error": -0.5929549960397759,
+            "intensity": 1053249.5379661715
+          },
+          {
+            "product_key": "M-1Glcb",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260909,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049567343069,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "HexCer",
+      "name": "HexCer(42:1)",
+      "class_keyID": "HexCer(t19:1_23:0)",
+      "formula": "C48 H93 N1 O9",
+      "subclass_key": "t-Ceramide monosaccharides",
+      "subclass_name": "t-Ceramide monosaccharides",
+      "adduct": "+H-H2O",
+      "grade": "B",
+      "id_score": 0.6557141930409923,
+      "matched_ions": 5,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 810.6817453462411,
+      "precursor_ppm_error": -0.11536270157325447,
+      "intensity_score": 0.8097618125356322,
+      "total_score": 0.43277136740705496,
+      "final_score": 0.224921344071628,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2684787799302,
+            "ppm_error": -0.36985256453329807,
+            "intensity": 5108658.807258249
+          },
+          {
+            "product_key": "NL[G1,H2O]",
+            "peak_index": 26,
+            "theoretical_mz": 630.6183572420612,
+            "observed_mz": 630.6179833137554,
+            "ppm_error": -0.5929549964003324,
+            "intensity": 1053249.5379661715
+          },
+          {
+            "product_key": "NL[G1]",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260912,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049570848514,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "M-1Glcb",
+            "peak_index": 28,
+            "theoretical_mz": 648.6289219260912,
+            "observed_mz": 648.6280972560645,
+            "ppm_error": -1.2714049570848514,
+            "intensity": 296454.2863025385
+          },
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 29,
+            "theoretical_mz": 810.6817453462411,
+            "observed_mz": 810.6878040123719,
+            "ppm_error": 7.473544538998254,
+            "intensity": 141184.21585298888
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "t-Ceramide monosaccharides",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "TG",
+      "name": "TG(27:1)",
+      "class_keyID": "TG(9:0_18:1_18:0COOH)",
+      "formula": "C48 H88 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.11463523722303702,
+      "matched_ions": 13,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 810.6817453462409,
+      "precursor_ppm_error": -0.11536270129278232,
+      "intensity_score": 0.3385782586390287,
+      "total_score": 0.007642349148202468,
+      "final_score": 0.007642349148202468,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 10,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.0855820293576,
+            "ppm_error": 0.581105648141409,
+            "intensity": 137473.55181987383
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06997698454666,
+            "ppm_error": 1.236888346015271,
+            "intensity": 131790.13387990333
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 2,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05440456331802,
+            "ppm_error": 2.653339334148849,
+            "intensity": 112424.04468019107
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 14,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10110166320578,
+            "ppm_error": -0.6207691544836983,
+            "intensity": 96934.2776383902
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 3,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.0700158430353,
+            "ppm_error": 2.0143784960027578,
+            "intensity": 94032.82708496532
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 11,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10127226896861,
+            "ppm_error": 0.9827881678235217,
+            "intensity": 88913.85046032617
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 6,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08558137706207,
+            "ppm_error": 0.6571835463872168,
+            "intensity": 84929.4441722175
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 15,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11685494431228,
+            "ppm_error": 0.20752982435468162,
+            "intensity": 81679.74418880232
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 13,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10123926681867,
+            "ppm_error": 0.5722004064476678,
+            "intensity": 81103.60261872118
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 4,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05429474728983,
+            "ppm_error": 0.8614541155348617,
+            "intensity": 70527.24563590283
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 9,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.06993799773265,
+            "ppm_error": 0.6585113666996641,
+            "intensity": 69923.19119154234
+          },
+          {
+            "product_key": "R2-OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 247.24202741922093,
+            "observed_mz": 247.24209883334143,
+            "ppm_error": 0.28884296591274444,
+            "intensity": 68338.36481230917
+          },
+          {
+            "product_key": "R2-OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 247.24202741922093,
+            "observed_mz": 247.24209883334143,
+            "ppm_error": 0.28884296591274444,
+            "intensity": 68338.36481230917
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08543078832656,
+            "ppm_error": -0.8963517037257367,
+            "intensity": 52336.66880499027
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "TG",
+      "name": "TG(26:1)",
+      "class_keyID": "TG(8:0_18:1_19:0COOH)",
+      "formula": "C48 H88 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+NH4",
+      "grade": "A",
+      "id_score": 0.11463523722303702,
+      "matched_ions": 13,
+      "total_theoretical_ions": 93,
+      "precursor_theoretical_mz": 810.6817453462409,
+      "precursor_ppm_error": -0.11536270129278232,
+      "intensity_score": 0.3385782586390287,
+      "total_score": 0.007642349148202468,
+      "final_score": 0.007642349148202468,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 10,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.0855820293576,
+            "ppm_error": 0.581105648141409,
+            "intensity": 137473.55181987383
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06997698454666,
+            "ppm_error": 1.236888346015271,
+            "intensity": 131790.13387990333
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 2,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05440456331802,
+            "ppm_error": 2.653339334148849,
+            "intensity": 112424.04468019107
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 14,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10110166320578,
+            "ppm_error": -0.6207691544836983,
+            "intensity": 96934.2776383902
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 3,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.0700158430353,
+            "ppm_error": 2.0143784960027578,
+            "intensity": 94032.82708496532
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 11,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10127226896861,
+            "ppm_error": 0.9827881678235217,
+            "intensity": 88913.85046032617
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 6,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08558137706207,
+            "ppm_error": 0.6571835463872168,
+            "intensity": 84929.4441722175
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 15,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11685494431228,
+            "ppm_error": 0.20752982435468162,
+            "intensity": 81679.74418880232
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 13,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10123926681867,
+            "ppm_error": 0.5722004064476678,
+            "intensity": 81103.60261872118
+          },
+          {
+            "product_key": "R1-OH-H2O_lv3",
+            "peak_index": 13,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10123926681867,
+            "ppm_error": 0.5722004064476678,
+            "intensity": 81103.60261872118
+          },
+          {
+            "product_key": "R1-OH-H2O_lv3",
+            "peak_index": 13,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10123926681867,
+            "ppm_error": 0.5722004064476678,
+            "intensity": 81103.60261872118
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 4,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05429474728983,
+            "ppm_error": 0.8614541155348617,
+            "intensity": 70527.24563590283
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 9,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.06993799773265,
+            "ppm_error": 0.6585113666996641,
+            "intensity": 69923.19119154234
+          },
+          {
+            "product_key": "R2-OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 247.24202741922093,
+            "observed_mz": 247.24209883334143,
+            "ppm_error": 0.28884296591274444,
+            "intensity": 68338.36481230917
+          },
+          {
+            "product_key": "R2-OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 247.24202741922093,
+            "observed_mz": 247.24209883334143,
+            "ppm_error": 0.28884296591274444,
+            "intensity": 68338.36481230917
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08543078832656,
+            "ppm_error": -0.8963517037257367,
+            "intensity": 52336.66880499027
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "HexCer",
+      "name": "HexCer(42:2)",
+      "class_keyID": "HexCer(d18:0_24:2)",
+      "formula": "C48 H91 N1 O8",
+      "subclass_key": "Ceramide monosaccharides_dihydrosphingosine",
+      "subclass_name": "Dihydroceramide monosaccharides (HexCer_NDS)",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.01691464852155206,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 810.681745346241,
+      "precursor_ppm_error": -0.1153627014330184,
+      "intensity_score": 0.13005632826414892,
+      "total_score": 0.012449181311862316,
+      "final_score": 0.00741869848672429,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 1,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.0446831211525,
+            "ppm_error": 4.877785924857571,
+            "intensity": 95187.38412622733
+          },
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 266.28422658480093,
+            "observed_mz": 266.28402233231617,
+            "ppm_error": -0.7670468783805704,
+            "intensity": 77508.39960534532
+          }
+        ]
+      },
+      "csa_key": [
+        "HexCer",
+        "Ceramide monosaccharides_dihydrosphingosine",
+        "+H"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1523 @@
+{
+  "source_file": "108_1005_start_208__PE(40:9)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "PE(40:9)+H",
+    "lipid_id": "PE(18:3_22:6)+H",
+    "subclass_name": "Diacylglycerophosphoethanolamines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "PE(18:3_22:6)+H"
+  },
+  "input": {
+    "precursor_mz": 786.504063434607,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 6.023538097050148,
+    "area": 22883.609114789964,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 26,
+    "base_peak_mz": 645.4864585444718,
+    "base_peak_intensity": 32567.678984322967,
+    "peaks": [
+      [
+        58.562324,
+        2405.23
+      ],
+      [
+        67.054317,
+        8123.77
+      ],
+      [
+        68.639857,
+        16499.84
+      ],
+      [
+        79.054175,
+        9234.41
+      ],
+      [
+        79.272836,
+        2688.35
+      ],
+      [
+        81.06984,
+        10165.12
+      ],
+      [
+        83.259277,
+        2309.73
+      ],
+      [
+        91.05433,
+        8386.26
+      ],
+      [
+        93.070025,
+        14742.39
+      ],
+      [
+        95.085558,
+        6655.05
+      ],
+      [
+        96.839669,
+        3727.0
+      ],
+      [
+        105.069885,
+        6444.75
+      ],
+      [
+        107.085682,
+        5783.91
+      ],
+      [
+        117.069821,
+        3157.73
+      ],
+      [
+        119.084967,
+        4159.35
+      ],
+      [
+        121.101542,
+        6914.09
+      ],
+      [
+        129.070775,
+        2182.48
+      ],
+      [
+        131.085927,
+        5951.57
+      ],
+      [
+        133.101647,
+        2543.8
+      ],
+      [
+        147.115583,
+        2776.73
+      ],
+      [
+        159.117066,
+        2574.99
+      ],
+      [
+        180.542339,
+        2357.48
+      ],
+      [
+        385.274587,
+        4714.96
+      ],
+      [
+        511.898652,
+        2446.49
+      ],
+      [
+        645.486459,
+        32567.68
+      ],
+      [
+        714.5313,
+        2767.91
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PE",
+      "name": "PE(40:9)",
+      "class_keyID": "PE(22:6_18:3)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.9521460355325844,
+      "matched_ions": 9,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.9757797064566286,
+      "total_score": 0.5950912722078652,
+      "final_score": 0.10544816592955479,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[PE]",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933208,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935507961359,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R1)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PE",
+      "name": "PE(40:9)",
+      "class_keyID": "PE(18:3_22:6)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.9521460355325844,
+      "matched_ions": 9,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.9757797064566286,
+      "total_score": 0.5950912722078652,
+      "final_score": 0.10544816592955479,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[PE]",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933208,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935507961359,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R2)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713108,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.245555061999531,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PC",
+      "name": "PC(35:6)",
+      "class_keyID": "PC(22:6_13:0)",
+      "formula": "C43 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "C",
+      "id_score": 0.42021908930751206,
+      "matched_ions": 8,
+      "total_theoretical_ions": 54,
+      "precursor_theoretical_mz": 786.504426046521,
+      "precursor_ppm_error": -0.4610424327366122,
+      "intensity_score": 0.6482430788735905,
+      "total_score": 0.17859311295569263,
+      "final_score": 0.00608267838815184,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R1)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "M+H-PC_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PC",
+      "name": "PC(35:6)",
+      "class_keyID": "PC(13:0_22:6)",
+      "formula": "C43 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.42021908930751206,
+      "matched_ions": 8,
+      "total_theoretical_ions": 54,
+      "precursor_theoretical_mz": 786.504426046521,
+      "precursor_ppm_error": -0.4610424327366122,
+      "intensity_score": 0.6482430788735905,
+      "total_score": 0.14451979261898562,
+      "final_score": 0.004922179834794517,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R2)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.27372147131086,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550618519897,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "PE",
+      "name": "PE(38:6)",
+      "class_keyID": "PE(22:6_16:0)",
+      "formula": "C43 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "B",
+      "id_score": 0.4228394974709052,
+      "matched_ions": 9,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 786.5044260465208,
+      "precursor_ppm_error": -0.46104243259206534,
+      "intensity_score": 0.6502610994599825,
+      "total_score": 0.19491139002169267,
+      "final_score": 0.00200445939038291,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[PE]",
+            "peak_index": 24,
+            "theoretical_mz": 645.485331307551,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": 1.7463401044018183,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R1)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "diacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "EtherOxPE",
+      "name": "EtherOxPE(20:4)",
+      "class_keyID": "EtherOxPE(O-20:4_15-deoxy-delta-1214-PGJ2)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "alkyl-oxidized",
+      "subclass_name": "1-alkyl,2-oxidized-acylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.18903804930774257,
+      "matched_ions": 1,
+      "total_theoretical_ions": 2,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.4347850610448139,
+      "total_score": 0.03308165862885495,
+      "final_score": 0.0019079015254207087,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL_head",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933208,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935507961359,
+            "intensity": 32567.678984322967
+          }
+        ]
+      },
+      "csa_key": [
+        "EtherOxPE",
+        "alkyl-oxidized",
+        "+H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "EtherOxPE",
+      "name": "EtherOxPE(24:7)",
+      "class_keyID": "EtherOxPE(O-24:7_Tetranor-12R-HETE)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "alkyl-oxidized",
+      "subclass_name": "1-alkyl,2-oxidized-acylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.18903804930774257,
+      "matched_ions": 1,
+      "total_theoretical_ions": 2,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.4347850610448139,
+      "total_score": 0.03308165862885495,
+      "final_score": 0.001907901525343055,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL_head",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933208,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935507961359,
+            "intensity": 32567.678984322967
+          }
+        ]
+      },
+      "csa_key": [
+        "EtherOxPE",
+        "alkyl-oxidized",
+        "+H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "PE",
+      "name": "PE(38:6)",
+      "class_keyID": "PE(16:0_22:6)",
+      "formula": "C43 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoethanolamines",
+      "adduct": "+Na",
+      "grade": "B",
+      "id_score": 0.4228394974709052,
+      "matched_ions": 9,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 786.5044260465208,
+      "precursor_ppm_error": -0.46104243259206534,
+      "intensity_score": 0.6502610994599825,
+      "total_score": 0.17372536936716082,
+      "final_score": 0.0017865833696891157,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[PE]",
+            "peak_index": 24,
+            "theoretical_mz": 645.485331307551,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": 1.7463401044018183,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "MG(R2)-OH",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713108,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.245555061999531,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "diacyl",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "PC",
+      "name": "PC(37:9)",
+      "class_keyID": "PC(25:8_12:1)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.35766406406634693,
+      "matched_ions": 7,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.5980502186826345,
+      "total_score": 0.0962941710947857,
+      "final_score": 0.0015113767967901426,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "PC",
+      "name": "PC(37:9)",
+      "class_keyID": "PC(27:8_10:1)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.35766406406634693,
+      "matched_ions": 7,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.5980502186826345,
+      "total_score": 0.0962941710947857,
+      "final_score": 0.0015113767967286276,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "BisMePA",
+      "name": "BisMePA(40:10)",
+      "class_keyID": "BisMePA(22:6_18:4)",
+      "formula": "C45 H69 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Bis-methyl Diacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "C",
+      "id_score": 0.4155763126876811,
+      "matched_ions": 7,
+      "total_theoretical_ions": 19,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.6446520865456662,
+      "total_score": 0.39479749705329703,
+      "final_score": 0.0013511097003426117,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[BisMePA,+NH4]+H",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933209,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935509722608,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C8H9",
+            "peak_index": 11,
+            "theoretical_mz": 105.06987671016094,
+            "observed_mz": 105.06988531516771,
+            "ppm_error": 0.08189794295747521,
+            "intensity": 6444.749407113475
+          },
+          {
+            "product_key": "C10H11",
+            "peak_index": 17,
+            "theoretical_mz": 131.08552677462094,
+            "observed_mz": 131.08592666038433,
+            "ppm_error": 3.0505714339733685,
+            "intensity": 5951.569902136759
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "[M+NH4]-NH3-HO-PO(OCH3)2-R2KETENE",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "C9H11",
+            "peak_index": 14,
+            "theoretical_mz": 119.08552677462093,
+            "observed_mz": 119.0849670650752,
+            "ppm_error": -4.700063566796376,
+            "intensity": 4159.347255165746
+          },
+          {
+            "product_key": "C10H13",
+            "peak_index": 18,
+            "theoretical_mz": 133.10117683908092,
+            "observed_mz": 133.10164670927716,
+            "ppm_error": 3.530173116419474,
+            "intensity": 2543.8027651025313
+          }
+        ]
+      },
+      "csa_key": [
+        "BisMePA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "BisMePA",
+      "name": "BisMePA(40:10)",
+      "class_keyID": "BisMePA(18:4_22:6)",
+      "formula": "C45 H69 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Bis-methyl Diacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "C",
+      "id_score": 0.4155763126876811,
+      "matched_ions": 7,
+      "total_theoretical_ions": 19,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.6446520865456662,
+      "total_score": 0.39479749705329703,
+      "final_score": 0.0013511097003426117,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[BisMePA,+NH4]+H",
+            "peak_index": 24,
+            "theoretical_mz": 645.4877369933209,
+            "observed_mz": 645.4864585444718,
+            "ppm_error": -1.9805935509722608,
+            "intensity": 32567.678984322967
+          },
+          {
+            "product_key": "C8H9",
+            "peak_index": 11,
+            "theoretical_mz": 105.06987671016094,
+            "observed_mz": 105.06988531516771,
+            "ppm_error": 0.08189794295747521,
+            "intensity": 6444.749407113475
+          },
+          {
+            "product_key": "C10H11",
+            "peak_index": 17,
+            "theoretical_mz": 131.08552677462094,
+            "observed_mz": 131.08592666038433,
+            "ppm_error": 3.0505714339733685,
+            "intensity": 5951.569902136759
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          },
+          {
+            "product_key": "[M+NH4]-NH3-HO-PO(OCH3)2-R1KETENE",
+            "peak_index": 22,
+            "theoretical_mz": 385.27372147131086,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550618519897,
+            "intensity": 4714.958152140815
+          },
+          {
+            "product_key": "C9H11",
+            "peak_index": 14,
+            "theoretical_mz": 119.08552677462093,
+            "observed_mz": 119.0849670650752,
+            "ppm_error": -4.700063566796376,
+            "intensity": 4159.347255165746
+          },
+          {
+            "product_key": "C10H13",
+            "peak_index": 18,
+            "theoretical_mz": 133.10117683908092,
+            "observed_mz": 133.10164670927716,
+            "ppm_error": 3.530173116419474,
+            "intensity": 2543.8027651025313
+          }
+        ]
+      },
+      "csa_key": [
+        "BisMePA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "PA",
+      "name": "PA(42:10)",
+      "class_keyID": "PA(22:6_20:4)",
+      "formula": "C45 H69 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.027367823543009758,
+      "matched_ions": 1,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.1654322324790721,
+      "total_score": 0.014231268242365074,
+      "final_score": 0.000793277274047249,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2+H2PO4+NH4]",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "PA",
+      "name": "PA(42:10)",
+      "class_keyID": "PA(20:4_22:6)",
+      "formula": "C45 H69 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphates",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.027367823543009758,
+      "matched_ions": 1,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 786.506831732291,
+      "precursor_ppm_error": -3.5197376198646775,
+      "intensity_score": 0.1654322324790721,
+      "total_score": 0.014231268242365074,
+      "final_score": 0.000793277274047249,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R1+H2PO4+NH4]",
+            "peak_index": 22,
+            "theoretical_mz": 385.2737214713109,
+            "observed_mz": 385.2745866246663,
+            "ppm_error": 2.2455550617044495,
+            "intensity": 4714.958152140815
+          }
+        ]
+      },
+      "csa_key": [
+        "PA",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "CerPG",
+      "name": "CerPG(42:10)",
+      "class_keyID": "CerPG(d18:4_24:6)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "Ceramide phosphoglycerol",
+      "subclass_name": "Ceramide phosphoglycerol",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "CerPG",
+        "Ceramide phosphoglycerol",
+        "+H"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "BisMePE",
+      "name": "BisMePE(38:9)",
+      "class_keyID": "BisMePE(27:8_11:1)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Bis-methyl Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "BisMePE",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 17,
+      "class_key": "BisMePE",
+      "name": "BisMePE(38:9)",
+      "class_keyID": "BisMePE(26:8_12:1)",
+      "formula": "C45 H72 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Bis-methyl Diacylglycerophosphoethanolamines",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 7,
+      "precursor_theoretical_mz": 786.5068317322908,
+      "precursor_ppm_error": -3.5197376197201313,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "BisMePE",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 18,
+      "class_key": "TG",
+      "name": "TG(O-49:19)",
+      "class_keyID": "TG(O-49:19)",
+      "formula": "",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "Alkyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.35766406406634693,
+      "matched_ions": 7,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 786.5092007140108,
+      "precursor_ppm_error": -6.531747370720968,
+      "intensity_score": 0.5980502186826345,
+      "total_score": 0.02384427093775646,
+      "final_score": 0.02384427093775646,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 19,
+      "class_key": "TG",
+      "name": "TG(P-49:18)",
+      "class_keyID": "TG(P-49:18)",
+      "formula": "",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.35766406406634693,
+      "matched_ions": 7,
+      "total_theoretical_ions": 26,
+      "precursor_theoretical_mz": 786.509200714011,
+      "precursor_ppm_error": -6.531747370865513,
+      "intensity_score": 0.5980502186826345,
+      "total_score": 0.02384427093775646,
+      "final_score": 0.02384427093775646,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H9",
+            "peak_index": 8,
+            "theoretical_mz": 93.06987671016094,
+            "observed_mz": 93.07002461041877,
+            "ppm_error": 1.5891313393471487,
+            "intensity": 14742.391362963435
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 5,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.06983971974829,
+            "ppm_error": -0.4562781412037122,
+            "intensity": 10165.12368454977
+          },
+          {
+            "product_key": "C6H7",
+            "peak_index": 3,
+            "theoretical_mz": 79.05422664570094,
+            "observed_mz": 79.05417536501136,
+            "ppm_error": -0.6486773921074646,
+            "intensity": 9234.40756178016
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 1,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05431731211787,
+            "ppm_error": 1.3521357485314018,
+            "intensity": 8123.774238954591
+          },
+          {
+            "product_key": "C9H13",
+            "peak_index": 15,
+            "theoretical_mz": 121.10117683908094,
+            "observed_mz": 121.10154248849948,
+            "ppm_error": 3.0193713065773458,
+            "intensity": 6914.087494870796
+          },
+          {
+            "product_key": "C7H11",
+            "peak_index": 9,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08555751439897,
+            "ppm_error": 0.323285562830377,
+            "intensity": 6655.053784864475
+          },
+          {
+            "product_key": "C8H11",
+            "peak_index": 12,
+            "theoretical_mz": 107.08552677462093,
+            "observed_mz": 107.08568177809404,
+            "ppm_error": 1.4474736015191623,
+            "intensity": 5783.9125171760315
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1180 @@
+{
+  "source_file": "108_630_start_462__PS(38:4)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "PS(38:4)-H",
+    "lipid_id": "PS(20:4_18:0)-H",
+    "subclass_name": "Diacylglycerophosphoserines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C44 H77 N1 O10 P1",
+    "name": "PS(20:4_18:0)-H"
+  },
+  "input": {
+    "precursor_mz": 810.5306501283702,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 7.873153404244306,
+    "area": 21115.285718361745,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 9,
+    "base_peak_mz": 283.26394855815965,
+    "base_peak_intensity": 18074.096846456203,
+    "peaks": [
+      [
+        76.992162,
+        2279.9
+      ],
+      [
+        78.959243,
+        7571.97
+      ],
+      [
+        96.969474,
+        2554.03
+      ],
+      [
+        152.995656,
+        13483.97
+      ],
+      [
+        200.840728,
+        2162.97
+      ],
+      [
+        228.687443,
+        3324.89
+      ],
+      [
+        283.263949,
+        18074.1
+      ],
+      [
+        723.500836,
+        2749.95
+      ],
+      [
+        810.530238,
+        9907.23
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PC",
+      "name": "PC(18:4)",
+      "class_keyID": "PC(18:4_19:0COOH)",
+      "formula": "C45 H80 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "A",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 49,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.6882021705003072,
+      "final_score": 0.46533888845237487,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H-CO2",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R2-H-CO2_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R2-H-CO2_M-CH3_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-R1-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-CH3",
+            "peak_index": 8,
+            "theoretical_mz": 810.529058260169,
+            "observed_mz": 810.5302378405236,
+            "ppm_error": 1.455321487308285,
+            "intensity": 9907.23130144517
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PS",
+      "name": "PS(38:4)",
+      "class_keyID": "PS(20:4_18:0)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoserines",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.6543478260869565,
+      "final_score": 0.3864835468849984,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R2-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          },
+          {
+            "product_key": "M-SERINE+H2O-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.497029855449,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.260961016582694,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "PS",
+        "diacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PS",
+      "name": "PS(38:4)",
+      "class_keyID": "PS(18:0_20:4)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphoserines",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.6543478260869565,
+      "final_score": 0.3864835468849984,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          },
+          {
+            "product_key": "M-SERINE+H2O-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.497029855449,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.260961016582694,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "PS",
+        "diacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PC",
+      "name": "PC(18:0)",
+      "class_keyID": "PC(18:0_19:4COOH)",
+      "formula": "C45 H80 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 49,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.6788376220053238,
+      "final_score": 0.36720551954547465,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_M-CH3_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-R1-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-CH3",
+            "peak_index": 8,
+            "theoretical_mz": 810.529058260169,
+            "observed_mz": 810.5302378405236,
+            "ppm_error": 1.455321487308285,
+            "intensity": 9907.23130144517
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "PC",
+      "name": "PC(18:0)",
+      "class_keyID": "PC(18:0_18:4COOH)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.5307214524605829,
+      "final_score": 0.1963824072456885,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_M-CH3_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-R1-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "PE",
+      "name": "PE(20:4)",
+      "class_keyID": "PE(20:4_19:0COOH)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 30,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.475,
+      "final_score": 0.16900369771914414,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H-CO2",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R2-H-CO2_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955908,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.1606787390432467,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955908,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.1606787390432467,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "-H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "PE",
+      "name": "PE(18:0)",
+      "class_keyID": "PE(18:0_21:4COOH)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 30,
+      "precursor_theoretical_mz": 810.5290582601689,
+      "precursor_ppm_error": 1.963986590126369,
+      "intensity_score": 1.0,
+      "total_score": 0.475,
+      "final_score": 0.16900369771914414,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955908,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.1606787390432467,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955908,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.1606787390432467,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "carboxylic",
+        "-H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "CL",
+      "name": "CL(62:8)",
+      "class_keyID": "CL(20:4_18:0_24:4_22:4CHO)",
+      "formula": "C93 H156 O18 P2",
+      "subclass_key": "4-aldehyde diacyl-diacyl",
+      "subclass_name": "4-aldehyde Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.5310696361688,
+      "precursor_ppm_error": -0.5175715210833375,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.053572156180928955,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.4970298554489,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.26096101673983,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "4-aldehyde diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "CL",
+      "name": "CL(62:8)",
+      "class_keyID": "CL(18:0_20:4_24:4_22:4CHO)",
+      "formula": "C93 H156 O18 P2",
+      "subclass_key": "4-aldehyde diacyl-diacyl",
+      "subclass_name": "4-aldehyde Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.5310696361688,
+      "precursor_ppm_error": -0.5175715210833375,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.053572156180928955,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.4970298554489,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.26096101673983,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "4-aldehyde diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "CL",
+      "name": "CL(62:8)",
+      "class_keyID": "CL(20:4_18:0_22:4CHO_24:4)",
+      "formula": "C93 H156 O18 P2",
+      "subclass_key": "3-aldehyde diacyl-diacyl",
+      "subclass_name": "3-aldehyde Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.5310696361688,
+      "precursor_ppm_error": -0.5175715210833375,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.053572156180928955,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.07810616819516,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.4970298554489,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.26096101673983,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3-aldehyde diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "CL",
+      "name": "CL(62:8)",
+      "class_keyID": "CL(18:0_20:4_22:4CHO_24:4)",
+      "formula": "C93 H156 O18 P2",
+      "subclass_key": "3-aldehyde diacyl-diacyl",
+      "subclass_name": "3-aldehyde Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.5310696361688,
+      "precursor_ppm_error": -0.5175715210833375,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.053572156180928955,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.4970298554489,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.26096101673983,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3-aldehyde diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "PC",
+      "name": "PC(29:4)",
+      "class_keyID": "PC(29:4_7:0COOH)",
+      "formula": "C44 H78 N1 O10 P1",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Diacylglycerophosphocholines",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.6181466585812035,
+      "matched_ions": 2,
+      "total_theoretical_ions": 48,
+      "precursor_theoretical_mz": 810.529058260169,
+      "precursor_ppm_error": 1.9639865899861062,
+      "intensity_score": 0.7862230336114578,
+      "total_score": 0.1538967612720284,
+      "final_score": 0.04225817014234191,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-R1-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "carboxylic",
+        "-H"
+      ]
+    },
+    {
+      "rank": 13,
+      "class_key": "PC",
+      "name": "PC(35:5)",
+      "class_keyID": "PC(20:4_15:1)",
+      "formula": "C43 H76 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "D",
+      "id_score": 0.33901589812683247,
+      "matched_ions": 2,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 810.5290582601691,
+      "precursor_ppm_error": 1.9639865898458435,
+      "intensity_score": 0.5822507175837849,
+      "total_score": 0.030134746500162887,
+      "final_score": 0.007946675143345489,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 14,
+      "class_key": "PC",
+      "name": "PC(35:5)",
+      "class_keyID": "PC(19:3_16:2)",
+      "formula": "C43 H76 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "D",
+      "id_score": 0.33901589812683247,
+      "matched_ions": 2,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 810.5290582601691,
+      "precursor_ppm_error": 1.9639865898458435,
+      "intensity_score": 0.5822507175837849,
+      "total_score": 0.030134746500162887,
+      "final_score": 0.007946675143345489,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 15,
+      "class_key": "PC",
+      "name": "PC(34:5)",
+      "class_keyID": "PC(28:5_6:0)",
+      "formula": "C42 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "D",
+      "id_score": 0.33901589812683247,
+      "matched_ions": 2,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 810.529058260169,
+      "precursor_ppm_error": 1.9639865899861062,
+      "intensity_score": 0.5822507175837849,
+      "total_score": 0.030134746500162887,
+      "final_score": 0.007946675143170361,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 16,
+      "class_key": "PC",
+      "name": "PC(34:5)",
+      "class_keyID": "PC(24:5_10:0)",
+      "formula": "C42 H74 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "D",
+      "id_score": 0.33901589812683247,
+      "matched_ions": 2,
+      "total_theoretical_ions": 45,
+      "precursor_theoretical_mz": 810.529058260169,
+      "precursor_ppm_error": 1.9639865899861062,
+      "intensity_score": 0.5822507175837849,
+      "total_score": 0.030134746500162887,
+      "final_score": 0.007946675143170361,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 3,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99565629054754,
+            "ppm_error": -1.160678738857479,
+            "intensity": 13483.974277672936
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95924307184933,
+            "ppm_error": 2.389020633570802,
+            "intensity": 7571.971372832066
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "diacyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 17,
+      "class_key": "CL",
+      "name": "CL(38:4)",
+      "class_keyID": "CL(20:4_18:0_22:3COOH_20:0COOH)",
+      "formula": "C89 H156 O21 P2",
+      "subclass_key": "3,4-carboxylic diacyl-diacyl",
+      "subclass_name": "3,4-carboxylic-Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.523441565524,
+      "precursor_ppm_error": 8.89371297185592,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.0022883234991554102,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.497029855449,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.260961016582694,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3,4-carboxylic diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 18,
+      "class_key": "CL",
+      "name": "CL(38:4)",
+      "class_keyID": "CL(20:4_18:0_22:2COOH_20:1COOH)",
+      "formula": "C89 H156 O21 P2",
+      "subclass_key": "3,4-carboxylic diacyl-diacyl",
+      "subclass_name": "3,4-carboxylic-Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.42383439852197036,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 810.523441565524,
+      "precursor_ppm_error": 8.89371297185592,
+      "intensity_score": 0.6510256512012184,
+      "total_score": 0.21191719926098518,
+      "final_score": 0.0022883234991554102,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 6,
+            "theoretical_mz": 283.2642539470991,
+            "observed_mz": 283.26394855815965,
+            "ppm_error": -1.0781061683958324,
+            "intensity": 18074.096846456203
+          },
+          {
+            "product_key": "PA(R1/R2)-H",
+            "peak_index": 7,
+            "theoretical_mz": 723.497029855449,
+            "observed_mz": 723.5008361451187,
+            "ppm_error": 5.260961016582694,
+            "intensity": 2749.94761830121
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3,4-carboxylic diacyl-diacyl",
+        "-2H"
+      ]
+    }
+  ]
+}

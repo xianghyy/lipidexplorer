@@ -1,0 +1,147 @@
+{
+  "source_file": "110_290_start_018__PFAA(18:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "PFAA(18:0)+H",
+    "lipid_id": "PFAA(18:0)+H",
+    "subclass_name": "Primary amides",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "PFAA(18:0)+H"
+  },
+  "input": {
+    "precursor_mz": 284.2940383214899,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 4.121179378110558,
+    "area": 1271853.245629862,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 5,
+    "base_peak_mz": 284.2940332170407,
+    "base_peak_intensity": 11441207.005223922,
+    "peaks": [
+      [
+        57.069737,
+        227035.03
+      ],
+      [
+        74.059843,
+        117110.14
+      ],
+      [
+        88.07539,
+        520843.9
+      ],
+      [
+        102.091055,
+        308708.53
+      ],
+      [
+        284.294033,
+        11441207.01
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PFAA",
+      "name": "PFAA(18:0)",
+      "class_keyID": "PFAA(18:0)",
+      "formula": "C18 H37 N1 O1",
+      "subclass_key": "Primary amides",
+      "subclass_name": "Primary amides",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.20407845417378262,
+      "matched_ions": 4,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 284.2947912688309,
+      "precursor_ppm_error": -2.648473922673012,
+      "intensity_score": 0.4517504335070224,
+      "total_score": 0.1822129055123059,
+      "final_score": 0.08946221282301556,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C4 H10 N O",
+            "peak_index": 2,
+            "theoretical_mz": 88.07569036639093,
+            "observed_mz": 88.07538963892924,
+            "ppm_error": -3.4144207151933785,
+            "intensity": 520843.89749451185
+          },
+          {
+            "product_key": "C5 H12 N O",
+            "peak_index": 3,
+            "theoretical_mz": 102.09134043085093,
+            "observed_mz": 102.09105549241677,
+            "ppm_error": -2.7910147223112594,
+            "intensity": 308708.5279219293
+          },
+          {
+            "product_key": "NL[C4 H9]",
+            "peak_index": 0,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.06973732817124,
+            "ppm_error": -2.4423040266638356,
+            "intensity": 227035.03118270627
+          },
+          {
+            "product_key": "C3 H8 N O",
+            "peak_index": 1,
+            "theoretical_mz": 74.06004030193094,
+            "observed_mz": 74.05984330260135,
+            "ppm_error": -2.6599949012393984,
+            "intensity": 117110.14351284133
+          }
+        ]
+      },
+      "csa_key": [
+        "PFAA",
+        "Primary amides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "SPB",
+      "name": "SPB(18:1)",
+      "class_keyID": "SPB(d18:1)",
+      "formula": "C18 H37 N1 O1",
+      "subclass_key": "deoxySphingosine",
+      "subclass_name": "deoxysphingolipids",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 284.2947912688309,
+      "precursor_ppm_error": -2.648473922673012,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "SPB",
+        "deoxySphingosine",
+        "+H"
+      ]
+    }
+  ]
+}

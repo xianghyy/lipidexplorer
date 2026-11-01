@@ -1,0 +1,300 @@
+{
+  "source_file": "101_204_start_053__DGMG(12:0)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "DGMG(12:0)-H",
+    "lipid_id": "DGMG(12:0)-H",
+    "subclass_name": "Digalactosylmonoacylglycerols_DGMG",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "DGMG(12:0)-H"
+  },
+  "input": {
+    "precursor_mz": 597.3131237633136,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 1.8296734401602954,
+    "area": 12415426.283976428,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 24,
+    "base_peak_mz": 124.01692312298456,
+    "base_peak_intensity": 705460.5040158008,
+    "peaks": [
+      [
+        71.014005,
+        476188.91
+      ],
+      [
+        73.029789,
+        85485.11
+      ],
+      [
+        83.013931,
+        90842.18
+      ],
+      [
+        85.029638,
+        197299.53
+      ],
+      [
+        89.024634,
+        511681.28
+      ],
+      [
+        90.027884,
+        72165.03
+      ],
+      [
+        97.029839,
+        72607.64
+      ],
+      [
+        101.02457,
+        661883.32
+      ],
+      [
+        102.028226,
+        132532.36
+      ],
+      [
+        113.024584,
+        326667.62
+      ],
+      [
+        119.03513,
+        206509.69
+      ],
+      [
+        124.016923,
+        705460.5
+      ],
+      [
+        143.035589,
+        48081.16
+      ],
+      [
+        161.046036,
+        79501.91
+      ],
+      [
+        187.042353,
+        48481.54
+      ],
+      [
+        229.259169,
+        119648.47
+      ],
+      [
+        229.291454,
+        178738.95
+      ],
+      [
+        235.083169,
+        91964.72
+      ],
+      [
+        348.24967,
+        93657.11
+      ],
+      [
+        492.290535,
+        225952.44
+      ],
+      [
+        510.303531,
+        266540.06
+      ],
+      [
+        551.307729,
+        392528.16
+      ],
+      [
+        578.308182,
+        219008.85
+      ],
+      [
+        598.316011,
+        372514.21
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "DGMG",
+      "name": "DGMG(12:0)",
+      "class_keyID": "DGMG(12:0)",
+      "formula": "C27 H50 O14",
+      "subclass_key": "Digalactosylmonoacylglycerol",
+      "subclass_name": "Digalactosylmonoacylglycerols_DGMG",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.01620255171573498,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 597.3127798331591,
+      "precursor_ppm_error": 0.5757957406870269,
+      "intensity_score": 0.12728924430498822,
+      "total_score": 0.009540062450224757,
+      "final_score": 0.006119347578931166,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R1-GAL-H",
+            "peak_index": 17,
+            "theoretical_mz": 235.08232640034907,
+            "observed_mz": 235.0831691381126,
+            "ppm_error": 3.5848622753752513,
+            "intensity": 91964.72346234998
+          }
+        ]
+      },
+      "csa_key": [
+        "DGMG",
+        "Digalactosylmonoacylglycerol",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "CL",
+      "name": "CL(40:1)",
+      "class_keyID": "CL(24:0_16:1_5:1COOH_4:1COOH)",
+      "formula": "C58 H102 O21 P2",
+      "subclass_key": "3,4-carboxylic diacyl-diacyl",
+      "subclass_name": "3,4-carboxylic-Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.11865670767472115,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 597.3121656953141,
+      "precursor_ppm_error": 1.6039653208162818,
+      "intensity_score": 0.3444658294732892,
+      "total_score": 0.03164178871325898,
+      "final_score": 0.0011623552263970841,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R4-H-CO2",
+            "peak_index": 0,
+            "theoretical_mz": 71.01385291573906,
+            "observed_mz": 71.01400496382999,
+            "ppm_error": 2.141104653276051,
+            "intensity": 476188.9096311943
+          },
+          {
+            "product_key": "R3-H-CO2",
+            "peak_index": 3,
+            "theoretical_mz": 85.02950298019907,
+            "observed_mz": 85.02963849090715,
+            "ppm_error": 1.593690464220311,
+            "intensity": 197299.53217154363
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3,4-carboxylic diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "CL",
+      "name": "CL(40:1)",
+      "class_keyID": "CL(24:0_16:1_4:1COOH_5:1COOH)",
+      "formula": "C58 H102 O21 P2",
+      "subclass_key": "3,4-carboxylic diacyl-diacyl",
+      "subclass_name": "3,4-carboxylic-Diacylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.11865670767472115,
+      "matched_ions": 2,
+      "total_theoretical_ions": 20,
+      "precursor_theoretical_mz": 597.3121656953141,
+      "precursor_ppm_error": 1.6039653208162818,
+      "intensity_score": 0.3444658294732892,
+      "total_score": 0.03164178871325898,
+      "final_score": 0.0011623552263970841,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R3-H-CO2",
+            "peak_index": 0,
+            "theoretical_mz": 71.01385291573906,
+            "observed_mz": 71.01400496382999,
+            "ppm_error": 2.141104653276051,
+            "intensity": 476188.9096311943
+          },
+          {
+            "product_key": "R4-H-CO2",
+            "peak_index": 3,
+            "theoretical_mz": 85.02950298019907,
+            "observed_mz": 85.02963849090715,
+            "ppm_error": 1.593690464220311,
+            "intensity": 197299.53217154363
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "3,4-carboxylic diacyl-diacyl",
+        "-2H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "CL",
+      "name": "CL(51:14)",
+      "class_keyID": "CL(O-29:8_22:6_5:1CHO)",
+      "formula": "C65 H98 O16 P2",
+      "subclass_key": "aldehyde monoalkyl-diacyl",
+      "subclass_name": "aldehyde-Monoalkylglycerophosphoglycerophosphodiacylglycerols",
+      "adduct": "-2H",
+      "grade": "C",
+      "id_score": 0.057553036128304466,
+      "matched_ions": 1,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 597.309229081929,
+      "precursor_ppm_error": 6.520377042572261,
+      "intensity_score": 0.23990213864887588,
+      "total_score": 0.008824798873006683,
+      "final_score": 7.717728508381728e-05,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R3-H",
+            "peak_index": 9,
+            "theoretical_mz": 113.02441759976908,
+            "observed_mz": 113.02458376055135,
+            "ppm_error": 1.4701317272835257,
+            "intensity": 326667.62278055557
+          }
+        ]
+      },
+      "csa_key": [
+        "CL",
+        "aldehyde monoalkyl-diacyl",
+        "-2H"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "source_file": "109_276_start_146__SPH(d18:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "SPH(d18:0)+H",
+    "lipid_id": "SPH(d18:0)+H",
+    "subclass_name": "Sphinganine base",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "SPH(d18:0)+H"
+  },
+  "input": {
+    "precursor_mz": 302.3046273481904,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.3713139893016226,
+    "area": 3194617.778881152,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 4,
+    "base_peak_mz": 302.3046297856779,
+    "base_peak_intensity": 31913879.192340434,
+    "peaks": [
+      [
+        88.075412,
+        820262.47
+      ],
+      [
+        106.086038,
+        867722.51
+      ],
+      [
+        284.294528,
+        1099645.45
+      ],
+      [
+        302.30463,
+        31913879.19
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "SPB",
+      "name": "SPB(18:0)",
+      "class_keyID": "SPB(d18:0)",
+      "formula": "C18 H39 N1 O2",
+      "subclass_key": "Sphinganine",
+      "subclass_name": "Sphinganine base",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.03168869198105352,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 302.3053559528609,
+      "precursor_ppm_error": -2.4101613025952098,
+      "intensity_score": 0.178013179234161,
+      "total_score": 0.01457679831128462,
+      "final_score": 0.007510432782636184,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 2,
+            "theoretical_mz": 284.294791268831,
+            "observed_mz": 284.29452830042464,
+            "ppm_error": -0.9249849607112766,
+            "intensity": 1099645.4498597393
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "Sphinganine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "WE",
+      "name": "WE(18:0)",
+      "class_keyID": "WE(O-14:0_4:0)",
+      "formula": "C18 H36 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.025005324552612063,
+      "matched_ions": 1,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 302.3053559528609,
+      "precursor_ppm_error": -2.4101613025952098,
+      "intensity_score": 0.15813071982575702,
+      "total_score": 0.0028231818043271675,
+      "final_score": 0.0008407550866234117,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2+H",
+            "peak_index": 1,
+            "theoretical_mz": 106.0862550504209,
+            "observed_mz": 106.08603807739257,
+            "ppm_error": -2.0452510857959854,
+            "intensity": 867722.5106983326
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "WE",
+      "name": "WE(18:0)",
+      "class_keyID": "WE(O-9:0_9:0)",
+      "formula": "C18 H36 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 302.3053559528609,
+      "precursor_ppm_error": -2.4101613025952098,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    }
+  ]
+}

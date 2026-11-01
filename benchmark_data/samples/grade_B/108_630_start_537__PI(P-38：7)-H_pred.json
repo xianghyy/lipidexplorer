@@ -1,0 +1,668 @@
+{
+  "source_file": "108_630_start_537__PI(P-38:7)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "PI(P-38:7)-H",
+    "lipid_id": "PI(P-20:6_18:1)-H",
+    "subclass_name": "\"1-(1Z-alkenyl),2-acylglycerophosphoinositols \"",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C47 H76 O12 P1",
+    "name": "PI(P-20:6_18:1)-H"
+  },
+  "input": {
+    "precursor_mz": 863.5074361557952,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 6.082307261904762,
+    "area": 37693.768247969485,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 23,
+    "base_peak_mz": 795.5204658478201,
+    "base_peak_intensity": 73420.49701343068,
+    "peaks": [
+      [
+        78.284447,
+        2207.46
+      ],
+      [
+        78.958983,
+        11447.07
+      ],
+      [
+        88.620279,
+        2571.38
+      ],
+      [
+        89.0873,
+        2755.66
+      ],
+      [
+        96.846404,
+        5700.15
+      ],
+      [
+        104.783648,
+        2114.53
+      ],
+      [
+        124.099723,
+        2319.63
+      ],
+      [
+        152.995946,
+        13787.44
+      ],
+      [
+        171.006297,
+        2246.9
+      ],
+      [
+        200.302021,
+        2491.39
+      ],
+      [
+        204.638417,
+        2886.55
+      ],
+      [
+        228.991291,
+        2827.26
+      ],
+      [
+        259.24287,
+        5809.07
+      ],
+      [
+        267.23305,
+        7547.48
+      ],
+      [
+        281.248394,
+        38687.84
+      ],
+      [
+        303.233303,
+        33027.75
+      ],
+      [
+        319.217469,
+        2609.7
+      ],
+      [
+        327.234671,
+        4546.75
+      ],
+      [
+        520.124057,
+        2596.82
+      ],
+      [
+        600.564324,
+        2690.08
+      ],
+      [
+        795.520466,
+        73420.5
+      ],
+      [
+        803.543324,
+        17324.02
+      ],
+      [
+        863.532349,
+        14242.78
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "PI",
+      "name": "PI(38:8)",
+      "class_keyID": "PI(O-18:4_20:4)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoinositols",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.2504173650087919,
+      "matched_ions": 4,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 863.507988462649,
+      "precursor_ppm_error": -0.6396082736916834,
+      "intensity_score": 0.5004171909604944,
+      "total_score": 0.12520868250439596,
+      "final_score": 0.05766225627359947,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 15,
+            "theoretical_mz": 303.2329538181791,
+            "observed_mz": 303.2333027663634,
+            "ppm_error": 1.1507594405634327,
+            "intensity": 33027.754806879544
+          },
+          {
+            "product_key": "R2-H_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 303.2329538181791,
+            "observed_mz": 303.2333027663634,
+            "ppm_error": 1.1507594405634327,
+            "intensity": 33027.754806879544
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 152.9958338695591,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.731706411363164,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          },
+          {
+            "product_key": "R2-H-CO2",
+            "peak_index": 12,
+            "theoretical_mz": 259.2431245790391,
+            "observed_mz": 259.2428701571012,
+            "ppm_error": -0.9814028367968318,
+            "intensity": 5809.072490855082
+          },
+          {
+            "product_key": "R2-H-CO2_lv3",
+            "peak_index": 12,
+            "theoretical_mz": 259.2431245790391,
+            "observed_mz": 259.2428701571012,
+            "ppm_error": -0.9814028367968318,
+            "intensity": 5809.072490855082
+          }
+        ]
+      },
+      "csa_key": [
+        "PI",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PI",
+      "name": "PI(38:7)",
+      "class_keyID": "PI(P-18:3_20:4)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-(1Z-alkenyl),2-acylglycerophosphoinositols",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.2504173650087919,
+      "matched_ions": 4,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 863.507988462649,
+      "precursor_ppm_error": -0.6396082736916834,
+      "intensity_score": 0.5004171909604944,
+      "total_score": 0.12520868250439596,
+      "final_score": 0.05766225627359947,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 15,
+            "theoretical_mz": 303.2329538181791,
+            "observed_mz": 303.2333027663634,
+            "ppm_error": 1.1507594405634327,
+            "intensity": 33027.754806879544
+          },
+          {
+            "product_key": "R2-H_lv3",
+            "peak_index": 15,
+            "theoretical_mz": 303.2329538181791,
+            "observed_mz": 303.2333027663634,
+            "ppm_error": 1.1507594405634327,
+            "intensity": 33027.754806879544
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 152.9958338695591,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.731706411363164,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          },
+          {
+            "product_key": "R2-H-CO2",
+            "peak_index": 12,
+            "theoretical_mz": 259.2431245790391,
+            "observed_mz": 259.2428701571012,
+            "ppm_error": -0.9814028367968318,
+            "intensity": 5809.072490855082
+          },
+          {
+            "product_key": "R2-H-CO2_lv3",
+            "peak_index": 12,
+            "theoretical_mz": 259.2431245790391,
+            "observed_mz": 259.2428701571012,
+            "ppm_error": -0.9814028367968318,
+            "intensity": 5809.072490855082
+          }
+        ]
+      },
+      "csa_key": [
+        "PI",
+        "alkenyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PI",
+      "name": "PI(38:7)",
+      "class_keyID": "PI(P-20:6_18:1)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-(1Z-alkenyl),2-acylglycerophosphoinositols",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.24983505514057763,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 863.507988462649,
+      "precursor_ppm_error": -0.6396082736916834,
+      "intensity_score": 0.499835027924792,
+      "total_score": 0.11867165119177438,
+      "final_score": 0.05403564662475292,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 14,
+            "theoretical_mz": 281.2486038826391,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977710536514,
+            "intensity": 38687.8385241957
+          },
+          {
+            "product_key": "R2-H_lv3",
+            "peak_index": 14,
+            "theoretical_mz": 281.2486038826391,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977710536514,
+            "intensity": 38687.8385241957
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 152.9958338695591,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.731706411363164,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          }
+        ]
+      },
+      "csa_key": [
+        "PI",
+        "alkenyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "OxPA",
+      "name": "OxPA(26:3)",
+      "class_keyID": "OxPA(26:3_18-hydroxy-18-oxo-dinorleukotriene_B4)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.10740877421806144,
+      "matched_ions": 3,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 863.5079884626489,
+      "precursor_ppm_error": -0.6396082735600266,
+      "intensity_score": 0.327732778675038,
+      "total_score": 0.058430373174625426,
+      "final_score": 0.029560318731908567,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 7,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.7317064117347001,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          },
+          {
+            "product_key": "GP-H",
+            "peak_index": 8,
+            "theoretical_mz": 171.0063985535891,
+            "observed_mz": 171.00629698081582,
+            "ppm_error": -0.5939706007147326,
+            "intensity": 2246.9020526408935
+          }
+        ]
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "-H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "OxPA",
+      "name": "OxPA(24:6)",
+      "class_keyID": "OxPA(24:6_TXB1)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized phosphatidic acids",
+      "adduct": "-H",
+      "grade": "C",
+      "id_score": 0.10740877421806144,
+      "matched_ions": 3,
+      "total_theoretical_ions": 12,
+      "precursor_theoretical_mz": 863.5079884626489,
+      "precursor_ppm_error": -0.6396082735600266,
+      "intensity_score": 0.327732778675038,
+      "total_score": 0.058430373174625426,
+      "final_score": 0.029560318731908567,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 7,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.7317064117347001,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          },
+          {
+            "product_key": "GP-H",
+            "peak_index": 8,
+            "theoretical_mz": 171.0063985535891,
+            "observed_mz": 171.00629698081582,
+            "ppm_error": -0.5939706007147326,
+            "intensity": 2246.9020526408935
+          }
+        ]
+      },
+      "csa_key": [
+        "OxPA",
+        "oxidized",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "PI",
+      "name": "PI(38:8)",
+      "class_keyID": "PI(O-16:2_22:6)",
+      "formula": "C47 H77 O12 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoinositols",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.11639755155967235,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 863.507988462649,
+      "precursor_ppm_error": -0.6396082736916834,
+      "intensity_score": 0.34117085391292196,
+      "total_score": 0.055288836990844366,
+      "final_score": 0.028200120428067462,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 152.9958338695591,
+            "observed_mz": 152.99594581759166,
+            "ppm_error": 0.731706411363164,
+            "intensity": 13787.443032201874
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 1,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95898275732705,
+            "ppm_error": -0.907808642504566,
+            "intensity": 11447.07402134955
+          },
+          {
+            "product_key": "R2-H",
+            "peak_index": 17,
+            "theoretical_mz": 327.2329538181791,
+            "observed_mz": 327.2346708082053,
+            "ppm_error": 5.246996080767551,
+            "intensity": 4546.754733908303
+          },
+          {
+            "product_key": "R2-H_lv3",
+            "peak_index": 17,
+            "theoretical_mz": 327.2329538181791,
+            "observed_mz": 327.2346708082053,
+            "ppm_error": 5.246996080767551,
+            "intensity": 4546.754733908303
+          }
+        ]
+      },
+      "csa_key": [
+        "PI",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "DGDG",
+      "name": "DGDG(26:2)",
+      "class_keyID": "DGDG(8:0_18:2)",
+      "formula": "C41 H72 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+CH3COO",
+      "grade": "C",
+      "id_score": 0.15120810526461592,
+      "matched_ions": 1,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 863.500974529849,
+      "precursor_ppm_error": 7.483055765701583,
+      "intensity_score": 0.388854864010489,
+      "total_score": 0.06955572842172332,
+      "final_score": 0.0027824143136290927,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 14,
+            "theoretical_mz": 281.24860388263915,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977712557622,
+            "intensity": 38687.8385241957
+          }
+        ]
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "DGDG",
+      "name": "DGDG(26:2)",
+      "class_keyID": "DGDG(18:2_8:0)",
+      "formula": "C41 H72 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+CH3COO",
+      "grade": "C",
+      "id_score": 0.15120810526461592,
+      "matched_ions": 1,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 863.500974529849,
+      "precursor_ppm_error": 7.483055765701583,
+      "intensity_score": 0.388854864010489,
+      "total_score": 0.06955572842172332,
+      "final_score": 0.0027824143136290927,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 14,
+            "theoretical_mz": 281.24860388263915,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977712557622,
+            "intensity": 38687.8385241957
+          }
+        ]
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "DGDG",
+      "name": "DGDG(27:2)",
+      "class_keyID": "DGDG(9:0_18:2)",
+      "formula": "C42 H74 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+HCOO",
+      "grade": "C",
+      "id_score": 0.15120810526461592,
+      "matched_ions": 1,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 863.5009745298489,
+      "precursor_ppm_error": 7.4830557658332415,
+      "intensity_score": 0.388854864010489,
+      "total_score": 0.06955572842172332,
+      "final_score": 0.002782414313409791,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2-H",
+            "peak_index": 14,
+            "theoretical_mz": 281.24860388263915,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977712557622,
+            "intensity": 38687.8385241957
+          }
+        ]
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "DGDG",
+      "name": "DGDG(27:2)",
+      "class_keyID": "DGDG(18:2_9:0)",
+      "formula": "C42 H74 O15",
+      "subclass_key": "Digalactosyldiacylglycerol",
+      "subclass_name": "Digalactosyldiacylglycerols_DGDG",
+      "adduct": "+HCOO",
+      "grade": "C",
+      "id_score": 0.15120810526461592,
+      "matched_ions": 1,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 863.5009745298489,
+      "precursor_ppm_error": 7.4830557658332415,
+      "intensity_score": 0.388854864010489,
+      "total_score": 0.06955572842172332,
+      "final_score": 0.002782414313409791,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 14,
+            "theoretical_mz": 281.24860388263915,
+            "observed_mz": 281.2483938468086,
+            "ppm_error": -0.7467977712557622,
+            "intensity": 38687.8385241957
+          }
+        ]
+      },
+      "csa_key": [
+        "DGDG",
+        "Digalactosyldiacylglycerol",
+        "+HCOO"
+      ]
+    }
+  ]
+}

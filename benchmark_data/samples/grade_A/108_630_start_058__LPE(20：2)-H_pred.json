@@ -1,0 +1,669 @@
+{
+  "source_file": "108_630_start_058__LPE(20:2)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "LPE(20:2)-H",
+    "lipid_id": "LPE(20:2)-H",
+    "subclass_name": "Monoacylglycerophosphoethanolamines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C25 H47 N1 O7 P1",
+    "name": "LPE(20:2)-H"
+  },
+  "input": {
+    "precursor_mz": 504.31019769884716,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 2.6631559326797385,
+    "area": 17219.905314051244,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 22,
+    "base_peak_mz": 307.2647378181358,
+    "base_peak_intensity": 112286.82903530245,
+    "peaks": [
+      [
+        53.7942,
+        5259.4
+      ],
+      [
+        59.038908,
+        6118.18
+      ],
+      [
+        69.406364,
+        7178.2
+      ],
+      [
+        69.409742,
+        28039.44
+      ],
+      [
+        78.959142,
+        46409.33
+      ],
+      [
+        91.222211,
+        7040.94
+      ],
+      [
+        99.879568,
+        6055.49
+      ],
+      [
+        107.32352,
+        5539.42
+      ],
+      [
+        119.840342,
+        6351.3
+      ],
+      [
+        138.661119,
+        5467.27
+      ],
+      [
+        140.012095,
+        36404.01
+      ],
+      [
+        150.482594,
+        5869.57
+      ],
+      [
+        182.093833,
+        5363.15
+      ],
+      [
+        196.038009,
+        32319.17
+      ],
+      [
+        229.561641,
+        5355.52
+      ],
+      [
+        239.237438,
+        22717.75
+      ],
+      [
+        279.636534,
+        5918.93
+      ],
+      [
+        285.065187,
+        7090.52
+      ],
+      [
+        307.264738,
+        112286.83
+      ],
+      [
+        313.364853,
+        5645.67
+      ],
+      [
+        436.283483,
+        95247.61
+      ],
+      [
+        504.318847,
+        33493.35
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "LPE",
+      "name": "LPE(20:2)",
+      "class_keyID": "LPE(20:2)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.7428485705659,
+      "matched_ions": 4,
+      "total_theoretical_ions": 11,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.8618866344049547,
+      "total_score": 0.6685637135093101,
+      "final_score": 0.7336449938980765,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 18,
+            "theoretical_mz": 307.2642539470991,
+            "observed_mz": 307.2647378181358,
+            "ppm_error": 1.5747716516867247,
+            "intensity": 112286.82903530245
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 307.2642539470991,
+            "observed_mz": 307.2647378181358,
+            "ppm_error": 1.5747716516867247,
+            "intensity": 112286.82903530245
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "M-R1-H",
+            "peak_index": 13,
+            "theoretical_mz": 196.03803303513908,
+            "observed_mz": 196.03800915056553,
+            "ppm_error": -0.12183642725428336,
+            "intensity": 32319.170015924537
+          }
+        ]
+      },
+      "csa_key": [
+        "LPE",
+        "monoacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PE",
+      "name": "PE(20:2)",
+      "class_keyID": "PE(O-5:0_15:2)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.5142381296586426,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 504.30956343455915,
+      "precursor_ppm_error": 1.2576884001372877,
+      "intensity_score": 0.7171039880370507,
+      "total_score": 0.4371024102098462,
+      "final_score": 0.35645148314007713,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H_lv3",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H",
+            "peak_index": 13,
+            "theoretical_mz": 196.03803303513908,
+            "observed_mz": 196.03800915056553,
+            "ppm_error": -0.12183642725428336,
+            "intensity": 32319.170015924537
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PE",
+      "name": "PE(20:2)",
+      "class_keyID": "PE(O-14:2_6:0)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.5142381296586426,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 504.30956343455915,
+      "precursor_ppm_error": 1.2576884001372877,
+      "intensity_score": 0.7171039880370507,
+      "total_score": 0.4371024102098462,
+      "final_score": 0.35645148314007713,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H_lv3",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H",
+            "peak_index": 13,
+            "theoretical_mz": 196.03803303513908,
+            "observed_mz": 196.03800915056553,
+            "ppm_error": -0.12183642725428336,
+            "intensity": 32319.170015924537
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "PE",
+      "name": "PE(20:1)",
+      "class_keyID": "PE(P-9:0_11:1)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.5142381296586426,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.7171039880370507,
+      "total_score": 0.4371024102098462,
+      "final_score": 0.35645148313603464,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H_lv3",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H",
+            "peak_index": 13,
+            "theoretical_mz": 196.03803303513908,
+            "observed_mz": 196.03800915056553,
+            "ppm_error": -0.12183642725428336,
+            "intensity": 32319.170015924537
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "PE",
+      "name": "PE(20:1)",
+      "class_keyID": "PE(P-8:0_12:1)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphoethanolamines",
+      "adduct": "-H",
+      "grade": "A",
+      "id_score": 0.5142381296586426,
+      "matched_ions": 3,
+      "total_theoretical_ions": 17,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.7171039880370507,
+      "total_score": 0.4371024102098462,
+      "final_score": 0.35645148313603464,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "PH(ETHANOLAMINE)-H_lv3",
+            "peak_index": 10,
+            "theoretical_mz": 140.0118182866491,
+            "observed_mz": 140.01209508403062,
+            "ppm_error": 1.9769572663093038,
+            "intensity": 36404.01403520667
+          },
+          {
+            "product_key": "M-FA1-FA2+H2O-H",
+            "peak_index": 13,
+            "theoretical_mz": 196.03803303513908,
+            "observed_mz": 196.03800915056553,
+            "ppm_error": -0.12183642725428336,
+            "intensity": 32319.170015924537
+          }
+        ]
+      },
+      "csa_key": [
+        "PE",
+        "alkenyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "GPNAE",
+      "name": "GPNAE(20:2)",
+      "class_keyID": "GPNAE(20:2)",
+      "formula": "C25 H48 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Glycerophospho-N-acylethanolamines",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.32309753988517004,
+      "matched_ions": 2,
+      "total_theoretical_ions": 8,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.5684166956425277,
+      "total_score": 0.1873965731333986,
+      "final_score": 0.20263817074111487,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 18,
+            "theoretical_mz": 307.2642539470991,
+            "observed_mz": 307.2647378181358,
+            "ppm_error": 1.5747716516867247,
+            "intensity": 112286.82903530245
+          },
+          {
+            "product_key": "PO3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          }
+        ]
+      },
+      "csa_key": [
+        "GPNAE",
+        "monoacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "PC",
+      "name": "PC(18:2)",
+      "class_keyID": "PC(O-4:0_14:2)",
+      "formula": "C26 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "D",
+      "id_score": 0.09448709897791258,
+      "matched_ions": 1,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.30738753874858454,
+      "total_score": 0.006425122730498054,
+      "final_score": 0.0009960071420715517,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "PC",
+      "name": "PC(18:2)",
+      "class_keyID": "PC(O-16:2_2:0)",
+      "formula": "C26 H50 N1 O7 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "D",
+      "id_score": 0.09448709897791258,
+      "matched_ions": 1,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.30738753874858454,
+      "total_score": 0.006425122730498054,
+      "final_score": 0.0009960071420715517,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkyl-acyl",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "PC",
+      "name": "PC(18:1)",
+      "class_keyID": "PC(P-8:0_10:1)",
+      "formula": "C26 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "D",
+      "id_score": 0.09448709897791258,
+      "matched_ions": 1,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.30738753874858454,
+      "total_score": 0.006425122730498054,
+      "final_score": 0.0009960071420715517,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkenyl-acyl",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "PC",
+      "name": "PC(18:1)",
+      "class_keyID": "PC(P-7:0_11:1)",
+      "formula": "C26 H50 N1 O7 P1",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "1-alkenyl,2-acylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "D",
+      "id_score": 0.09448709897791258,
+      "matched_ions": 1,
+      "total_theoretical_ions": 25,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.30738753874858454,
+      "total_score": 0.006425122730498054,
+      "final_score": 0.0009960071420715517,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 4,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95914180977708,
+            "ppm_error": 1.1065575522798903,
+            "intensity": 46409.327093151835
+          }
+        ]
+      },
+      "csa_key": [
+        "PC",
+        "alkenyl-acyl",
+        "-CH3"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "LPC",
+      "name": "LPC(18:2)",
+      "class_keyID": "LPC(18:2)",
+      "formula": "C26 H50 N1 O7 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphocholines",
+      "adduct": "-CH3",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 11,
+      "precursor_theoretical_mz": 504.3095634345591,
+      "precursor_ppm_error": 1.257688400250003,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "LPC",
+        "monoacyl",
+        "-CH3"
+      ]
+    }
+  ]
+}

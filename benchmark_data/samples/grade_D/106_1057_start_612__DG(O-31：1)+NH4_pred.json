@@ -1,0 +1,584 @@
+{
+  "source_file": "106_1057_start_612__DG(O-31:1)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "DG(O-31:1)+NH4",
+    "lipid_id": "DG(O-15:1_16:0)+NH4",
+    "subclass_name": "\"1-alkyl,2-acylglycerols\"",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "DG(O-15:1_16:0)+NH4"
+  },
+  "input": {
+    "precursor_mz": 556.5300932843485,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 6.892678398262966,
+    "area": 109574.34844336256,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 17,
+    "base_peak_mz": 556.5297143584942,
+    "base_peak_intensity": 410874.5154096495,
+    "peaks": [
+      [
+        57.070167,
+        9542.3
+      ],
+      [
+        70.065263,
+        11524.53
+      ],
+      [
+        88.075742,
+        4653.59
+      ],
+      [
+        89.059784,
+        39973.26
+      ],
+      [
+        96.83725,
+        9497.65
+      ],
+      [
+        132.101954,
+        13835.1
+      ],
+      [
+        133.085982,
+        24878.81
+      ],
+      [
+        146.117628,
+        16654.73
+      ],
+      [
+        177.112378,
+        7550.91
+      ],
+      [
+        238.252972,
+        4431.21
+      ],
+      [
+        256.26341,
+        13562.62
+      ],
+      [
+        283.263085,
+        278167.89
+      ],
+      [
+        300.289781,
+        218944.19
+      ],
+      [
+        318.300046,
+        10707.02
+      ],
+      [
+        371.228812,
+        10353.66
+      ],
+      [
+        494.492686,
+        15909.22
+      ],
+      [
+        556.529714,
+        410874.52
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "DG",
+      "name": "DG(31:1)",
+      "class_keyID": "DG(O-15:1_16:0)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.45148450856253186,
+      "matched_ions": 2,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.6719259695550782,
+      "total_score": 1.0,
+      "final_score": 0.85,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 11,
+            "theoretical_mz": 283.26315678728093,
+            "observed_mz": 283.26308467253745,
+            "ppm_error": -0.25458568035001383,
+            "intensity": 278167.89234824275
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "DG",
+      "name": "DG(31:0)",
+      "class_keyID": "DG(P-15:0_16:0)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.45148450856253186,
+      "matched_ions": 2,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.6719259695550782,
+      "total_score": 1.0,
+      "final_score": 0.85,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 11,
+            "theoretical_mz": 283.26315678728093,
+            "observed_mz": 283.26308467253745,
+            "ppm_error": -0.25458568035001383,
+            "intensity": 278167.89234824275
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 12,
+            "theoretical_mz": 300.289705888401,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786276473703,
+            "intensity": 218944.18831178284
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "Cer",
+      "name": "Cer(34:0)",
+      "class_keyID": "Cer(t18:0_16:0)",
+      "formula": "C34 H69 N1 O4",
+      "subclass_key": "phytoceramides",
+      "subclass_name": "N-acyl-4-hydroxysphinganines (phytoceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.6257178358332239,
+      "matched_ions": 2,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 556.529936158901,
+      "precursor_ppm_error": 0.2823306299439052,
+      "intensity_score": 0.7910232840019464,
+      "total_score": 0.30034456119994746,
+      "final_score": 0.13629959057932003,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "NL[H2O]_lv3",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O",
+            "peak_index": 12,
+            "theoretical_mz": 300.28970588840093,
+            "observed_mz": 300.28978129951304,
+            "ppm_error": 0.25112786295403233,
+            "intensity": 218944.18831178284
+          },
+          {
+            "product_key": "SPH(R1)+H",
+            "peak_index": 13,
+            "theoretical_mz": 318.300270572431,
+            "observed_mz": 318.3000458799702,
+            "ppm_error": -0.7059135086067594,
+            "intensity": 10707.02479959736
+          },
+          {
+            "product_key": "SPH(R1)+Na",
+            "peak_index": 13,
+            "theoretical_mz": 318.300270572431,
+            "observed_mz": 318.3000458799702,
+            "ppm_error": -0.7059135086067594,
+            "intensity": 10707.02479959736
+          },
+          {
+            "product_key": "SPH(R1)+NH4",
+            "peak_index": 13,
+            "theoretical_mz": 318.300270572431,
+            "observed_mz": 318.3000458799702,
+            "ppm_error": -0.7059135086067594,
+            "intensity": 10707.02479959736
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "Cer",
+      "name": "Cer(34:0)",
+      "class_keyID": "Cer(d16:0_h18:0)",
+      "formula": "C34 H69 N1 O4",
+      "subclass_key": "acylsphingosines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphingosines (Cer_AS)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.04902677631034593,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.22141990947145185,
+      "total_score": 0.03157324394386278,
+      "final_score": 0.019328129952942513,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220437390743,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 9,
+            "theoretical_mz": 238.25292645588092,
+            "observed_mz": 238.2529722762493,
+            "ppm_error": 0.19231817653717853,
+            "intensity": 4431.210963473743
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines_alpha_hydroxy",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "Cer",
+      "name": "Cer(34:0)",
+      "class_keyID": "Cer(d16:0_h18:0)",
+      "formula": "C34 H69 N1 O4",
+      "subclass_key": "acylsphinganines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphinganines (Cer_ADS)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.04902677631034593,
+      "matched_ions": 2,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.22141990947145185,
+      "total_score": 0.03157324394386278,
+      "final_score": 0.019328129952942513,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)-H2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991085,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220415209115,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)-2H2O",
+            "peak_index": 9,
+            "theoretical_mz": 238.25292645588092,
+            "observed_mz": 238.2529722762493,
+            "ppm_error": 0.19231817653717853,
+            "intensity": 4431.210963473743
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines_alpha_hydroxy",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "Cer",
+      "name": "Cer(34:0)",
+      "class_keyID": "Cer(t17:0_17:0)",
+      "formula": "C34 H69 N1 O4",
+      "subclass_key": "phytoceramides",
+      "subclass_name": "N-acyl-4-hydroxysphinganines (phytoceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.03695330325257244,
+      "matched_ions": 1,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 556.529936158901,
+      "precursor_ppm_error": 0.2823306299439052,
+      "intensity_score": 0.1922324198790944,
+      "total_score": 0.01354954452594323,
+      "final_score": 0.006148928963600797,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O-CH2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "NL[CH2O+H2O]_lv3",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O-CH2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O-CH2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O-CH2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O-CH2O",
+            "peak_index": 10,
+            "theoretical_mz": 256.26349113991097,
+            "observed_mz": 256.2634100268258,
+            "ppm_error": -0.31652220459572367,
+            "intensity": 13562.616301523956
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "FAHFA",
+      "name": "FAHFA(34:0)",
+      "class_keyID": "FAHFA(9:0_25:0)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "FAHFA",
+      "name": "FAHFA(34:0)",
+      "class_keyID": "FAHFA(8:0_26:0)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "DG",
+      "name": "DG(31:1)",
+      "class_keyID": "DG(O-9:0_22:1)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "DG",
+      "name": "DG(31:0)",
+      "class_keyID": "DG(P-9:0_22:0)",
+      "formula": "C34 H66 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 33,
+      "precursor_theoretical_mz": 556.5299361589009,
+      "precursor_ppm_error": 0.28233063014818327,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

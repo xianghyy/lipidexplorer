@@ -1,0 +1,369 @@
+{
+  "source_file": "108_1005_start_372__WE(O-19:1)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "WE(O-19:1)+NH4",
+    "lipid_id": "WE(O-19:1)+NH4",
+    "subclass_name": "Wax monoesters",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "WE(O-19:1)+NH4"
+  },
+  "input": {
+    "precursor_mz": 314.30559734664956,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.454766630902708,
+    "area": 30389.39954699053,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 25,
+    "base_peak_mz": 212.23757036364086,
+    "base_peak_intensity": 160460.92918933585,
+    "peaks": [
+      [
+        53.519834,
+        2359.25
+      ],
+      [
+        57.070207,
+        29654.31
+      ],
+      [
+        58.219087,
+        2310.14
+      ],
+      [
+        68.622888,
+        9874.99
+      ],
+      [
+        68.626915,
+        4715.7
+      ],
+      [
+        71.782571,
+        2169.88
+      ],
+      [
+        73.028445,
+        2253.14
+      ],
+      [
+        89.059431,
+        3924.44
+      ],
+      [
+        91.768328,
+        2416.38
+      ],
+      [
+        96.837038,
+        5372.7
+      ],
+      [
+        103.03928,
+        2838.08
+      ],
+      [
+        112.388661,
+        2454.74
+      ],
+      [
+        129.091085,
+        138346.15
+      ],
+      [
+        129.897998,
+        2254.03
+      ],
+      [
+        138.33069,
+        2580.05
+      ],
+      [
+        184.889289,
+        3243.65
+      ],
+      [
+        196.556861,
+        2329.61
+      ],
+      [
+        203.046841,
+        2533.28
+      ],
+      [
+        212.23757,
+        160460.93
+      ],
+      [
+        230.248696,
+        2358.68
+      ],
+      [
+        259.109622,
+        3699.98
+      ],
+      [
+        279.22982,
+        2465.02
+      ],
+      [
+        314.179065,
+        2436.37
+      ],
+      [
+        314.305443,
+        132117.64
+      ],
+      [
+        333.868409,
+        3057.68
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "Cer",
+      "name": "Cer(19:0)",
+      "class_keyID": "Cer(m14:0_5:0)",
+      "formula": "C19 H39 N1 O2",
+      "subclass_key": "1-deoxyceramides",
+      "subclass_name": "1-deoxyceramides",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.9247141677495991,
+      "matched_ions": 2,
+      "total_theoretical_ions": 10,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.961620594491195,
+      "total_score": 0.6010642090372393,
+      "final_score": 0.2955933931847804,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 18,
+            "theoretical_mz": 212.23727639142095,
+            "observed_mz": 212.23757036364086,
+            "ppm_error": 1.385111159102816,
+            "intensity": 160460.92918933585
+          },
+          {
+            "product_key": "NL[H2O]_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 212.23727639142095,
+            "observed_mz": 212.23757036364086,
+            "ppm_error": 1.385111159102816,
+            "intensity": 160460.92918933585
+          },
+          {
+            "product_key": "SPH(R1)+H",
+            "peak_index": 19,
+            "theoretical_mz": 230.24784107545094,
+            "observed_mz": 230.24869563182432,
+            "ppm_error": 3.7114631320397122,
+            "intensity": 2358.6786817696966
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "1-deoxyceramides",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "WE",
+      "name": "WE(19:1)",
+      "class_keyID": "WE(O-8:0_11:1)",
+      "formula": "C19 H36 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.06356881938847594,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.2521285770960443,
+      "total_score": 0.014354249539333274,
+      "final_score": 0.0033578010925147594,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C4H9",
+            "peak_index": 1,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.07020705000353,
+            "ppm_error": 5.788339867565078,
+            "intensity": 29654.3148090626
+          },
+          {
+            "product_key": "C4H9O2",
+            "peak_index": 7,
+            "theoretical_mz": 89.05970594930093,
+            "observed_mz": 89.05943145330959,
+            "ppm_error": -3.0821569465410876,
+            "intensity": 3924.4404646324238
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "WE",
+      "name": "WE(19:1)",
+      "class_keyID": "WE(O-7:0_12:1)",
+      "formula": "C19 H36 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.06356881938847594,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.2521285770960443,
+      "total_score": 0.014354249539333274,
+      "final_score": 0.0033578010925147594,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C4H9",
+            "peak_index": 1,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.07020705000353,
+            "ppm_error": 5.788339867565078,
+            "intensity": 29654.3148090626
+          },
+          {
+            "product_key": "C4H9O2",
+            "peak_index": 7,
+            "theoretical_mz": 89.05970594930093,
+            "observed_mz": 89.05943145330959,
+            "ppm_error": -3.0821569465410876,
+            "intensity": 3924.4404646324238
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "SPB",
+      "name": "SPB(19:1)",
+      "class_keyID": "SPB(d19:1)",
+      "formula": "C19 H39 N1 O2",
+      "subclass_key": "Sphingosine",
+      "subclass_name": "Sphingosine base",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "SPB",
+        "Sphingosine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "NAE",
+      "name": "NAE(17:0)",
+      "class_keyID": "NAE(17:0)",
+      "formula": "C19 H39 N1 O2",
+      "subclass_key": "N-acyl ethanolamines",
+      "subclass_name": "N-acyl ethanolamines (endocannabinoids)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "NAE",
+        "N-acyl ethanolamines",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "Cer",
+      "name": "Cer(19:0)",
+      "class_keyID": "Cer(m17:0_2:0)",
+      "formula": "C19 H39 N1 O2",
+      "subclass_key": "1-deoxyceramides",
+      "subclass_name": "1-deoxyceramides",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 10,
+      "precursor_theoretical_mz": 314.30535595286096,
+      "precursor_ppm_error": 0.7680231470035844,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "1-deoxyceramides",
+        "+H"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "source_file": "107_982_start_403__SPH(d20:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "SPH(d20:0)+H",
+    "lipid_id": "SPH(d20:0)+H",
+    "subclass_name": "Sphinganine base",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "SPH(d20:0)+H"
+  },
+  "input": {
+    "precursor_mz": 330.3363023634666,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.095374336186048,
+    "area": 1807765.9942264147,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 7,
+    "base_peak_mz": 330.336636963197,
+    "base_peak_intensity": 12401518.735869091,
+    "peaks": [
+      [
+        57.070299,
+        193554.21
+      ],
+      [
+        70.065336,
+        235986.41
+      ],
+      [
+        88.075828,
+        676182.42
+      ],
+      [
+        102.091513,
+        167114.19
+      ],
+      [
+        106.086399,
+        615184.49
+      ],
+      [
+        312.326111,
+        621676.88
+      ],
+      [
+        330.336637,
+        12401518.74
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "SPB",
+      "name": "SPB(20:0)",
+      "class_keyID": "SPB(d20:0)",
+      "formula": "C20 H43 N1 O2",
+      "subclass_key": "Sphinganine",
+      "subclass_name": "Sphinganine base",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.041691893160258287,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 330.336656081781,
+      "precursor_ppm_error": -1.0707813010575264,
+      "intensity_score": 0.20418592791928214,
+      "total_score": 0.01917827085371881,
+      "final_score": 0.011907067029809095,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[H2O]",
+            "peak_index": 5,
+            "theoretical_mz": 312.326091397751,
+            "observed_mz": 312.32611106169173,
+            "ppm_error": 0.06295964791062811,
+            "intensity": 621676.8798999963
+          }
+        ]
+      },
+      "csa_key": [
+        "SPB",
+        "Sphinganine",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "WE",
+      "name": "WE(20:0)",
+      "class_keyID": "WE(O-16:0_4:0)",
+      "formula": "C20 H40 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.054236933485838884,
+      "matched_ions": 2,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 330.3366560817809,
+      "precursor_ppm_error": -1.0707813008854496,
+      "intensity_score": 0.2328882424808923,
+      "total_score": 0.012247049496802326,
+      "final_score": 0.004394957321520961,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R2+H",
+            "peak_index": 4,
+            "theoretical_mz": 106.08625505042096,
+            "observed_mz": 106.08639938449625,
+            "ppm_error": 1.3605351156804821,
+            "intensity": 615184.4920691118
+          },
+          {
+            "product_key": "C4H9",
+            "peak_index": 0,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.07029924391844,
+            "ppm_error": 7.403796571241987,
+            "intensity": 193554.21056578343
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "WE",
+      "name": "WE(20:0)",
+      "class_keyID": "WE(O-9:0_11:0)",
+      "formula": "C20 H40 O2",
+      "subclass_key": "Wax monoesters",
+      "subclass_name": "Wax monoesters",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.012980443263267036,
+      "matched_ions": 1,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 330.3366560817809,
+      "precursor_ppm_error": -1.0707813008854496,
+      "intensity_score": 0.11393174826740365,
+      "total_score": 0.000837447952468841,
+      "final_score": 0.0002253939618920042,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C4H9",
+            "peak_index": 0,
+            "theoretical_mz": 57.06987671016093,
+            "observed_mz": 57.07029924391844,
+            "ppm_error": 7.403796571241987,
+            "intensity": 193554.21056578343
+          }
+        ]
+      },
+      "csa_key": [
+        "WE",
+        "Wax monoesters",
+        "+NH4"
+      ]
+    }
+  ]
+}

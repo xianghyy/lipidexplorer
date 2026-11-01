@@ -1,0 +1,664 @@
+{
+  "source_file": "10_138_start_007__TG(24:0COOH)+Na.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(24:0COOH)+Na",
+    "lipid_id": "TG(2:0_2:0_20:0COOH)+Na",
+    "subclass_name": "carboxylic-Triradylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(2:0_2:0_20:0COOH)+Na"
+  },
+  "input": {
+    "precursor_mz": 523.3242898018049,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 3.3426583086784287,
+    "area": 60923.00814722943,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 21,
+    "base_peak_mz": 523.3245742273077,
+    "base_peak_intensity": 246851.1954582457,
+    "peaks": [
+      [
+        56.606812,
+        3035.31
+      ],
+      [
+        57.441241,
+        3149.97
+      ],
+      [
+        64.501649,
+        2639.14
+      ],
+      [
+        73.356517,
+        2861.77
+      ],
+      [
+        89.059885,
+        24848.38
+      ],
+      [
+        90.976828,
+        3936.34
+      ],
+      [
+        133.086109,
+        18781.2
+      ],
+      [
+        159.066015,
+        4090.67
+      ],
+      [
+        177.111569,
+        4744.78
+      ],
+      [
+        181.04778,
+        5970.32
+      ],
+      [
+        195.120036,
+        2951.65
+      ],
+      [
+        229.260086,
+        4062.77
+      ],
+      [
+        229.312544,
+        6823.88
+      ],
+      [
+        283.174987,
+        3280.66
+      ],
+      [
+        297.163378,
+        3150.43
+      ],
+      [
+        361.627754,
+        2904.48
+      ],
+      [
+        365.265635,
+        20752.84
+      ],
+      [
+        381.300136,
+        9149.49
+      ],
+      [
+        403.283264,
+        11343.88
+      ],
+      [
+        463.303517,
+        80999.91
+      ],
+      [
+        523.324574,
+        246851.2
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(4:0)",
+      "class_keyID": "TG(2:0_2:0_20:0COOH)",
+      "formula": "C27 H48 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+Na",
+      "grade": "A",
+      "id_score": 0.23921792734395694,
+      "matched_ions": 5,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 523.3241392056909,
+      "precursor_ppm_error": 0.2877683306729543,
+      "intensity_score": 0.4890990976724011,
+      "total_score": 1.0,
+      "final_score": 1.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R1]",
+            "peak_index": 19,
+            "theoretical_mz": 463.30300983763095,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": 1.0953946931216967,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 19,
+            "theoretical_mz": 463.3030098376309,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": 1.0953946932443883,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R1-R2]",
+            "peak_index": 18,
+            "theoretical_mz": 403.2818804695709,
+            "observed_mz": 403.28326395640244,
+            "ppm_error": 3.4305702748247717,
+            "intensity": 11343.878495167894
+          },
+          {
+            "product_key": "M-R1OH-H2O_lv3",
+            "peak_index": 17,
+            "theoretical_mz": 381.2999362198009,
+            "observed_mz": 381.30013627369055,
+            "ppm_error": 0.5246627934278082,
+            "intensity": 9149.491320144338
+          },
+          {
+            "product_key": "M-R2OH-H2O_lv3",
+            "peak_index": 17,
+            "theoretical_mz": 381.2999362198009,
+            "observed_mz": 381.30013627369055,
+            "ppm_error": 0.5246627934278082,
+            "intensity": 9149.491320144338
+          },
+          {
+            "product_key": "NL[R3]",
+            "peak_index": 9,
+            "theoretical_mz": 181.04712950267094,
+            "observed_mz": 181.04777957945728,
+            "ppm_error": 3.5906495072780964,
+            "intensity": 5970.316943022853
+          },
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 7,
+            "theoretical_mz": 159.06518525290093,
+            "observed_mz": 159.06601521833318,
+            "ppm_error": 5.217769249292943,
+            "intensity": 4090.6746133702195
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 159.06518525290093,
+            "observed_mz": 159.06601521833318,
+            "ppm_error": 5.217769249292943,
+            "intensity": 4090.6746133702195
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "TG",
+      "name": "TG(4:0)",
+      "class_keyID": "TG(2:0_2:0_22:3COOH)",
+      "formula": "C29 H46 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+H",
+      "grade": "A",
+      "id_score": 0.20679488336459734,
+      "matched_ions": 3,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 523.3265448914609,
+      "precursor_ppm_error": -4.3091444109982024,
+      "intensity_score": 0.4547470542670918,
+      "total_score": 0.984685597261249,
+      "final_score": 0.984685597261249,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 19,
+            "theoretical_mz": 463.3054155234009,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422335367,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 19,
+            "theoretical_mz": 463.3054155234009,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422335367,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 19,
+            "theoretical_mz": 463.30541552340094,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422458057,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "M-R1OH",
+            "peak_index": 19,
+            "theoretical_mz": 463.30541552340094,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422458057,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R1]",
+            "peak_index": 19,
+            "theoretical_mz": 463.30541552340094,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422458057,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 19,
+            "theoretical_mz": 463.30541552340094,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422458057,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R1-R2]",
+            "peak_index": 18,
+            "theoretical_mz": 403.2842861553409,
+            "observed_mz": 403.28326395640244,
+            "ppm_error": -2.534685762782322,
+            "intensity": 11343.878495167894
+          },
+          {
+            "product_key": "M-R1OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 403.2842861553409,
+            "observed_mz": 403.28326395640244,
+            "ppm_error": -2.534685762782322,
+            "intensity": 11343.878495167894
+          },
+          {
+            "product_key": "M-R2OH-H2O_lv3",
+            "peak_index": 18,
+            "theoretical_mz": 403.2842861553409,
+            "observed_mz": 403.28326395640244,
+            "ppm_error": -2.534685762782322,
+            "intensity": 11343.878495167894
+          },
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 7,
+            "theoretical_mz": 159.065185252901,
+            "observed_mz": 159.06601521833318,
+            "ppm_error": 5.217769248935581,
+            "intensity": 4090.6746133702195
+          },
+          {
+            "product_key": "NL[R3]",
+            "peak_index": 7,
+            "theoretical_mz": 159.065185252901,
+            "observed_mz": 159.06601521833318,
+            "ppm_error": 5.217769248935581,
+            "intensity": 4090.6746133702195
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 159.065185252901,
+            "observed_mz": 159.06601521833318,
+            "ppm_error": 5.217769248935581,
+            "intensity": 4090.6746133702195
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "TG",
+      "name": "TG(10:0)",
+      "class_keyID": "TG(8:0_2:0_14:0COOH)",
+      "formula": "C27 H48 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.17369689789218998,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 523.324139205691,
+      "precursor_ppm_error": 0.2877683304557144,
+      "intensity_score": 0.4167695980901078,
+      "total_score": 0.34105319546187507,
+      "final_score": 0.34105319546187507,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 19,
+            "theoretical_mz": 463.3030098376309,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": 1.0953946932443883,
+            "intensity": 80999.91455795182
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "TG",
+      "name": "TG(11:0)",
+      "class_keyID": "TG(9:0_2:0_15:3COOH)",
+      "formula": "C29 H46 O8",
+      "subclass_key": "carboxylic",
+      "subclass_name": "carboxylic-Triradylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.17369689789218998,
+      "matched_ions": 1,
+      "total_theoretical_ions": 92,
+      "precursor_theoretical_mz": 523.3265448914609,
+      "precursor_ppm_error": -4.3091444109982024,
+      "intensity_score": 0.4167695980901078,
+      "total_score": 0.34105319546187507,
+      "final_score": 0.34105319546187507,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 19,
+            "theoretical_mz": 463.3054155234009,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422335367,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 19,
+            "theoretical_mz": 463.3054155234009,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422335367,
+            "intensity": 80999.91455795182
+          },
+          {
+            "product_key": "NL[R2]",
+            "peak_index": 19,
+            "theoretical_mz": 463.30541552340094,
+            "observed_mz": 463.30351733728924,
+            "ppm_error": -4.097051422458057,
+            "intensity": 80999.91455795182
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "carboxylic",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "OxTG",
+      "name": "OxTG(19:0)",
+      "class_keyID": "OxTG(8:0_11:0_5:0COOH)",
+      "formula": "C27 H48 O8",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized triradylglycerols",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.3241392056912,
+      "precursor_ppm_error": 0.28776833023847453,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxTG",
+        "oxidized",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "OxTG",
+      "name": "OxTG(19:0)",
+      "class_keyID": "OxTG(11:0_8:0_5:0COOH)",
+      "formula": "C27 H48 O8",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized triradylglycerols",
+      "adduct": "+Na",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.3241392056912,
+      "precursor_ppm_error": 0.28776833023847453,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxTG",
+        "oxidized",
+        "+Na"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "HexCer",
+      "name": "HexCer(18:2)",
+      "class_keyID": "HexCer(t16:2_h2:0)",
+      "formula": "C24 H43 N1 O10",
+      "subclass_key": "t-Ceramide monosaccharides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy t-Ceramide monosaccharides (HexCer_AP)",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.322522139461,
+      "precursor_ppm_error": 3.3777685254139063,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "HexCer",
+        "t-Ceramide monosaccharides_alpha_hydroxy",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "HexCer",
+      "name": "HexCer(18:2)",
+      "class_keyID": "HexCer(t15:2_h3:0)",
+      "formula": "C24 H43 N1 O10",
+      "subclass_key": "t-Ceramide monosaccharides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy t-Ceramide monosaccharides (HexCer_AP)",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.322522139461,
+      "precursor_ppm_error": 3.3777685254139063,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "HexCer",
+        "t-Ceramide monosaccharides_alpha_hydroxy",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "OxTG",
+      "name": "OxTG(8:0)",
+      "class_keyID": "OxTG(6:0_2:0_9-L1-PhytoP)",
+      "formula": "C29 H46 O8",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized triradylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.3265448914609,
+      "precursor_ppm_error": -4.3091444109982024,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxTG",
+        "oxidized",
+        "+H"
+      ]
+    },
+    {
+      "rank": 10,
+      "class_key": "OxTG",
+      "name": "OxTG(8:0)",
+      "class_keyID": "OxTG(6:0_2:0_3Z9Z12Z15Z-67-DiHOTE)",
+      "formula": "C29 H46 O8",
+      "subclass_key": "oxidized",
+      "subclass_name": "Oxidized triradylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 523.3265448914609,
+      "precursor_ppm_error": -4.3091444109982024,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "OxTG",
+        "oxidized",
+        "+H"
+      ]
+    },
+    {
+      "rank": 11,
+      "class_key": "MePC",
+      "name": "MePC(16:1)",
+      "class_keyID": "MePC(2:0_14:1)",
+      "formula": "C25 H49 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Methyl Diacylglycerophosphatidylcholine",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 523.3268559910009,
+      "precursor_ppm_error": -4.903606926852366,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "MePC",
+        "diacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 12,
+      "class_key": "MePC",
+      "name": "MePC(16:1)",
+      "class_keyID": "MePC(14:1_2:0)",
+      "formula": "C25 H49 N1 O8 P1",
+      "subclass_key": "diacyl",
+      "subclass_name": "Methyl Diacylglycerophosphatidylcholine",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 5,
+      "precursor_theoretical_mz": 523.3268559910009,
+      "precursor_ppm_error": -4.903606926852366,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "MePC",
+        "diacyl",
+        "+H"
+      ]
+    }
+  ]
+}

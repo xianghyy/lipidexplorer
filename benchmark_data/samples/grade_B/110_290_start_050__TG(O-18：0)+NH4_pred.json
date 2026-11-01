@@ -1,0 +1,516 @@
+{
+  "source_file": "110_290_start_050__TG(O-18:0)+NH4.json",
+  "ground_truth": {
+    "lipid_group_key": "TG(O-18:0)+NH4",
+    "lipid_id": "TG(O-9:0_3:0_6:0)+NH4",
+    "subclass_name": "Alkyldiacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "TG(O-9:0_3:0_6:0)+NH4"
+  },
+  "input": {
+    "precursor_mz": 390.32047684615253,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.6708766086398823,
+    "area": 56348.525474673326,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 26,
+    "base_peak_mz": 355.28393357526676,
+    "base_peak_intensity": 38041.26194062766,
+    "peaks": [
+      [
+        57.069763,
+        16301.46
+      ],
+      [
+        69.069834,
+        4215.21
+      ],
+      [
+        71.085412,
+        2894.5
+      ],
+      [
+        79.151933,
+        2071.14
+      ],
+      [
+        83.085425,
+        4367.4
+      ],
+      [
+        97.101338,
+        5040.77
+      ],
+      [
+        99.080292,
+        5922.67
+      ],
+      [
+        112.397382,
+        2523.47
+      ],
+      [
+        167.144356,
+        2168.98
+      ],
+      [
+        182.152974,
+        2837.88
+      ],
+      [
+        186.911716,
+        5624.46
+      ],
+      [
+        210.148291,
+        4305.46
+      ],
+      [
+        229.291035,
+        8287.47
+      ],
+      [
+        245.226603,
+        2488.66
+      ],
+      [
+        254.899631,
+        12154.75
+      ],
+      [
+        263.238872,
+        2658.9
+      ],
+      [
+        299.259091,
+        13075.12
+      ],
+      [
+        306.181609,
+        6614.7
+      ],
+      [
+        322.887551,
+        2984.08
+      ],
+      [
+        328.319973,
+        2397.55
+      ],
+      [
+        343.30839,
+        2606.53
+      ],
+      [
+        352.229223,
+        2262.21
+      ],
+      [
+        355.283934,
+        38041.26
+      ],
+      [
+        390.239589,
+        7150.74
+      ],
+      [
+        390.296866,
+        22254.15
+      ],
+      [
+        391.186655,
+        2825.12
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "TG",
+      "name": "TG(18:0)",
+      "class_keyID": "TG(O-9:0_6:0_3:0)",
+      "formula": "C21 H40 O5",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "Alkyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "B",
+      "id_score": 0.39960384239623753,
+      "matched_ions": 7,
+      "total_theoretical_ions": 51,
+      "precursor_theoretical_mz": 390.3213999404909,
+      "precursor_ppm_error": -2.3649595909988252,
+      "intensity_score": 0.6321422643647848,
+      "total_score": 0.6755467520532497,
+      "final_score": 0.6755467520532497,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-OH",
+            "peak_index": 22,
+            "theoretical_mz": 355.2842861553409,
+            "observed_mz": 355.28393357526676,
+            "ppm_error": -0.9923885966512931,
+            "intensity": 38041.26194062766
+          },
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 6,
+            "theoretical_mz": 99.08044139419093,
+            "observed_mz": 99.08029194836473,
+            "ppm_error": -1.5083282239462983,
+            "intensity": 5922.674469876212
+          },
+          {
+            "product_key": "R2-OH_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 99.08044139419093,
+            "observed_mz": 99.08029194836473,
+            "ppm_error": -1.5083282239462983,
+            "intensity": 5922.674469876212
+          },
+          {
+            "product_key": "R2-OH_lv3",
+            "peak_index": 6,
+            "theoretical_mz": 99.08044139419093,
+            "observed_mz": 99.08029194836473,
+            "ppm_error": -1.5083282239462983,
+            "intensity": 5922.674469876212
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 5,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10133830251563,
+            "ppm_error": 1.662837052543343,
+            "intensity": 5040.768974090198
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 4,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.0854252841858,
+            "ppm_error": -1.2215176224768434,
+            "intensity": 4367.401811719745
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 1,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06983400896348,
+            "ppm_error": -0.6182318471069592,
+            "intensity": 4215.207387666183
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 2,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08541197984364,
+            "ppm_error": -1.6148825576438768,
+            "intensity": 2894.5008744884353
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "DG",
+      "name": "DG(18:0)",
+      "class_keyID": "DG(3:0_15:0)",
+      "formula": "C21 H40 O5",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerols",
+      "adduct": "+NH4",
+      "grade": "B",
+      "id_score": 0.3674284485674405,
+      "matched_ions": 6,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 390.3213999404909,
+      "precursor_ppm_error": -2.3649595909988252,
+      "intensity_score": 0.6061587651493959,
+      "total_score": 0.638778566821279,
+      "final_score": 0.638778566821279,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-OH",
+            "peak_index": 22,
+            "theoretical_mz": 355.284286155341,
+            "observed_mz": 355.28393357526676,
+            "ppm_error": -0.992388596971281,
+            "intensity": 38041.26194062766
+          },
+          {
+            "product_key": "M-R1OH",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "M-R1OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 5,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10133830251563,
+            "ppm_error": 1.662837052543343,
+            "intensity": 5040.768974090198
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 4,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.0854252841858,
+            "ppm_error": -1.2215176224768434,
+            "intensity": 4367.401811719745
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 1,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06983400896348,
+            "ppm_error": -0.6182318471069592,
+            "intensity": 4215.207387666183
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 2,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08541197984364,
+            "ppm_error": -1.6148825576438768,
+            "intensity": 2894.5008744884353
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "DG",
+      "name": "DG(18:0)",
+      "class_keyID": "DG(15:0_3:0)",
+      "formula": "C21 H40 O5",
+      "subclass_key": "diacyl",
+      "subclass_name": "Diacylglycerols",
+      "adduct": "+NH4",
+      "grade": "B",
+      "id_score": 0.3674284485674405,
+      "matched_ions": 6,
+      "total_theoretical_ions": 52,
+      "precursor_theoretical_mz": 390.3213999404909,
+      "precursor_ppm_error": -2.3649595909988252,
+      "intensity_score": 0.6061587651493959,
+      "total_score": 0.638778566821279,
+      "final_score": 0.638778566821279,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-OH",
+            "peak_index": 22,
+            "theoretical_mz": 355.284286155341,
+            "observed_mz": 355.28393357526676,
+            "ppm_error": -0.992388596971281,
+            "intensity": 38041.26194062766
+          },
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 5,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10133830251563,
+            "ppm_error": 1.662837052543343,
+            "intensity": 5040.768974090198
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 4,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.0854252841858,
+            "ppm_error": -1.2215176224768434,
+            "intensity": 4367.401811719745
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 1,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06983400896348,
+            "ppm_error": -0.6182318471069592,
+            "intensity": 4215.207387666183
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 2,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08541197984364,
+            "ppm_error": -1.6148825576438768,
+            "intensity": 2894.5008744884353
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "diacyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "TG",
+      "name": "TG(18:0)",
+      "class_keyID": "TG(O-12:0_3:0_3:0)",
+      "formula": "C21 H40 O5",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "Alkyldiacylglycerols",
+      "adduct": "+NH4",
+      "grade": "B",
+      "id_score": 0.3674284485674405,
+      "matched_ions": 6,
+      "total_theoretical_ions": 51,
+      "precursor_theoretical_mz": 390.32139994049095,
+      "precursor_ppm_error": -2.364959591144457,
+      "intensity_score": 0.6061587651493959,
+      "total_score": 0.634185711214186,
+      "final_score": 0.634185711214186,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-OH",
+            "peak_index": 22,
+            "theoretical_mz": 355.2842861553409,
+            "observed_mz": 355.28393357526676,
+            "ppm_error": -0.9923885966512931,
+            "intensity": 38041.26194062766
+          },
+          {
+            "product_key": "M-R3OH",
+            "peak_index": 16,
+            "theoretical_mz": 299.25807140685095,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.40662718463978,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 299.25807140685095,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.40662718463978,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "M-R2OH",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "M-OH_lv3",
+            "peak_index": 16,
+            "theoretical_mz": 299.2580714068509,
+            "observed_mz": 299.2590908675322,
+            "ppm_error": 3.4066271848297287,
+            "intensity": 13075.12336309826
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 5,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10133830251563,
+            "ppm_error": 1.662837052543343,
+            "intensity": 5040.768974090198
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 4,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.0854252841858,
+            "ppm_error": -1.2215176224768434,
+            "intensity": 4367.401811719745
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 1,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06983400896348,
+            "ppm_error": -0.6182318471069592,
+            "intensity": 4215.207387666183
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 2,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08541197984364,
+            "ppm_error": -1.6148825576438768,
+            "intensity": 2894.5008744884353
+          }
+        ]
+      },
+      "csa_key": [
+        "TG",
+        "alkyl-acyl",
+        "+NH4"
+      ]
+    }
+  ]
+}

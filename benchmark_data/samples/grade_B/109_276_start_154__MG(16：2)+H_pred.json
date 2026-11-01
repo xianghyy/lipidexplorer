@@ -1,0 +1,734 @@
+{
+  "source_file": "109_276_start_154__MG(16:2)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "MG(16:2)+H",
+    "lipid_id": "MG(16:2)+H",
+    "subclass_name": "Monoacylglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "MG(16:2)+H"
+  },
+  "input": {
+    "precursor_mz": 327.25223525261237,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 2.757586772489936,
+    "area": 62872.48614127704,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 30,
+    "base_peak_mz": 129.05436757066892,
+    "base_peak_intensity": 207459.5041024259,
+    "peaks": [
+      [
+        55.01781,
+        20969.86
+      ],
+      [
+        55.054276,
+        2526.3
+      ],
+      [
+        57.033371,
+        16930.74
+      ],
+      [
+        57.069861,
+        6057.22
+      ],
+      [
+        57.130605,
+        2362.07
+      ],
+      [
+        67.053985,
+        4927.35
+      ],
+      [
+        69.06978,
+        9745.51
+      ],
+      [
+        71.048947,
+        12365.56
+      ],
+      [
+        71.085368,
+        3383.17
+      ],
+      [
+        73.028273,
+        10887.58
+      ],
+      [
+        81.069723,
+        11486.35
+      ],
+      [
+        83.085497,
+        12246.58
+      ],
+      [
+        89.05961,
+        52623.43
+      ],
+      [
+        95.085348,
+        14917.74
+      ],
+      [
+        97.100926,
+        8779.15
+      ],
+      [
+        109.101049,
+        7707.49
+      ],
+      [
+        111.116517,
+        3034.9
+      ],
+      [
+        123.116554,
+        4257.55
+      ],
+      [
+        129.054368,
+        207459.5
+      ],
+      [
+        133.085522,
+        21747.13
+      ],
+      [
+        135.116832,
+        2297.67
+      ],
+      [
+        147.116785,
+        3002.17
+      ],
+      [
+        177.111352,
+        4230.59
+      ],
+      [
+        217.194888,
+        6101.08
+      ],
+      [
+        225.220944,
+        99310.87
+      ],
+      [
+        229.299273,
+        16368.65
+      ],
+      [
+        235.207017,
+        5205.77
+      ],
+      [
+        253.216299,
+        14062.2
+      ],
+      [
+        327.078419,
+        29079.31
+      ],
+      [
+        327.252512,
+        173794.37
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "MG",
+      "name": "MG(16:2)",
+      "class_keyID": "MG(16:2)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerols",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 0.11549068605865057,
+      "matched_ions": 13,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 327.2529860264209,
+      "precursor_ppm_error": -2.2941694670223978,
+      "intensity_score": 0.33983920618235114,
+      "total_score": 0.4511738137058409,
+      "final_score": 0.4511738137058409,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 13,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08534830234626,
+            "ppm_error": -1.8769657246805833,
+            "intensity": 14917.735201278852
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 11,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08549740959475,
+            "ppm_error": -0.3534313053008372,
+            "intensity": 12246.579258045535
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 10,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.0697228843227,
+            "ppm_error": -1.8974475413302416,
+            "intensity": 11486.354473832891
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 6,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06978042883135,
+            "ppm_error": -1.3939699066493083,
+            "intensity": 9745.511108845514
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 14,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10092617574385,
+            "ppm_error": -2.5814654903682657,
+            "intensity": 8779.145594184312
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 15,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10104888681386,
+            "ppm_error": -1.1727853977893954,
+            "intensity": 7707.487850790328
+          },
+          {
+            "product_key": "R1-OH",
+            "peak_index": 26,
+            "theoretical_mz": 235.20564190987093,
+            "observed_mz": 235.2070172865731,
+            "ppm_error": 5.847549790850517,
+            "intensity": 5205.773478237663
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 5,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05398520054139,
+            "ppm_error": -3.600744824354567,
+            "intensity": 4927.346615297665
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 17,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11655410607685,
+            "ppm_error": -2.215761004835294,
+            "intensity": 4257.549416358882
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 8,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08536834495517,
+            "ppm_error": -2.2287190226787965,
+            "intensity": 3383.171310471917
+          },
+          {
+            "product_key": "C8H15",
+            "peak_index": 16,
+            "theoretical_mz": 111.11682690354094,
+            "observed_mz": 111.11651697695144,
+            "ppm_error": -2.789195823271874,
+            "intensity": 3034.9013606677377
+          },
+          {
+            "product_key": "C11H15",
+            "peak_index": 21,
+            "theoretical_mz": 147.11682690354093,
+            "observed_mz": 147.11678486688623,
+            "ppm_error": -0.285736550843728,
+            "intensity": 3002.174440948594
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 20,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11683160663404,
+            "ppm_error": 0.03480760479048089,
+            "intensity": 2297.669223426758
+          }
+        ]
+      },
+      "csa_key": [
+        "MG",
+        "monoacyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "DG",
+      "name": "DG(16:1)",
+      "class_keyID": "DG(P-12:1_4:0)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+H",
+      "grade": "C",
+      "id_score": 0.1245782356250478,
+      "matched_ions": 13,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 327.25298602642084,
+      "precursor_ppm_error": -2.2941694668487,
+      "intensity_score": 0.35295642170818736,
+      "total_score": 0.012457823562504782,
+      "final_score": 0.012457823562504782,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 13,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08534830234626,
+            "ppm_error": -1.8769657246805833,
+            "intensity": 14917.735201278852
+          },
+          {
+            "product_key": "R2-OH",
+            "peak_index": 7,
+            "theoretical_mz": 71.04914126527092,
+            "observed_mz": 71.04894744573997,
+            "ppm_error": -2.727964441196599,
+            "intensity": 12365.561680803026
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 11,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08549740959475,
+            "ppm_error": -0.3534313053008372,
+            "intensity": 12246.579258045535
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 10,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.0697228843227,
+            "ppm_error": -1.8974475413302416,
+            "intensity": 11486.354473832891
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 6,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06978042883135,
+            "ppm_error": -1.3939699066493083,
+            "intensity": 9745.511108845514
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 14,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10092617574385,
+            "ppm_error": -2.5814654903682657,
+            "intensity": 8779.145594184312
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 15,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10104888681386,
+            "ppm_error": -1.1727853977893954,
+            "intensity": 7707.487850790328
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 5,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05398520054139,
+            "ppm_error": -3.600744824354567,
+            "intensity": 4927.346615297665
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 17,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11655410607685,
+            "ppm_error": -2.215761004835294,
+            "intensity": 4257.549416358882
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 8,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08536834495517,
+            "ppm_error": -2.2287190226787965,
+            "intensity": 3383.171310471917
+          },
+          {
+            "product_key": "C8H15",
+            "peak_index": 16,
+            "theoretical_mz": 111.11682690354094,
+            "observed_mz": 111.11651697695144,
+            "ppm_error": -2.789195823271874,
+            "intensity": 3034.9013606677377
+          },
+          {
+            "product_key": "C11H15",
+            "peak_index": 21,
+            "theoretical_mz": 147.11682690354093,
+            "observed_mz": 147.11678486688623,
+            "ppm_error": -0.285736550843728,
+            "intensity": 3002.174440948594
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 20,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11683160663404,
+            "ppm_error": 0.03480760479048089,
+            "intensity": 2297.669223426758
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "DG",
+      "name": "DG(16:1)",
+      "class_keyID": "DG(P-6:0_10:1)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "alkenyl-acyl",
+      "subclass_name": "alkenylacylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.10888326651264076,
+      "matched_ions": 12,
+      "total_theoretical_ions": 32,
+      "precursor_theoretical_mz": 327.25298602642084,
+      "precursor_ppm_error": -2.2941694668487,
+      "intensity_score": 0.3299746452572391,
+      "total_score": 0.01088832665126408,
+      "final_score": 0.01088832665126408,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 13,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08534830234626,
+            "ppm_error": -1.8769657246805833,
+            "intensity": 14917.735201278852
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 11,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08549740959475,
+            "ppm_error": -0.3534313053008372,
+            "intensity": 12246.579258045535
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 10,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.0697228843227,
+            "ppm_error": -1.8974475413302416,
+            "intensity": 11486.354473832891
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 6,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06978042883135,
+            "ppm_error": -1.3939699066493083,
+            "intensity": 9745.511108845514
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 14,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10092617574385,
+            "ppm_error": -2.5814654903682657,
+            "intensity": 8779.145594184312
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 15,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10104888681386,
+            "ppm_error": -1.1727853977893954,
+            "intensity": 7707.487850790328
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 5,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05398520054139,
+            "ppm_error": -3.600744824354567,
+            "intensity": 4927.346615297665
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 17,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11655410607685,
+            "ppm_error": -2.215761004835294,
+            "intensity": 4257.549416358882
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 8,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08536834495517,
+            "ppm_error": -2.2287190226787965,
+            "intensity": 3383.171310471917
+          },
+          {
+            "product_key": "C8H15",
+            "peak_index": 16,
+            "theoretical_mz": 111.11682690354094,
+            "observed_mz": 111.11651697695144,
+            "ppm_error": -2.789195823271874,
+            "intensity": 3034.9013606677377
+          },
+          {
+            "product_key": "C11H15",
+            "peak_index": 21,
+            "theoretical_mz": 147.11682690354093,
+            "observed_mz": 147.11678486688623,
+            "ppm_error": -0.285736550843728,
+            "intensity": 3002.174440948594
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 20,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11683160663404,
+            "ppm_error": 0.03480760479048089,
+            "intensity": 2297.669223426758
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkenyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "DG",
+      "name": "DG(16:2)",
+      "class_keyID": "DG(O-14:2_2:0)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerols",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.10888326651264076,
+      "matched_ions": 12,
+      "total_theoretical_ions": 31,
+      "precursor_theoretical_mz": 327.2529860264209,
+      "precursor_ppm_error": -2.2941694670223978,
+      "intensity_score": 0.3299746452572391,
+      "total_score": 0.01088832665126408,
+      "final_score": 0.01088832665126408,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C7H11",
+            "peak_index": 13,
+            "theoretical_mz": 95.08552677462093,
+            "observed_mz": 95.08534830234626,
+            "ppm_error": -1.8769657246805833,
+            "intensity": 14917.735201278852
+          },
+          {
+            "product_key": "C6H11",
+            "peak_index": 11,
+            "theoretical_mz": 83.08552677462093,
+            "observed_mz": 83.08549740959475,
+            "ppm_error": -0.3534313053008372,
+            "intensity": 12246.579258045535
+          },
+          {
+            "product_key": "C6H9",
+            "peak_index": 10,
+            "theoretical_mz": 81.06987671016094,
+            "observed_mz": 81.0697228843227,
+            "ppm_error": -1.8974475413302416,
+            "intensity": 11486.354473832891
+          },
+          {
+            "product_key": "C5H9",
+            "peak_index": 6,
+            "theoretical_mz": 69.06987671016094,
+            "observed_mz": 69.06978042883135,
+            "ppm_error": -1.3939699066493083,
+            "intensity": 9745.511108845514
+          },
+          {
+            "product_key": "C7H13",
+            "peak_index": 14,
+            "theoretical_mz": 97.10117683908094,
+            "observed_mz": 97.10092617574385,
+            "ppm_error": -2.5814654903682657,
+            "intensity": 8779.145594184312
+          },
+          {
+            "product_key": "C8H13",
+            "peak_index": 15,
+            "theoretical_mz": 109.10117683908094,
+            "observed_mz": 109.10104888681386,
+            "ppm_error": -1.1727853977893954,
+            "intensity": 7707.487850790328
+          },
+          {
+            "product_key": "C5H7",
+            "peak_index": 5,
+            "theoretical_mz": 67.05422664570094,
+            "observed_mz": 67.05398520054139,
+            "ppm_error": -3.600744824354567,
+            "intensity": 4927.346615297665
+          },
+          {
+            "product_key": "C9H15",
+            "peak_index": 17,
+            "theoretical_mz": 123.11682690354094,
+            "observed_mz": 123.11655410607685,
+            "ppm_error": -2.215761004835294,
+            "intensity": 4257.549416358882
+          },
+          {
+            "product_key": "C5H11",
+            "peak_index": 8,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08536834495517,
+            "ppm_error": -2.2287190226787965,
+            "intensity": 3383.171310471917
+          },
+          {
+            "product_key": "C8H15",
+            "peak_index": 16,
+            "theoretical_mz": 111.11682690354094,
+            "observed_mz": 111.11651697695144,
+            "ppm_error": -2.789195823271874,
+            "intensity": 3034.9013606677377
+          },
+          {
+            "product_key": "C11H15",
+            "peak_index": 21,
+            "theoretical_mz": 147.11682690354093,
+            "observed_mz": 147.11678486688623,
+            "ppm_error": -0.285736550843728,
+            "intensity": 3002.174440948594
+          },
+          {
+            "product_key": "C10H15",
+            "peak_index": 20,
+            "theoretical_mz": 135.11682690354093,
+            "observed_mz": 135.11683160663404,
+            "ppm_error": 0.03480760479048089,
+            "intensity": 2297.669223426758
+          }
+        ]
+      },
+      "csa_key": [
+        "DG",
+        "alkyl-acyl",
+        "+H"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "FAHFA",
+      "name": "FAHFA(19:1)",
+      "class_keyID": "FAHFA(5:0_14:1)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 327.2529860264209,
+      "precursor_ppm_error": -2.2941694670223978,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "FAHFA",
+      "name": "FAHFA(19:1)",
+      "class_keyID": "FAHFA(3:0_16:1)",
+      "formula": "C19 H34 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 327.2529860264209,
+      "precursor_ppm_error": -2.2941694670223978,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+H"
+      ]
+    }
+  ]
+}

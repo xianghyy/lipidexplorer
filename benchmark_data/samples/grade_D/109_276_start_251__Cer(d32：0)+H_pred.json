@@ -1,0 +1,311 @@
+{
+  "source_file": "109_276_start_251__Cer(d32:0)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "Cer(d32:0)+H",
+    "lipid_id": "Cer(d16:0_16:0)+H",
+    "subclass_name": "N-acylsphinganines (dihydroceramides)",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "Cer(d16:0_16:0)+H"
+  },
+  "input": {
+    "precursor_mz": 512.501923210324,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 10.609614702666192,
+    "area": 123102.53287672791,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 17,
+    "base_peak_mz": 512.5025419225199,
+    "base_peak_intensity": 362048.0286824128,
+    "peaks": [
+      [
+        57.069686,
+        7433.9
+      ],
+      [
+        71.085174,
+        3881.29
+      ],
+      [
+        88.075659,
+        14313.99
+      ],
+      [
+        89.059533,
+        48671.55
+      ],
+      [
+        90.976112,
+        4797.41
+      ],
+      [
+        102.090894,
+        7865.07
+      ],
+      [
+        133.085755,
+        35445.91
+      ],
+      [
+        133.099876,
+        4487.24
+      ],
+      [
+        177.111956,
+        7867.73
+      ],
+      [
+        229.281495,
+        14118.14
+      ],
+      [
+        229.314644,
+        18333.14
+      ],
+      [
+        256.263098,
+        154505.16
+      ],
+      [
+        274.273868,
+        9606.45
+      ],
+      [
+        283.26251,
+        138570.57
+      ],
+      [
+        327.201046,
+        24083.28
+      ],
+      [
+        495.392942,
+        3665.83
+      ],
+      [
+        512.502542,
+        362048.03
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "Cer",
+      "name": "Cer(32:0)",
+      "class_keyID": "Cer(d16:0_16:0)",
+      "formula": "C32 H65 N1 O3",
+      "subclass_key": "acylsphinganines",
+      "subclass_name": "N-acylsphinganines (dihydroceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.5726856600648991,
+      "matched_ions": 2,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.5086576190335257,
+      "intensity_score": 0.7567599752001285,
+      "total_score": 0.28634283003244954,
+      "final_score": 0.07966864321495097,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "NL[H2O]_lv3",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O",
+            "peak_index": 11,
+            "theoretical_mz": 256.2634911399109,
+            "observed_mz": 256.26309797248547,
+            "ppm_error": -1.5342311294295803,
+            "intensity": 154505.15719747532
+          },
+          {
+            "product_key": "SPH(R1)+H",
+            "peak_index": 12,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2738680444969,
+            "ppm_error": -0.6846416567783519,
+            "intensity": 9606.446932428817
+          },
+          {
+            "product_key": "SPH(R1)+Na",
+            "peak_index": 12,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2738680444969,
+            "ppm_error": -0.6846416567783519,
+            "intensity": 9606.446932428817
+          },
+          {
+            "product_key": "SPH(R1)+NH4",
+            "peak_index": 12,
+            "theoretical_mz": 274.2740558239409,
+            "observed_mz": 274.2738680444969,
+            "ppm_error": -0.6846416567783519,
+            "intensity": 9606.446932428817
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "MG",
+      "name": "MG(29:2)",
+      "class_keyID": "MG(O-29:2)",
+      "formula": "C32 H62 O3",
+      "subclass_key": "monoalkyl",
+      "subclass_name": "Monoalkylglycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.004514725735943883,
+      "matched_ions": 1,
+      "total_theoretical_ions": 27,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.5086576190335257,
+      "intensity_score": 0.0671917088333366,
+      "total_score": 0.0009029451471887766,
+      "final_score": 0.0007675033751104602,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H11",
+            "peak_index": 1,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08517398944034,
+            "ppm_error": -4.962827126738162,
+            "intensity": 3881.2856741428554
+          }
+        ]
+      },
+      "csa_key": [
+        "MG",
+        "monoalkyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "MG",
+      "name": "MG(29:1)",
+      "class_keyID": "MG(P-29:1)",
+      "formula": "C32 H62 O3",
+      "subclass_key": "monoalkenyl",
+      "subclass_name": "Mono-(1Z-alkenyl)-glycerols",
+      "adduct": "+NH4",
+      "grade": "D",
+      "id_score": 0.004514725735943883,
+      "matched_ions": 1,
+      "total_theoretical_ions": 27,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.5086576190335257,
+      "intensity_score": 0.0671917088333366,
+      "total_score": 0.0009029451471887766,
+      "final_score": 0.0007675033751104602,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "C5H11",
+            "peak_index": 1,
+            "theoretical_mz": 71.08552677462093,
+            "observed_mz": 71.08517398944034,
+            "ppm_error": -4.962827126738162,
+            "intensity": 3881.2856741428554
+          }
+        ]
+      },
+      "csa_key": [
+        "MG",
+        "monoalkenyl",
+        "+NH4"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "Cer",
+      "name": "Cer(32:0)",
+      "class_keyID": "Cer(d24:0_8:0)",
+      "formula": "C32 H65 N1 O3",
+      "subclass_key": "acylsphinganines",
+      "subclass_name": "N-acylsphinganines (dihydroceramides)",
+      "adduct": "+H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 512.5037214104109,
+      "precursor_ppm_error": -3.5086576190335257,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines",
+        "+H"
+      ]
+    }
+  ]
+}

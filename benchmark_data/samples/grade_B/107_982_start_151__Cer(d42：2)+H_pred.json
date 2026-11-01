@@ -1,0 +1,724 @@
+{
+  "source_file": "107_982_start_151__Cer(d42:2)+H.json",
+  "ground_truth": {
+    "lipid_group_key": "Cer(d42:2)+H",
+    "lipid_id": "Cer(d18:1_24:1)+H",
+    "subclass_name": "N-acylsphingosines (ceramides)",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "",
+    "name": "Cer(d18:1_24:1)+H"
+  },
+  "input": {
+    "precursor_mz": 648.628979749495,
+    "charge": null,
+    "polarity": "positive",
+    "rt": 11.615036621218547,
+    "area": 133622.83282779748,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 33,
+    "base_peak_mz": 264.2685505204942,
+    "base_peak_intensity": 1697435.0019051672,
+    "peaks": [
+      [
+        56.049869,
+        43896.84
+      ],
+      [
+        57.070258,
+        133665.28
+      ],
+      [
+        60.044684,
+        39996.08
+      ],
+      [
+        67.054453,
+        29624.48
+      ],
+      [
+        69.070077,
+        27249.93
+      ],
+      [
+        71.08565,
+        17553.25
+      ],
+      [
+        79.05436,
+        23373.33
+      ],
+      [
+        81.069994,
+        40022.65
+      ],
+      [
+        83.085622,
+        23312.31
+      ],
+      [
+        93.069873,
+        29973.2
+      ],
+      [
+        95.085608,
+        40900.15
+      ],
+      [
+        97.10133,
+        20670.64
+      ],
+      [
+        107.085643,
+        20121.22
+      ],
+      [
+        109.101279,
+        24577.28
+      ],
+      [
+        121.10125,
+        31222.55
+      ],
+      [
+        135.116878,
+        25130.66
+      ],
+      [
+        147.116967,
+        80095.48
+      ],
+      [
+        189.164353,
+        17863.08
+      ],
+      [
+        235.051848,
+        37856.93
+      ],
+      [
+        247.241909,
+        18394.73
+      ],
+      [
+        252.268651,
+        317971.8
+      ],
+      [
+        264.268551,
+        1697435.0
+      ],
+      [
+        282.278995,
+        177473.22
+      ],
+      [
+        291.114328,
+        60987.02
+      ],
+      [
+        347.176802,
+        51759.97
+      ],
+      [
+        348.180777,
+        66325.86
+      ],
+      [
+        384.384117,
+        29027.78
+      ],
+      [
+        441.290842,
+        31973.16
+      ],
+      [
+        592.39873,
+        23276.66
+      ],
+      [
+        618.617924,
+        50619.94
+      ],
+      [
+        630.618395,
+        184611.87
+      ],
+      [
+        648.462676,
+        706934.96
+      ],
+      [
+        648.614906,
+        65261.96
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "Cer",
+      "name": "Cer(42:2)",
+      "class_keyID": "Cer(d18:1_24:1)",
+      "formula": "C42 H81 N1 O3",
+      "subclass_key": "acylsphingosines",
+      "subclass_name": "N-acylsphingosines (ceramides)",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 5,
+      "total_theoretical_ions": 10,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 1.0,
+      "total_score": 1.0,
+      "final_score": 0.7757666928244047,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417804660116,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "NL[2H2O]_lv3",
+            "peak_index": 21,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417804660116,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034093,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292387895996,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "NL[CH2O+H2O]_lv3",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034093,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292387895996,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "M-H2O",
+            "peak_index": 30,
+            "theoretical_mz": 630.6183572420609,
+            "observed_mz": 630.6183954173222,
+            "ppm_error": 0.0605362352681084,
+            "intensity": 184611.86991283094
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "NL[H2O]_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          },
+          {
+            "product_key": "CH(NH3)=CHOH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines",
+        "+H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "Cer",
+      "name": "Cer(42:2)",
+      "class_keyID": "Cer(d19:2_23:0)",
+      "formula": "C42 H81 N1 O3",
+      "subclass_key": "acylsphingosines",
+      "subclass_name": "N-acylsphingosines (ceramides)",
+      "adduct": "+H",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 10,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 1.0,
+      "total_score": 0.85,
+      "final_score": 0.5604914355656324,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417804660116,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "NL[CH2O+H2O]_lv3",
+            "peak_index": 21,
+            "theoretical_mz": 264.2685765203409,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417804660116,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "M-H2O",
+            "peak_index": 30,
+            "theoretical_mz": 630.6183572420609,
+            "observed_mz": 630.6183954173222,
+            "ppm_error": 0.0605362352681084,
+            "intensity": 184611.86991283094
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          },
+          {
+            "product_key": "CH(NH3)=CHOH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines",
+        "+H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(t18:0_24:1)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "phytoceramides",
+      "subclass_name": "N-acyl-4-hydroxysphinganines (phytoceramides)",
+      "adduct": "+H-H2O",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 1.0,
+      "total_score": 0.76,
+      "final_score": 0.44100784953681765,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+Na-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+NH4-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-2H2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292365363087,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292365363087,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292365363087,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292365363087,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O-CH2O",
+            "peak_index": 20,
+            "theoretical_mz": 252.26857652034099,
+            "observed_mz": 252.26865101598918,
+            "ppm_error": 0.29530292365363087,
+            "intensity": 317971.79863585
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "NL[2H2O]_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          },
+          {
+            "product_key": "CH(NH3)=CHOH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(t19:1_23:0)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "phytoceramides",
+      "subclass_name": "N-acyl-4-hydroxysphinganines (phytoceramides)",
+      "adduct": "+H-H2O",
+      "grade": "B",
+      "id_score": 1.0,
+      "matched_ions": 3,
+      "total_theoretical_ions": 24,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 1.0,
+      "total_score": 0.6799999999999999,
+      "final_score": 0.3945859706382052,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "SPH(R1)+H-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+Na-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+NH4-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-H2O-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "SPH(R1)+H-2H2O-H2O-CH2O",
+            "peak_index": 21,
+            "theoretical_mz": 264.26857652034096,
+            "observed_mz": 264.2685505204942,
+            "ppm_error": -0.09838417826169829,
+            "intensity": 1697435.0019051672
+          },
+          {
+            "product_key": "NL[CH2O+H2O]_lv3",
+            "peak_index": 22,
+            "theoretical_mz": 282.27914120437094,
+            "observed_mz": 282.27899488164485,
+            "ppm_error": -0.5183618083550371,
+            "intensity": 177473.22055569963
+          },
+          {
+            "product_key": "CH(NH3)=CHOH",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          },
+          {
+            "product_key": "CH(NH3)=CHOH_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 60.044390237470935,
+            "observed_mz": 60.04468436117637,
+            "ppm_error": 4.898437710400706,
+            "intensity": 39996.07558222073
+          }
+        ]
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(d24:0_h18:1)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "acylsphingosines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphingosines (Cer_AS)",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines_alpha_hydroxy",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(d20:1_h22:0)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "acylsphingosines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphingosines (Cer_AS)",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphingosines_alpha_hydroxy",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(d24:0_h18:1)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "acylsphinganines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphinganines (Cer_ADS)",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines_alpha_hydroxy",
+        "+H-H2O"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "Cer",
+      "name": "Cer(42:1)",
+      "class_keyID": "Cer(d20:1_h22:0)",
+      "formula": "C42 H83 N1 O4",
+      "subclass_key": "acylsphinganines_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy acylsphinganines (Cer_ADS)",
+      "adduct": "+H-H2O",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 648.628921926091,
+      "precursor_ppm_error": 0.08914712556716771,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "acylsphinganines_alpha_hydroxy",
+        "+H-H2O"
+      ]
+    }
+  ]
+}

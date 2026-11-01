@@ -1,0 +1,365 @@
+{
+  "source_file": "108_630_start_064__LPG(18:0)-H.json",
+  "ground_truth": {
+    "lipid_group_key": "LPG(18:0)-H",
+    "lipid_id": "LPG(18:0)-H",
+    "subclass_name": "Monoacylglycerophosphoglycerols",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C24 H48 O9 P1",
+    "name": "LPG(18:0)-H"
+  },
+  "input": {
+    "precursor_mz": 511.3042297734849,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 2.9212812496732026,
+    "area": 19756.65847556041,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 20,
+    "base_peak_mz": 283.2645111165188,
+    "base_peak_intensity": 114497.36583358695,
+    "peaks": [
+      [
+        53.086627,
+        2767.34
+      ],
+      [
+        55.793182,
+        2627.1
+      ],
+      [
+        57.805904,
+        2722.49
+      ],
+      [
+        61.988159,
+        2999.69
+      ],
+      [
+        68.424702,
+        2854.62
+      ],
+      [
+        68.649974,
+        7696.93
+      ],
+      [
+        68.654126,
+        19131.36
+      ],
+      [
+        78.959013,
+        10115.95
+      ],
+      [
+        96.440507,
+        2608.82
+      ],
+      [
+        96.846499,
+        6357.69
+      ],
+      [
+        114.1156,
+        2895.54
+      ],
+      [
+        152.995788,
+        26329.74
+      ],
+      [
+        190.370829,
+        3235.62
+      ],
+      [
+        227.034533,
+        3983.33
+      ],
+      [
+        283.264511,
+        114497.37
+      ],
+      [
+        307.297843,
+        2816.17
+      ],
+      [
+        316.060813,
+        3989.21
+      ],
+      [
+        409.554812,
+        2729.99
+      ],
+      [
+        506.644066,
+        3183.99
+      ],
+      [
+        511.305315,
+        72560.54
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "LPG",
+      "name": "LPG(18:0)",
+      "class_keyID": "LPG(18:0)",
+      "formula": "C24 H49 O9 P1",
+      "subclass_key": "monoacyl",
+      "subclass_name": "Monoacylglycerophosphoglycerols",
+      "adduct": "-H",
+      "grade": "B",
+      "id_score": 0.509764513281322,
+      "matched_ions": 3,
+      "total_theoretical_ions": 10,
+      "precursor_theoretical_mz": 511.3041437014991,
+      "precursor_ppm_error": 0.16833813473652962,
+      "intensity_score": 0.7139779501366426,
+      "total_score": 0.29311459513676014,
+      "final_score": 0.2934177710837204,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "R1-H",
+            "peak_index": 14,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.2645111165188,
+            "ppm_error": 0.9078781249539314,
+            "intensity": 114497.36583358695
+          },
+          {
+            "product_key": "R1-H_lv3",
+            "peak_index": 14,
+            "theoretical_mz": 283.26425394709906,
+            "observed_mz": 283.2645111165188,
+            "ppm_error": 0.9078781249539314,
+            "intensity": 114497.36583358695
+          },
+          {
+            "product_key": "GP-H3O",
+            "peak_index": 11,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99578782110925,
+            "ppm_error": -0.30097845567973375,
+            "intensity": 26329.74268708262
+          },
+          {
+            "product_key": "M-R1-H_lv3",
+            "peak_index": 11,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99578782110925,
+            "ppm_error": -0.30097845567973375,
+            "intensity": 26329.74268708262
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95901344911184,
+            "ppm_error": -0.5191035724481118,
+            "intensity": 10115.95293705653
+          }
+        ]
+      },
+      "csa_key": [
+        "LPG",
+        "monoacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "PG",
+      "name": "PG(18:0)",
+      "class_keyID": "PG(O-9:0_9:0)",
+      "formula": "C24 H49 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoglycerols",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.3165025066964941,
+      "matched_ions": 2,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 511.3041437014992,
+      "precursor_ppm_error": 0.16833813451418278,
+      "intensity_score": 0.5625855550016318,
+      "total_score": 0.10761085227680799,
+      "final_score": 0.04305093259427435,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 11,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99578782110925,
+            "ppm_error": -0.30097845567973375,
+            "intensity": 26329.74268708262
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95901344911184,
+            "ppm_error": -0.5191035724481118,
+            "intensity": 10115.95293705653
+          }
+        ]
+      },
+      "csa_key": [
+        "PG",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "PG",
+      "name": "PG(18:0)",
+      "class_keyID": "PG(O-8:0_10:0)",
+      "formula": "C24 H49 O9 P1",
+      "subclass_key": "alkyl-acyl",
+      "subclass_name": "1-alkyl,2-acylglycerophosphoglycerols",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.3165025066964941,
+      "matched_ions": 2,
+      "total_theoretical_ions": 15,
+      "precursor_theoretical_mz": 511.3041437014992,
+      "precursor_ppm_error": 0.16833813451418278,
+      "intensity_score": 0.5625855550016318,
+      "total_score": 0.10761085227680799,
+      "final_score": 0.04305093259427435,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-FA1-FA2+H2O-H_lv3",
+            "peak_index": 11,
+            "theoretical_mz": 152.99583386955905,
+            "observed_mz": 152.99578782110925,
+            "ppm_error": -0.30097845567973375,
+            "intensity": 26329.74268708262
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 7,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95901344911184,
+            "ppm_error": -0.5191035724481118,
+            "intensity": 10115.95293705653
+          }
+        ]
+      },
+      "csa_key": [
+        "PG",
+        "alkyl-acyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "FAHFA",
+      "name": "FAHFA(30:8)",
+      "class_keyID": "FAHFA(4:0_26:8)",
+      "formula": "C30 H42 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+HCOO",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 2,
+      "precursor_theoretical_mz": 511.306512683219,
+      "precursor_ppm_error": -4.4648555758184205,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "TG",
+      "name": "TG(28:7)",
+      "class_keyID": "TG(3:0_2:0_23:7)",
+      "formula": "C31 H44 O6",
+      "subclass_key": "triacyl",
+      "subclass_name": "Triacylglycerols",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 511.30651268321907,
+      "precursor_ppm_error": -4.464855575929593,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "TG",
+        "triacyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "FAHFA",
+      "name": "FAHFA(30:8)",
+      "class_keyID": "FAHFA(3:0_27:8)",
+      "formula": "C30 H42 O4",
+      "subclass_key": "hydroxy fatty acid esters",
+      "subclass_name": "Hydroxy fatty acid esters",
+      "adduct": "+HCOO",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 2,
+      "precursor_theoretical_mz": 511.30651268321907,
+      "precursor_ppm_error": -4.464855575929593,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "FAHFA",
+        "hydroxy fatty acid esters",
+        "+HCOO"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "source_file": "108_630_start_083__LPC(O-18:1)+HCOO.json",
+  "ground_truth": {
+    "lipid_group_key": "LPC(O-18:1)+HCOO",
+    "lipid_id": "LPC(O-18:1)+HCOO",
+    "subclass_name": "Monoalkylglycerophosphocholines",
+    "base_modification": "",
+    "sub_modification": "",
+    "ion_formula": "C27 H55 N1 O8 P1",
+    "name": "LPC(O-18:1)+HCOO"
+  },
+  "input": {
+    "precursor_mz": 552.3680754847762,
+    "charge": null,
+    "polarity": "negative",
+    "rt": 3.64236245035461,
+    "area": 11800.289133624457,
+    "precursor_intensity": null,
+    "collision_energy": null,
+    "sn": null,
+    "adduct": null,
+    "parameters": {
+      "precursor_tol_ppm": 5.0,
+      "product_tol_ppm": 8.0,
+      "product_threshold": 0.0,
+      "top_n": 200
+    },
+    "peak_count": 12,
+    "base_peak_mz": 492.3454999027804,
+    "base_peak_intensity": 27090.127581312972,
+    "peaks": [
+      [
+        56.325044,
+        2198.05
+      ],
+      [
+        70.600094,
+        6732.75
+      ],
+      [
+        78.959033,
+        8872.22
+      ],
+      [
+        127.99563,
+        2367.68
+      ],
+      [
+        136.167876,
+        2064.9
+      ],
+      [
+        168.043993,
+        2598.73
+      ],
+      [
+        224.069313,
+        9644.48
+      ],
+      [
+        267.269817,
+        6368.83
+      ],
+      [
+        413.187618,
+        2806.25
+      ],
+      [
+        492.3455,
+        27090.13
+      ],
+      [
+        507.495951,
+        2513.5
+      ],
+      [
+        534.395467,
+        2751.16
+      ]
+    ]
+  },
+  "results": [
+    {
+      "rank": 1,
+      "class_key": "LPC",
+      "name": "LPC(18:1)",
+      "class_keyID": "LPC(O-18:1)",
+      "formula": "C26 H54 N1 O6 P1",
+      "subclass_key": "monoalkyl",
+      "subclass_name": "Monoalkylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "A",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 1.0,
+      "total_score": 0.8,
+      "final_score": 0.8129112531121135,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH3",
+            "peak_index": 9,
+            "theoretical_mz": 492.3459489439091,
+            "observed_mz": 492.3454999027804,
+            "ppm_error": -0.9120439188767774,
+            "intensity": 27090.127581312972
+          },
+          {
+            "product_key": "M-R1-CH3",
+            "peak_index": 6,
+            "theoretical_mz": 224.06933316405906,
+            "observed_mz": 224.0693133295259,
+            "ppm_error": -0.08851962418276826,
+            "intensity": 9644.481514548248
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95903287305099,
+            "ppm_error": -0.2731034235236981,
+            "intensity": 8872.217195394504
+          },
+          {
+            "product_key": "(P-CHO)-CH3-H",
+            "peak_index": 5,
+            "theoretical_mz": 168.04311841556907,
+            "observed_mz": 168.0439930273805,
+            "ppm_error": 5.204686866601172,
+            "intensity": 2598.7333743617787
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoalkyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 2,
+      "class_key": "LPC",
+      "name": "LPC(18:0)",
+      "class_keyID": "LPC(P-18:0)",
+      "formula": "C26 H54 N1 O6 P1",
+      "subclass_key": "monoalkenyl",
+      "subclass_name": "1Z-alkenylglycerophosphocholines",
+      "adduct": "+HCOO",
+      "grade": "A",
+      "id_score": 1.0,
+      "matched_ions": 4,
+      "total_theoretical_ions": 9,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 1.0,
+      "total_score": 0.8,
+      "final_score": 0.8129112531121135,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-CH3",
+            "peak_index": 9,
+            "theoretical_mz": 492.3459489439091,
+            "observed_mz": 492.3454999027804,
+            "ppm_error": -0.9120439188767774,
+            "intensity": 27090.127581312972
+          },
+          {
+            "product_key": "M-R1-CH3",
+            "peak_index": 6,
+            "theoretical_mz": 224.06933316405906,
+            "observed_mz": 224.0693133295259,
+            "ppm_error": -0.08851962418276826,
+            "intensity": 9644.481514548248
+          },
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95903287305099,
+            "ppm_error": -0.2731034235236981,
+            "intensity": 8872.217195394504
+          },
+          {
+            "product_key": "(P-CHO)-CH3-H",
+            "peak_index": 5,
+            "theoretical_mz": 168.04311841556907,
+            "observed_mz": 168.0439930273805,
+            "ppm_error": 5.204686866601172,
+            "intensity": 2598.7333743617787
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoalkenyl",
+        "+HCOO"
+      ]
+    },
+    {
+      "rank": 3,
+      "class_key": "LPC",
+      "name": "LPC(17:1)",
+      "class_keyID": "LPC(O-17:1)",
+      "formula": "C25 H52 N1 O6 P1",
+      "subclass_key": "monoalkyl",
+      "subclass_name": "Monoalkylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "A",
+      "id_score": 0.3925963159788054,
+      "matched_ions": 2,
+      "total_theoretical_ions": 8,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 0.6265750681113998,
+      "total_score": 0.294447236984104,
+      "final_score": 0.1852186393510665,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R1-CH3",
+            "peak_index": 6,
+            "theoretical_mz": 224.06933316405906,
+            "observed_mz": 224.0693133295259,
+            "ppm_error": -0.08851962418276826,
+            "intensity": 9644.481514548248
+          },
+          {
+            "product_key": "(P-CHO)-CH3-H",
+            "peak_index": 5,
+            "theoretical_mz": 168.04311841556907,
+            "observed_mz": 168.0439930273805,
+            "ppm_error": 5.204686866601172,
+            "intensity": 2598.7333743617787
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoalkyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 4,
+      "class_key": "LPC",
+      "name": "LPC(17:0)",
+      "class_keyID": "LPC(P-17:0)",
+      "formula": "C25 H52 N1 O6 P1",
+      "subclass_key": "monoalkenyl",
+      "subclass_name": "1Z-alkenylglycerophosphocholines",
+      "adduct": "+CH3COO",
+      "grade": "A",
+      "id_score": 0.3925963159788054,
+      "matched_ions": 2,
+      "total_theoretical_ions": 8,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 0.6265750681113998,
+      "total_score": 0.294447236984104,
+      "final_score": 0.1852186393510665,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "M-R1-CH3",
+            "peak_index": 6,
+            "theoretical_mz": 224.06933316405906,
+            "observed_mz": 224.0693133295259,
+            "ppm_error": -0.08851962418276826,
+            "intensity": 9644.481514548248
+          },
+          {
+            "product_key": "(P-CHO)-CH3-H",
+            "peak_index": 5,
+            "theoretical_mz": 168.04311841556907,
+            "observed_mz": 168.0439930273805,
+            "ppm_error": 5.204686866601172,
+            "intensity": 2598.7333743617787
+          }
+        ]
+      },
+      "csa_key": [
+        "LPC",
+        "monoalkenyl",
+        "+CH3COO"
+      ]
+    },
+    {
+      "rank": 5,
+      "class_key": "LPS",
+      "name": "LPS(21:0)",
+      "class_keyID": "LPS(O-21:0)",
+      "formula": "C27 H56 N1 O8 P1",
+      "subclass_key": "monoalkyl",
+      "subclass_name": "Monoalkylglycerophosphoserines",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.11672636250111969,
+      "matched_ions": 1,
+      "total_theoretical_ions": 4,
+      "precursor_theoretical_mz": 552.367078311969,
+      "precursor_ppm_error": 1.8052719766021135,
+      "intensity_score": 0.3416524001102871,
+      "total_score": 0.03651200619035024,
+      "final_score": 0.020832160088780038,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": [
+          {
+            "product_key": "PO3_lv3",
+            "peak_index": 2,
+            "theoretical_mz": 78.95905443703907,
+            "observed_mz": 78.95903287305099,
+            "ppm_error": -0.2731034235236981,
+            "intensity": 8872.217195394504
+          }
+        ]
+      },
+      "csa_key": [
+        "LPS",
+        "monoalkyl",
+        "-H"
+      ]
+    },
+    {
+      "rank": 6,
+      "class_key": "CerPG",
+      "name": "CerPG(24:0)",
+      "class_keyID": "CerPG(d20:0_4:0)",
+      "formula": "C27 H56 N1 O8 P1",
+      "subclass_key": "Ceramide phosphoglycerol",
+      "subclass_name": "Ceramide phosphoglycerol",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "CerPG",
+        "Ceramide phosphoglycerol",
+        "-H"
+      ]
+    },
+    {
+      "rank": 7,
+      "class_key": "CerPG",
+      "name": "CerPG(24:0)",
+      "class_keyID": "CerPG(d17:0_7:0)",
+      "formula": "C27 H56 N1 O8 P1",
+      "subclass_key": "Ceramide phosphoglycerol",
+      "subclass_name": "Ceramide phosphoglycerol",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 0,
+      "precursor_theoretical_mz": 552.3670783119691,
+      "precursor_ppm_error": 1.8052719763962954,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "CerPG",
+        "Ceramide phosphoglycerol",
+        "-H"
+      ]
+    },
+    {
+      "rank": 8,
+      "class_key": "Cer",
+      "name": "Cer(34:9)",
+      "class_keyID": "Cer(t11:2_h23:7)",
+      "formula": "C34 H51 N1 O5",
+      "subclass_key": "phytoceramides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy phytoceramides (Cer_AP)",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 1,
+      "precursor_theoretical_mz": 552.369447293689,
+      "precursor_ppm_error": -2.483498896333772,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides_alpha_hydroxy",
+        "-H"
+      ]
+    },
+    {
+      "rank": 9,
+      "class_key": "Cer",
+      "name": "Cer(34:9)",
+      "class_keyID": "Cer(t10:2_h24:7)",
+      "formula": "C34 H51 N1 O5",
+      "subclass_key": "phytoceramides_alpha_hydroxy",
+      "subclass_name": "alpha-hydroxy phytoceramides (Cer_AP)",
+      "adduct": "-H",
+      "grade": "D",
+      "id_score": 0.0,
+      "matched_ions": 0,
+      "total_theoretical_ions": 1,
+      "precursor_theoretical_mz": 552.369447293689,
+      "precursor_ppm_error": -2.483498896333772,
+      "intensity_score": 0.0,
+      "total_score": 0.0,
+      "final_score": 0.0,
+      "isotope_count": 0,
+      "isotope_sites": {},
+      "details": {
+        "matched": []
+      },
+      "csa_key": [
+        "Cer",
+        "phytoceramides_alpha_hydroxy",
+        "-H"
+      ]
+    }
+  ]
+}
