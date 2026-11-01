@@ -1,0 +1,49 @@
+{
+  "method_id": "sulfatide_ms2",
+  "version": "1.0.0",
+  "name": "Sulfatides硫苷脂与磺基鞘脂家族普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "SHexCer",
+      "ASHexCer",
+      "Sulfonolipid",
+      "sulfatide"
+    ],
+    "subclass_keys": [
+      "Sulfoglycosphingolipids (sulfatides)",
+      "acyl",
+      "oxidized",
+      "Sulfonolipid",
+      "Oxidized sulfonolipid"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [63, 311, 334, 527, 528],
+    "class_key": "SHexCer",
+    "subclass_key": "Sulfoglycosphingolipids (sulfatides)",
+    "product_count": 26,
+    "adducts": [
+      "-H",
+      "+H",
+      "+Na",
+      "+NH4"
+    ]
+  },
+  "evidence_definition": "evidence_definitions.json",
+  "decision_tree": "decision-tree.json",
+  "native_checks": {
+    "module": "native_checks",
+    "entry": "replay_products"
+  },
+  "review": {
+    "module": "review",
+    "entry": "evaluate_sulfatide_review"
+  },
+  "controller": {
+    "module": "controller",
+    "entry": "SulfatideController"
+  }
+}

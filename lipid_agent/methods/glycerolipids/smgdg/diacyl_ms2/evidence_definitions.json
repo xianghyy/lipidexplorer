@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "smgdg_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配硫代单半乳糖基甘油二酯 [M-H]- (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_sulfo_headgroup",
+      "role": "headgroup",
+      "meaning": "检测到特征硫代半乳糖基头基阴离子 [C6H9O8S]- (m/z 241.0018)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_bisulfate",
+      "role": "headgroup",
+      "meaning": "检测到硫酸氢根特征阴离子 [HSO4]- (m/z 96.9596) 或亚硫酸根 [SO3]- (m/z 79.9568)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_chain_direct",
+      "role": "chain_composition",
+      "meaning": "检测到特定脂肪酰基羧酸根阴离子 [R_iCOO]- 或脂肪酸中性丢失碎片 [M-H-R_iCOOH]-",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合单链观测进行质量守恒推导",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

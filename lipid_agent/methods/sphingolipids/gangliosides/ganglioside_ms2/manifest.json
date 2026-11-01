@@ -1,0 +1,64 @@
+{
+  "method_id": "ganglioside_ms2",
+  "version": "1.0.0",
+  "name": "Gangliosides神经节苷脂家族普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "GM3",
+      "GM2",
+      "GM1",
+      "GD3",
+      "GD2",
+      "GD1a",
+      "GD1b",
+      "GT1a",
+      "GT1b",
+      "GT1c",
+      "GT2",
+      "GT3",
+      "GQ1c",
+      "GQ1b",
+      "NGcGM3",
+      "SPHG1",
+      "Gangliosides"
+    ],
+    "subclass_keys": [
+      "Gangliosides",
+      "Dlabeled FA",
+      "Simple Glc series"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 306],
+    "class_keys": ["GM3", "GM2", "GM1", "GD3", "GD2", "GD1a", "GD1b", "GT1a", "GT1b", "GT1c", "GT2", "GT3", "GQ1c", "GQ1b", "NGcGM3", "SPHG1"],
+    "adducts": [
+      "-H",
+      "-2H",
+      "-3H",
+      "-4H",
+      "+H",
+      "+Na",
+      "+NH4",
+      "+2H",
+      "+2NH4",
+      "+HCOO"
+    ]
+  },
+  "evidence_definition": "evidence_definitions.json",
+  "decision_tree": "decision-tree.json",
+  "native_checks": {
+    "module": "native_checks",
+    "entry": "replay_products"
+  },
+  "review": {
+    "module": "review",
+    "entry": "evaluate_ganglioside_review"
+  },
+  "controller": {
+    "module": "controller",
+    "entry": "GangliosideController"
+  }
+}

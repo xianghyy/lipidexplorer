@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "oxtg_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配氧化型三酰甘油 [M+NH4]+, [M+Na]+, [M+H]+ (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position",
+        "oxidation_site"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_ammonium_adduct",
+      "role": "adduct",
+      "meaning": "观测到完整铵加合物阳离子 [M+NH4]+ 或脱水铵加合物离子 [M+NH4-H2O]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_sodium_adduct",
+      "role": "adduct",
+      "meaning": "观测到完整钠加合物阳离子 [M+Na]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_protonated_adduct",
+      "role": "adduct",
+      "meaning": "观测到质子化阳离子 [M+H]+ 或脱水质子化离子 [M+H-H2O]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_ox_chain_evidence",
+      "role": "chain_composition",
+      "meaning": "检测到直接包含氧化脂肪酰链(R3)的诊断性特征离子: DG(R1/R3)+H, DG(R2/R3)+H, R3-OH 或 NL[R3]+Na (满足XML evidenceCondition)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position",
+        "oxidation_site"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_unox_chain_evidence",
+      "role": "chain_composition",
+      "meaning": "检测到未氧化链中性丢失形成的二酰甘油碎片 DG(R1/R2)+H 或脂肪酰碳正离子 R1-OH, R2-OH 或钠加合物丢失离子 NL[R1]+Na, NL[R2]+Na",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_dg_r1_r2_loss",
+      "role": "chain_composition",
+      "meaning": "中性丢失氧化脂肪酰链R3后形成的未氧化二酰甘油离子 [DG(R1/R2)+H]+ 或 [DG(R1/R2)+Na]+ (NL[R3]+Na)",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "oxtg_dg_ox_loss",
+      "role": "chain_composition",
+      "meaning": "中性丢失未氧化脂肪酸形成的氧化二酰甘油离子 [DG(R1/R3)+H]+ 或 [DG(R2/R3)+H]+ 或其钠加合物离子",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    }
+  ]
+}

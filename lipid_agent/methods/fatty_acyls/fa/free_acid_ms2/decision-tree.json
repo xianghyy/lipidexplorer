@@ -1,0 +1,98 @@
+{
+  "method_id": "fa_free_acid_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "R1-H",
+        "M-H",
+        "R1-H-CO2",
+        "M-H-CO2",
+        "R1-H2O",
+        "M-H-H2O",
+        "R1-H3O",
+        "M-H-2H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H",
+        "M-H",
+        "R1-H-CO2",
+        "M-H-CO2"
+      ],
+      "chain_products": [
+        "R1-H",
+        "M-H",
+        "R1-H-CO2",
+        "M-H-CO2",
+        "R1-H2O"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "PH(ETHANOLAMINE)-H",
+        "M-SERINE+H2O-H"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-CO"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H",
+        "M+H-H2O"
+      ],
+      "chain_products": [
+        "M+H",
+        "M+H-H2O"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

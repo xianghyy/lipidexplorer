@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "dgcc_headgroup_104",
+      "role": "class",
+      "meaning": "观测到 m/z 104.107 [C5H14NO]+ 胆碱基相关特征碎片离子",
+      "does_not_prove": ["chain_composition", "sn_position"]
+    },
+    {
+      "evidence_id": "dgcc_headgroup_132",
+      "role": "class",
+      "meaning": "观测到 m/z 132.102 [C6H14NO2]+ 羧基羟甲基胆碱特征碎片离子",
+      "does_not_prove": ["chain_composition", "sn_position"]
+    },
+    {
+      "evidence_id": "dgcc_chain_direct",
+      "role": "chain_composition",
+      "meaning": "观测到特定脂肪酰基中性丢失碎片 [M+H - R_iCOOH]+、烯酮丢失 [M+H - (R_iCOOH - H2O)]+ 或脂酰阳离子 [R_i-CO]+",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "dgcc_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合已确定单酰基进行质量守恒推导",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "dgcc_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

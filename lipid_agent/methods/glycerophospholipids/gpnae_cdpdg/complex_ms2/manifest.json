@@ -1,0 +1,64 @@
+{
+  "method_id": "gpnae_cdpdg_ms2",
+  "version": "1.0.0",
+  "name": "GPNAE与CDP-DG复核甘油磷脂MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "GPNAE",
+      "CDP-DG"
+    ],
+    "subclass_keys": [
+      "monoacyl",
+      "diacyl"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      297,
+      300
+    ],
+    "table_ordinals": [
+      297,
+      300
+    ],
+    "class_keys": [
+      "GPNAE",
+      "CDP-DG"
+    ],
+    "product_counts": {
+      "GPNAE": 13,
+      "CDP-DG": 29
+    },
+    "adducts": [
+      "-H",
+      "+H",
+      "+NH4",
+      "+Na"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "library category retained as source metadata",
+    "C1": "library category retained as source metadata",
+    "C2": "library category retained as source metadata",
+    "C01": "library category retained as source metadata; semantic role is determined from product expression"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "decision_tree": {
+    "entry_node": "scope",
+    "file": "decision-tree.json"
+  },
+  "evidence_definitions": {
+    "file": "evidence_definitions.json"
+  },
+  "rule_bindings": {
+    "file": "rule_bindings.json"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "method_id": "sqmg_monoacyl_ms2",
+  "version": "1.0.0",
+  "evidence_types": {
+    "C6H9O7S": {
+      "kind": "class_headgroup_fragment",
+      "formula": "C6H9O7S",
+      "theoretical_mz": 225.0074,
+      "charge": -1,
+      "description": "Sulfoquinovose headgroup anion fragment, highly specific diagnostic marker for sulfoquinovosyl lipids."
+    },
+    "C3H5O6S": {
+      "kind": "class_cross_ring_fragment",
+      "formula": "C3H5O6S",
+      "theoretical_mz": 168.9812,
+      "charge": -1,
+      "description": "Cross-ring cleavage product of the sulfoquinovose sugar ring."
+    },
+    "HSO3": {
+      "kind": "class_diagnostic_fragment",
+      "formula": "HSO3",
+      "theoretical_mz": 80.9652,
+      "charge": -1,
+      "description": "Bisulfite anion from sulfonic acid headgroup."
+    },
+    "SO3": {
+      "kind": "class_diagnostic_fragment",
+      "formula": "SO3",
+      "theoretical_mz": 79.9574,
+      "charge": -1,
+      "description": "Sulfur trioxide radical anion from sulfonic acid cleavage."
+    },
+    "PI[164]": {
+      "kind": "class_ring_fragment",
+      "description": "Sulfoquinovosyl internal ring fragment at m/z 164."
+    },
+    "M-R1+H2O-H": {
+      "kind": "class_backbone_fragment",
+      "formula": "C9H17O10S",
+      "theoretical_mz": 317.0548,
+      "charge": -1,
+      "description": "Intact deacylated sulfoquinovosylglycerol backbone anion [SQ-Gro-H]- following neutral loss of the single FA chain."
+    },
+    "M-R1-H": {
+      "kind": "class_backbone_fragment",
+      "charge": -1,
+      "description": "Neutral loss of fatty acyl chain."
+    },
+    "M-R1-GAL-H": {
+      "kind": "class_backbone_fragment",
+      "charge": -1,
+      "description": "Glycerol core remnant following loss of both the sulfoquinovosyl headgroup and fatty acyl chain."
+    },
+    "M-H2O-H": {
+      "kind": "precursor_water_loss",
+      "charge": -1,
+      "description": "Water loss from precursor [M-H2O-H]-."
+    },
+    "M-FA-GB+H2O-H": {
+      "kind": "class_backbone_fragment",
+      "charge": -1,
+      "description": "Sulfoquinovosylglycerol core fragment."
+    },
+    "R1-H": {
+      "kind": "chain_fragment",
+      "target_chain": "R1",
+      "charge": -1,
+      "description": "Fatty acid carboxylate anion [R1-H]- confirming the exact molecular species composition of the single acyl chain."
+    }
+  }
+}

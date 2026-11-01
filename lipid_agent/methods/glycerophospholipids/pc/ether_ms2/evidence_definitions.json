@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "pc_ether_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与PC醚脂/缩醛磷脂/二醚类别一致",
+      "does_not_prove": ["unique_PC_ether_over_all_competitors"]
+    },
+    {
+      "evidence_id": "pc_ether_sn2_carboxylate_direct",
+      "role": "chain_composition",
+      "meaning": "负离子模式下观测到sn-2羧酸根阴离子[R2COO]-",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "pc_ether_sn1_fragment_direct",
+      "role": "chain_composition",
+      "meaning": "观测到携带sn-1醚/烯醚链的特征碎片离子(如LPC(R1)+H, LPA(R1)-H, LPA(R1)-H3O等)",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "pc_ether_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "基于前体精确质量平衡与已证实的sn-2羧酸根推导sn-1醚链",
+      "can_support": ["candidate_consistency", "molecular_species_when_sn2_observed"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "pc_ether_forbidden_sn1_carboxylate",
+      "role": "violation",
+      "meaning": "物理公理违例：sn-1醚键或乙烯基醚键不可解离为游离羧酸根[R1COO]-",
+      "effect": "reject_claim"
+    },
+    {
+      "evidence_id": "pc_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

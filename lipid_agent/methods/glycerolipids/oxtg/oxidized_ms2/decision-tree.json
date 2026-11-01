@@ -1,0 +1,94 @@
+{
+  "method_id": "oxtg_oxidized_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M+NH4-H2O",
+        "DG(R1/R2)+H",
+        "DG(R1/R3)+H",
+        "DG(R2/R3)+H",
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M+NH4-H2O"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na",
+        "NL[R1]+Na",
+        "NL[R2]+Na",
+        "NL[R3]+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M+H-H2O",
+        "DG(R1/R2)+H",
+        "DG(R1/R3)+H",
+        "DG(R2/R3)+H",
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H-H2O"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "oxtg_precursor_mass",
+        "oxtg_ox_chain_evidence",
+        "oxtg_unox_chain_evidence"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "oxtg_precursor_mass",
+        "oxtg_ox_chain_evidence"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "oxtg_precursor_mass"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "triacyl_tg_lacks_oxidized_fragments_and_falsely_claims_unoxidized_species"
+    },
+    {
+      "competitor_classes": [
+        "PC",
+        "PE",
+        "PS",
+        "PI",
+        "PG"
+      ],
+      "demote_when": "phospholipid_lacks_headgroup_or_characteristic_phosphate_cleavage"
+    },
+    {
+      "competitor_classes": [
+        "SM",
+        "Cer"
+      ],
+      "demote_when": "sphingolipid_lacks_sphingoid_base_cleavage"
+    }
+  ]
+}

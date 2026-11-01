@@ -1,0 +1,44 @@
+{
+  "method_id": "lyso_sphingolipid_ms2",
+  "version": "1.0.0",
+  "name": "Lysosphingolipids溶血鞘脂家族普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "LSM",
+      "LysoHexCer",
+      "Lysosphingomyelin",
+      "Psychosine"
+    ],
+    "subclass_keys": [
+      "Lysosphingomyelins",
+      "Lysodihydrosphingomyelins",
+      "monoacyl"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [73, 74, 313],
+    "class_keys": ["LSM", "LysoHexCer"],
+    "adducts": [
+      "+H",
+      "+Na",
+      "+HCOO"
+    ]
+  },
+  "evidence_definition": "evidence_definitions.json",
+  "decision_tree": "decision-tree.json",
+  "native_checks": {
+    "module": "native_checks",
+    "entry": "replay_products"
+  },
+  "review": {
+    "module": "review",
+    "entry": "evaluate_lyso_sphingolipid_review"
+  },
+  "controller": {
+    "module": "controller",
+    "entry": "LysoSphingolipidController"
+  }
+}

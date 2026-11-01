@@ -1,0 +1,70 @@
+{
+  "method_id": "sqdg_diacyl_ms2",
+  "version": "1.0.0",
+  "class_key": "SQDG",
+  "subclass_key": "Sulfoquinovosyldiacylglycerol",
+  "adducts": [
+    "+NH4",
+    "-H",
+    "+HCOO"
+  ],
+  "definitions": {
+    "diagnostic_class_products": [
+      {
+        "product_key": "C6H9O7S",
+        "description": "Sulfoquinovosyl headgroup anion (m/z 225.007)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "M-FA1-FA2-GB+2H2O-H",
+        "description": "Deacylated sulfoquinovose anion (m/z 225.007)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "NL[R1,R2]-H",
+        "description": "Deacylated sulfoquinovosylglycerol anion (m/z 299.043)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "C3H5O6S",
+        "description": "Sulfo-triose fragment anion (m/z 168.981)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "M-SQ-NH3-H",
+        "description": "Loss of sulfoquinovose and ammonia [DG+H]+",
+        "polarity": "positive",
+        "diagnostic_level": "class"
+      }
+    ],
+    "diagnostic_chain_products": [
+      {
+        "product_pattern": "R*-H",
+        "description": "Fatty acyl carboxylate anion",
+        "polarity": "negative",
+        "diagnostic_level": "molecular_species"
+      },
+      {
+        "product_pattern": "SQMG{R*}-H",
+        "description": "Lyso-SQDG monoacyl anion",
+        "polarity": "negative",
+        "diagnostic_level": "molecular_species"
+      },
+      {
+        "product_pattern": "R*OCCC=O",
+        "description": "Acylium-glycerol derivative cation",
+        "polarity": "positive",
+        "diagnostic_level": "molecular_species"
+      }
+    ],
+    "forbidden_interpretations": [
+      "sn_position",
+      "double_bond_position",
+      "double_bond_geometry"
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "method_id": "pfaa_primary_amide_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C3 H8 N O",
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "C6 H14 N O",
+        "C6 H11 N1",
+        "C7 H13 N1",
+        "C10 H15",
+        "NL[C4 H9]",
+        "R-H2O-NH3",
+        "R1-CO",
+        "M+H-NH3",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "C3 H8 N O",
+        "C6 H14 N O",
+        "C6 H11 N1",
+        "C7 H13 N1",
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "NL[C4 H9]",
+        "R1-CO",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "[M+H]+": {
+      "class_products": [
+        "C3 H8 N O",
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "C6 H14 N O",
+        "C6 H11 N1",
+        "C7 H13 N1",
+        "C10 H15",
+        "NL[C4 H9]",
+        "R-H2O-NH3",
+        "R1-CO",
+        "M+H-NH3",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "C3 H8 N O",
+        "C6 H14 N O",
+        "C6 H11 N1",
+        "C7 H13 N1",
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "NL[C4 H9]",
+        "R1-CO",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "R1-COO",
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-COO",
+        "R1-H"
+      ],
+      "chain_products": [
+        "R1-COO",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N"
+      ],
+      "required_all": []
+    },
+    "[M-H]-": {
+      "class_products": [
+        "R1-COO",
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-COO",
+        "R1-H"
+      ],
+      "chain_products": [
+        "R1-COO",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "C3 H8 N O",
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "M+H",
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "R-H2O-NH3"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "forbidden_products": [],
+      "required_all": []
+    },
+    "[M+NH4]+": {
+      "class_products": [
+        "C3 H8 N O",
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "M+H",
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O",
+        "R-H2O-NH3"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "forbidden_products": [],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na",
+        "C4 H10 N O",
+        "C5 H12 N O"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "forbidden_products": [],
+      "required_all": []
+    },
+    "[M+Na]+": {
+      "class_products": [
+        "M+Na",
+        "C4 H10 N O",
+        "C5 H12 N O"
+      ],
+      "adduct_diagnostic_products": [
+        "C4 H10 N O",
+        "C5 H12 N O"
+      ],
+      "chain_products": [
+        "R-H2O-NH3",
+        "R1-CO"
+      ],
+      "forbidden_products": [],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "on_pass": "precursor",
+      "on_fail": "fail_unresolved",
+      "reason": "Candidate must fall within the PFAA primary amides scope and satisfy single-chain topology."
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "on_pass": "class",
+      "on_fail": "fail_unresolved",
+      "reason": "Observed precursor m/z must match the calculated PFAA mass within tolerance."
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "on_pass": "chains",
+      "on_fail": "fail_unresolved",
+      "reason": "At least one diagnostic primary amide fragment or acyl fragment must be confirmed."
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "on_pass": "pass_molecular_species",
+      "on_fail": "pass_sum_composition",
+      "reason": "Single fatty acyl chain assignment via direct chain ion or precursor mass transition."
+    },
+    {
+      "id": "pass_molecular_species",
+      "result": "molecular_species",
+      "confidence": "high"
+    },
+    {
+      "id": "pass_sum_composition",
+      "result": "sum_composition",
+      "confidence": "medium"
+    },
+    {
+      "id": "fail_unresolved",
+      "result": "unresolved",
+      "confidence": "zero"
+    }
+  ]
+}

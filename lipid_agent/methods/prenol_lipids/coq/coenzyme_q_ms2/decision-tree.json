@@ -1,0 +1,76 @@
+{
+  "method_id": "coq_coenzyme_q_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C10H13O4",
+        "C13H15O4",
+        "C8H13",
+        "C11H17",
+        "M-Q",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C10H13O4",
+        "C13H15O4"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "C10H13O4",
+        "C13H15O4",
+        "C8H13",
+        "C11H17",
+        "NL[NH3]",
+        "M-Q+NH4",
+        "M-Q"
+      ],
+      "adduct_diagnostic_products": [
+        "C10H13O4",
+        "NL[NH3]"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

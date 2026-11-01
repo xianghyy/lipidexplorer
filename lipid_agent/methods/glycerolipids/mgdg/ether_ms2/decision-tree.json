@@ -1,0 +1,97 @@
+{
+  "method_id": "mgdg_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M-Hex-NH3-H",
+        "R2-Dmag+H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-Hex-NH3-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R2-H",
+        "NL[R2]-H"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "galactosyl_headgroup_or_core_confirmed",
+        "sn2_chain_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "precursor_mass_consistent",
+        "galactosyl_headgroup_or_core_confirmed"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "galactosyl_headgroup_or_core_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "tg_lacks_hexose_neutral_loss_and_claims_false_3_chains"
+    },
+    {
+      "competitor_classes": [
+        "HexCer"
+      ],
+      "demote_when": "hexcer_lacks_sphingoid_base_fragments"
+    },
+    {
+      "competitor_classes": [
+        "OxTG"
+      ],
+      "demote_when": "oxtg_lacks_hexose_loss"
+    },
+    {
+      "competitor_classes": [
+        "PC",
+        "PE",
+        "SM"
+      ],
+      "demote_when": "phospholipid_lacks_phosphate_headgroup"
+    }
+  ]
+}

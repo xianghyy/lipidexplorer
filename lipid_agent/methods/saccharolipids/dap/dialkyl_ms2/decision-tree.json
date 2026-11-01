@@ -1,0 +1,77 @@
+{
+  "method_id": "dap_dialkyl_ms2",
+  "version": "1.0.0",
+  "adduct_branches": {
+    "+H": {
+      "polarity": "positive",
+      "class_products": [
+        "C8H5O3",
+        "M+H-(R1-H)-(R2-H)"
+      ],
+      "diagnostic_products": [
+        "C8H5O3",
+        "M+H-(R1-H)-(R2-H)"
+      ],
+      "chain_products": [
+        "M+H-R1OH",
+        "R1",
+        "C7H11",
+        "C7H7"
+      ],
+      "neutral_losses": [
+        "R1OH",
+        "R2OH"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H14NO",
+        "C5H12N",
+        "NL[PS]",
+        "NL[PE]"
+      ]
+    },
+    "+Na": {
+      "polarity": "positive",
+      "class_products": [
+        "C8H5O3",
+        "M+Na-(R1-H)-(R2-H)"
+      ],
+      "diagnostic_products": [
+        "C8H5O3",
+        "M+Na-(R1-H)-(R2-H)"
+      ],
+      "chain_products": [
+        "M+Na-(R1-H)",
+        "M+Na-R1OH",
+        "M+Na-R2OH"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "NL[C3H9N]_Na"
+      ]
+    },
+    "-H": {
+      "polarity": "negative",
+      "class_products": [
+        "Phthalate-H"
+      ],
+      "diagnostic_products": [
+        "Phthalate-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H"
+      ],
+      "forbidden_products": [
+        "(P-CHO)-CH3-H",
+        "PO3",
+        "H2PO4"
+      ]
+    }
+  },
+  "physical_rules": {
+    "require_phthalate_core_for_class": true,
+    "require_chain_loss_for_molecular_species": true,
+    "reject_phospholipids_with_149_if_no_phosphate": true
+  }
+}

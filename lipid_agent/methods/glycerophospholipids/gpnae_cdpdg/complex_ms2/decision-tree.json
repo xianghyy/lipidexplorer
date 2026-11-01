@@ -1,0 +1,140 @@
+{
+  "method_id": "gpnae_cdpdg_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "GP-H",
+        "GP-H3O",
+        "PO3",
+        "H2PO4",
+        "P-NAE-H",
+        "CMP-H",
+        "CMP-H2O-H",
+        "CDP-H",
+        "CDP-H2O-H",
+        "NL[Cytidine]-H",
+        "NL[Cytosine]-H",
+        "NL[HNCO]-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "GP-H",
+        "GP-H3O",
+        "PO3",
+        "H2PO4",
+        "CMP-H",
+        "CMP-H2O-H",
+        "CDP-H",
+        "CDP-H2O-H",
+        "NL[Cytidine]-H",
+        "NL[Cytosine]-H"
+      ],
+      "required_any": [
+        "GP-H",
+        "GP-H3O",
+        "PO3",
+        "H2PO4",
+        "P-NAE-H",
+        "CMP-H",
+        "CMP-H2O-H",
+        "CDP-H",
+        "CDP-H2O-H",
+        "NL[Cytidine]-H",
+        "NL[Cytosine]-H",
+        "NL[HNCO]-H",
+        "M-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R1-H-CO2",
+        "R2-H",
+        "P-NAE-H",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "NL[R1-acid]-H",
+        "NL[R2-acid]-H",
+        "NL[R1-ketene]-H",
+        "NL[R2-ketene]-H",
+        "NL[Cytidine,R1-acid]-H",
+        "NL[Cytidine,R2-acid]-H",
+        "NL[Cytidine,R1-ketene]-H",
+        "NL[Cytidine,R2-ketene]-H"
+      ],
+      "carboxylate_products": [
+        "R1-H",
+        "R1-H-CO2",
+        "R2-H"
+      ]
+    },
+    "+H": {
+      "class_products": [
+        "P-NAE+H",
+        "Cytosine+H",
+        "CMP+H",
+        "CDP+H",
+        "CMP-H2O+H",
+        "Cytidine-2H2O+H",
+        "M+H",
+        "M+H-H2O",
+        "M+H-H2O__variant_1"
+      ],
+      "adduct_diagnostic_products": [
+        "P-NAE+H",
+        "Cytosine+H",
+        "CMP+H",
+        "CDP+H",
+        "CMP-H2O+H",
+        "Cytidine-2H2O+H"
+      ],
+      "required_any": [
+        "P-NAE+H",
+        "Cytosine+H",
+        "CMP+H",
+        "CDP+H",
+        "CMP-H2O+H",
+        "Cytidine-2H2O+H",
+        "M+H",
+        "M+H-H2O",
+        "M+H-H2O__variant_1"
+      ],
+      "chain_products": [
+        "NAE+H",
+        "DAG-H2O+H_from_CDP"
+      ]
+    },
+    "+NH4": {
+      "class_products": [
+        "P-NAE+H",
+        "M+H",
+        "M+H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "P-NAE+H"
+      ],
+      "required_any": [
+        "P-NAE+H",
+        "M+H",
+        "M+H-H2O"
+      ],
+      "chain_products": [
+        "NAE+H"
+      ]
+    },
+    "+Na": {
+      "class_products": [
+        "CMP+Na",
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "CMP+Na"
+      ],
+      "required_any": [
+        "CMP+Na",
+        "M+Na"
+      ],
+      "chain_products": []
+    }
+  }
+}

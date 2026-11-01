@@ -1,0 +1,265 @@
+{
+  "method_id": "ox_phospholipid_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "classes": {
+    "OxPC": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["(P-Cho)+H", "NL_H2O", "M+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "+HCOO": {
+          "class_products": ["M-CH3", "PC_demethyl_head", "PC_glycerophosphate_head"],
+          "adduct_diagnostic_products": ["PC_demethyl_head", "M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "ox_diag_products": ["OxFA_diag_5_HETE", "OxFA_diag_12_HETE", "OxFA_diag_15_HETE", "OxFA_diag_13_HODE"],
+          "diagnostic_mz": [168.0426, 224.0688],
+          "required_all": []
+        },
+        "+CH3COO": {
+          "class_products": ["M-CH3", "PC_demethyl_head", "PC_glycerophosphate_head"],
+          "adduct_diagnostic_products": ["PC_demethyl_head", "M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "ox_diag_products": ["OxFA_diag_5_HETE", "OxFA_diag_12_HETE", "OxFA_diag_15_HETE", "OxFA_diag_13_HODE"],
+          "diagnostic_mz": [168.0426, 224.0688],
+          "required_all": []
+        }
+      }
+    },
+    "OxPE": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["NL_head", "M+H"],
+          "adduct_diagnostic_products": ["NL_head"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O"],
+          "neutral_loss": [141.019],
+          "required_all": []
+        },
+        "-H": {
+          "class_products": ["C2H7NO4P", "M-FA1-FA2+H2O-H", "M-H"],
+          "adduct_diagnostic_products": ["C2H7NO4P"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPE(R1)-H", "LPE(R2)-H"],
+          "ox_diag_products": ["OxFA_diag_5_HETE", "OxFA_diag_12_HETE", "OxFA_diag_9_HODE", "OxFA_diag_13_HODE"],
+          "diagnostic_mz": [140.0113],
+          "required_all": []
+        }
+      }
+    },
+    "OxPS": {
+      "adduct_branches": {
+        "-H": {
+          "class_products": ["NL_serine", "C3H8NO6P", "GP-H3O", "M-H"],
+          "adduct_diagnostic_products": ["NL_serine", "C3H8NO6P"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPA(R1)-H"],
+          "neutral_loss": [87.032],
+          "diagnostic_mz": [185.0089, 152.9953],
+          "required_all": []
+        }
+      }
+    },
+    "OxPI": {
+      "adduct_branches": {
+        "-H": {
+          "class_products": ["InositolP", "M-H"],
+          "adduct_diagnostic_products": ["InositolP"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPA(R1)-H"],
+          "ox_diag_products": ["OxFA_diag_12_HETE", "OxFA_diag_15_HETE", "OxFA_diag_9_HODE", "OxFA_diag_13_HODE"],
+          "diagnostic_mz": [241.0113, 222.998],
+          "required_all": []
+        }
+      }
+    },
+    "OxPG": {
+      "adduct_branches": {
+        "-H": {
+          "class_products": ["GP-H3O", "M-H"],
+          "adduct_diagnostic_products": ["GP-H3O"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPG(R1)-H", "LPG(R2)-H"],
+          "diagnostic_mz": [152.9953],
+          "required_all": []
+        }
+      }
+    },
+    "OxPA": {
+      "adduct_branches": {
+        "-H": {
+          "class_products": ["PO3", "H2PO4", "GP-H", "GP-H3O", "M-H"],
+          "adduct_diagnostic_products": ["PO3", "H2PO4", "GP-H3O"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-H2O", "LPA(R1)-H", "LPA(R2)-H", "LPA(R1)-H2O-H", "LPA(R2)-H2O-H"],
+          "diagnostic_mz": [78.9585, 96.9691, 152.9953],
+          "required_all": []
+        },
+        "+NH4": {
+          "class_products": ["M+H-H2O", "DG(R1/R2)-OH"],
+          "adduct_diagnostic_products": ["M+H-H2O"],
+          "chain_products": ["R1-CO", "R2-CO"],
+          "required_all": []
+        }
+      }
+    },
+    "EtherOxPC": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["(P-Cho)+H", "NL_H2O", "M+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["R2-H", "R2-H-H2O", "LPC(R1)-CH3"],
+          "forbidden_products": ["R1-H"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "+HCOO": {
+          "class_products": ["(P-Cho)+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["R2-H", "R2-H-H2O", "LPC(R1)-CH3"],
+          "forbidden_products": ["R1-H"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "+CH3COO": {
+          "class_products": ["(P-Cho)+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["R2-H", "R2-H-H2O", "LPC(R1)-CH3"],
+          "forbidden_products": ["R1-H"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        }
+      }
+    },
+    "EtherOxPE": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["NL_head", "M+H"],
+          "adduct_diagnostic_products": ["NL_head"],
+          "chain_products": ["R2-H", "R2-H-H2O", "LPE(R1)-H"],
+          "forbidden_products": ["R1-H"],
+          "neutral_loss": [141.019],
+          "required_all": []
+        },
+        "-H": {
+          "class_products": ["C2H7NO4P", "M-H"],
+          "adduct_diagnostic_products": ["C2H7NO4P"],
+          "chain_products": ["R2-H", "R2-H-H2O", "LPE(R1)-H"],
+          "forbidden_products": ["R1-H"],
+          "diagnostic_mz": [140.0113],
+          "required_all": []
+        }
+      }
+    },
+    "PC_aldehyde": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["(P-Cho)+H", "NL[PC]", "M+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["LPC(R1)+H", "LPC(R2)+H", "R1-H", "R2-H"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "+Na": {
+          "class_products": ["(P-Cho)+H", "NL[PC,+Na]+H", "M+Na-N(CH3)3"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["M+Na-N(CH3)3-R1", "M+Na-N(CH3)3-R2"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "-CH3": {
+          "class_products": ["M-CH3", "M-FA1-FA2+H2O-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        },
+        "+HCOO": {
+          "class_products": ["M-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        },
+        "+CH3COO": {
+          "class_products": ["M-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        }
+      }
+    },
+    "PC_carboxylic": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["(P-Cho)+H", "NL[PC]", "M+H"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["LPC(R1)+H", "LPC(R2)+H", "R1-H", "R2-H"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "+Na": {
+          "class_products": ["(P-Cho)+H", "NL[PC,+Na]+H", "M+Na-N(CH3)3"],
+          "adduct_diagnostic_products": ["(P-Cho)+H"],
+          "chain_products": ["M+Na-N(CH3)3-R1", "M+Na-N(CH3)3-R2"],
+          "diagnostic_mz": [184.0739],
+          "required_all": []
+        },
+        "-CH3": {
+          "class_products": ["M-CH3", "M-FA1-FA2+H2O-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        },
+        "-H": {
+          "class_products": ["PA(R1/R2)-H", "M-FA1-FA2+H2O-H_lv3"],
+          "adduct_diagnostic_products": ["PA(R1/R2)-H"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H"],
+          "required_all": []
+        },
+        "+HCOO": {
+          "class_products": ["M-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        },
+        "+CH3COO": {
+          "class_products": ["M-CH3"],
+          "adduct_diagnostic_products": ["M-CH3"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPA(R1)-H", "LPA(R2)-H", "LPC(R1)-CH3", "LPC(R2)-CH3"],
+          "required_all": []
+        }
+      }
+    },
+    "PE_aldehyde": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["NL[PE]", "M+H", "NL[NH(CH2)2]_lv3"],
+          "adduct_diagnostic_products": ["NL[PE]"],
+          "chain_products": ["LPE(R1)+H", "LPE(R2)+H", "R1-H", "R2-H"],
+          "neutral_loss": [141.019],
+          "required_all": []
+        },
+        "-H": {
+          "class_products": ["M-FA1-FA2+H2O-H", "PA(R1/R2)-H"],
+          "adduct_diagnostic_products": ["M-FA1-FA2+H2O-H"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPE(R1)-H", "LPE(R2)-H", "LPA(R1)-H", "LPA(R2)-H"],
+          "required_all": []
+        }
+      }
+    },
+    "PE_carboxylic": {
+      "adduct_branches": {
+        "+H": {
+          "class_products": ["NL[PE]", "M+H", "NL[NH(CH2)2]_lv3"],
+          "adduct_diagnostic_products": ["NL[PE]"],
+          "chain_products": ["LPE(R1)+H", "LPE(R2)+H", "R1-H", "R2-H"],
+          "neutral_loss": [141.019],
+          "required_all": []
+        },
+        "-H": {
+          "class_products": ["M-FA1-FA2+H2O-H", "PA(R1/R2)-H"],
+          "adduct_diagnostic_products": ["M-FA1-FA2+H2O-H"],
+          "chain_products": ["R1-H", "R2-H", "R2-H-CO2", "LPE(R1)-H", "LPE(R2)-H", "LPA(R1)-H", "LPA(R2)-H"],
+          "required_all": []
+        }
+      }
+    }
+  }
+}

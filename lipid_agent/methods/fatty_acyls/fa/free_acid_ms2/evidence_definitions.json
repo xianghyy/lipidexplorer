@@ -1,0 +1,48 @@
+{
+  "method_id": "fa_free_acid_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "fa_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches free fatty acid carboxylate anion or characteristic decarboxylation / dehydration",
+      "required_tags": [
+        "carboxylate_related",
+        "decarboxylation"
+      ]
+    },
+    {
+      "evidence_id": "fa_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of single fatty acyl chain carboxylate anion [R1-H]- in negative mode",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "fa_decarboxylation_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of characteristic neutral loss of CO2 from carboxylate [R1-H-CO2]-",
+      "required_tags": [
+        "neutral_loss",
+        "decarboxylation"
+      ]
+    },
+    {
+      "evidence_id": "fa_forbidden_two_chains",
+      "level": "rejected",
+      "description": "Physical violation: Free fatty acid is strictly a single-chain molecule",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "fa_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: Free fatty acids cannot contain phospholipid polar headgroups",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

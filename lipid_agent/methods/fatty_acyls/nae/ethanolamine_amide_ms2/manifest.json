@@ -1,0 +1,77 @@
+{
+  "method_id": "nae_ethanolamine_amide_ms2",
+  "version": "1.0.0",
+  "name": "NAE-N-酰基乙醇胺普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "NAE"
+    ],
+    "subclass_keys": [
+      "N-acyl ethanolamines",
+      "N-acyl ethanolamines D8 labeled FA"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      8,
+      9
+    ],
+    "class_keys": [
+      "NAE"
+    ],
+    "subclass_keys": [
+      "N-acyl ethanolamines",
+      "N-acyl ethanolamines D8 labeled FA"
+    ],
+    "product_counts": {
+      "N-acyl ethanolamines": 9,
+      "N-acyl ethanolamines D8 labeled FA": 9
+    },
+    "adducts": [
+      "+H",
+      "-H",
+      "+NH4",
+      "+Na"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "ethanolamine cation C2H8NO (m/z 62.060), aziridinium C2H6N (m/z 44.050), intact precursor",
+    "C1": "acylium ion R1-CO, protonated fatty acid R1-OH",
+    "C2": "dehydrated intact precursor M+H-H2O",
+    "C01": "negative mode neutral loss"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "two_chain_structure",
+    "three_chain_structure"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "single_chain_acyl_ethanolamide_axiom": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "free_ethanolamine"
+  ]
+}

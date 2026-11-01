@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lipid>
+    <class_name>PI</class_name>
+    <full_name>Phosphatidylinositol</full_name>
+    <category>Glycerophospholipids</category>
+    <ms1_tolerance>10</ms1_tolerance>
+    <ms2_tolerance>10</ms2_tolerance>
+    
+    <subclasses>
+        <subclass name="diacyl" formula="C9H17O8P">
+            <chains count="2">
+                <chain index="1">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+                <chain index="2">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+            </chains>
+        </subclass>
+        
+        <subclass name="alkyl-acyl" formula="C9H19O7P">
+            <chains count="2">
+                <chain index="1" type="alkyl">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+                <chain index="2">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+            </chains>
+        </subclass>
+        
+        <subclass name="alkenyl-acyl" formula="C9H17O7P">
+            <chains count="2">
+                <chain index="1" type="alkenyl">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+                <chain index="2">
+                    <carbon min="12" max="26" step="1"/>
+                    <double_bond min="0" max="6"/>
+                </chain>
+            </chains>
+        </subclass>
+    </subclasses>
+
+    <adducts>
+        <adduct mode="negative" name="-H" formula="-H" charge="-1"/>
+        <adduct mode="negative" name="+HCOO" formula="+CHO2" charge="-1"/>
+        <adduct mode="negative" name="+CH3COO" formula="+C2H3O2" charge="-1"/>
+        <adduct mode="positive" name="+H" formula="+H" charge="1"/>
+        <adduct mode="positive" name="+NH4" formula="+NH4" charge="1"/>
+        <adduct mode="positive" name="+Na" formula="+Na" charge="1"/>
+    </adducts>
+</lipid>

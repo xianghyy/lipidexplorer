@@ -1,0 +1,26 @@
+{
+  "method_id": "sqmg_monoacyl_ms2",
+  "version": "1.0.0",
+  "lipid_class": "SQMG",
+  "subclass_key": "Sulfoquinovosylmonoacylglycerol",
+  "major_category": "Glycerolipids",
+  "agent_assigned": "Agent-03",
+  "description": "Deterministic ordinary-MS2 review method for Sulfoquinovosylmonoacylglycerol (SQMG) single fatty acyl lipids.",
+  "chains": 1,
+  "adducts": [
+    "-H",
+    "+HCOO"
+  ],
+  "xml_ordinal": 28,
+  "files": {
+    "manifest": "manifest.json",
+    "decision_tree": "decision-tree.json",
+    "evidence_definitions": "evidence_definitions.json",
+    "rule_bindings": "rule_bindings.json",
+    "library_adapter": "library.py",
+    "native_checks": "native_checks.py",
+    "review": "review.py",
+    "controller": "controller.py",
+    "skill": "SKILL.md"
+  }
+}

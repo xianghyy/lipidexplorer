@@ -1,0 +1,97 @@
+{
+  "method_id": "ce_sterol_ester_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M-FA",
+        "M-FA__variant_1",
+        "M-FA+H",
+        "M+NH4"
+      ],
+      "adduct_diagnostic_products": [
+        "M-FA",
+        "M+NH4"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "[FA+H]+",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-FA",
+        "M-FA__variant_1",
+        "M-FA+H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-FA"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "[FA+H]+",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-FA",
+        "M-FA__variant_1",
+        "M-FA+H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-FA"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "[FA+H]+"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "terminal": true,
+      "level": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "terminal": true,
+      "level": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "terminal": true,
+      "level": "unresolved"
+    }
+  ]
+}

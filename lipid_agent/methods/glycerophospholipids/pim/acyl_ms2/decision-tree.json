@@ -1,0 +1,49 @@
+{
+  "method_id": "pim_acyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "C6 H10 O8 P1",
+        "C12 H20 O13 P1"
+      ],
+      "adduct_diagnostic_products": [
+        "C6 H10 O8 P1",
+        "C12 H20 O13 P1"
+      ],
+      "required_any": [
+        "C6 H10 O8 P1",
+        "C12 H20 O13 P1"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "R4-H"
+      ],
+      "carboxylate_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "R4-H"
+      ]
+    },
+    "+NH4": {
+      "class_products": [
+        "M+H",
+        "DAG+H"
+      ],
+      "adduct_diagnostic_products": [
+        "DAG+H"
+      ],
+      "required_any": [
+        "M+H",
+        "DAG+H"
+      ],
+      "chain_products": [
+        "DAG+H"
+      ]
+    }
+  }
+}

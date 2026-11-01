@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "hexcer_hexose_loss",
+      "role": "headgroup",
+      "meaning": "检测到单糖基/寡糖基中性丢失峰（如+H模式下的NL[G1]、NL[G1,H2O]或负离子模式下的Hexose-H、NL[G]、NL[G,HCOOH]、NL[G,CH3COOH]）",
+      "does_not_prove": ["unique_structure_level"]
+    },
+    {
+      "evidence_id": "hexcer_lcb_direct",
+      "role": "sphingoid_base",
+      "meaning": "检测到长链碱(LCB, R1)特征脱水碎片（如SPH(R1)-2H2O、SPH(R1)-H2O、CH(NH3)=CHOH）",
+      "requires": ["native_target_identity", "candidate_lcb_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "hexcer_chain_direct",
+      "role": "chain_composition",
+      "meaning": "检测到酰基链(R2)特征碎片，包括负离子脂肪酸根[R2-H]-、脂肪酰胺[R2-H-OH+NH2]-或正离子脂肪酸中性丢失NL[R2]",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "hexcer_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

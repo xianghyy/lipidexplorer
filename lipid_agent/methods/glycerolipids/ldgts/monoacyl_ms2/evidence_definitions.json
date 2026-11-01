@@ -1,0 +1,64 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "ldgts_headgroup_144",
+      "role": "class",
+      "meaning": "观测到 m/z 144.102 [C7H14NO2]+ 甜菜碱三甲基高丝氨酸头部特征离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgts_backbone_236",
+      "role": "class",
+      "meaning": "观测到 m/z 236.149 [C10H22NO5]+ 甘油-三甲基高丝氨酸脱酰基骨架离子（对应脱脂肪酸中性丢失 [M+H - R1COOH]+）",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgts_acylium_r1",
+      "role": "chain_composition",
+      "meaning": "观测到特定脂肪酰基正离子 [R1CO]+ (R1-CO)，直接证实单酰基脂肪酸链组成",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgts_neutral_loss_fa",
+      "role": "chain_composition",
+      "meaning": "前体分子与甘油骨架残基 m/z 236.149 之间的质量差严格守恒对应游离脂肪酸中性丢失 R1COOH",
+      "requires": [
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgts_minor_betaine",
+      "role": "class",
+      "meaning": "观测到甜菜碱高丝氨酸次级特征碎片 (m/z 204.123, 175.120, 173.105, 162.113, 130.086)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgts_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

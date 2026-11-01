@@ -1,0 +1,48 @@
+{
+  "method_id": "pme_peth_ether_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "pme_peth_ether_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known phosphatidylalcohol diagnostic fragments (PMe-Head, GPMe-H3O, PEth-Head, GPEth-H3O) or neutral losses (NL[PMe], NL[PEth])",
+      "required_tags": [
+        "headgroup_related",
+        "neutral_loss"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_ether_sn2_carboxylate_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-2 acyl carboxylate anion (R2-H) in negative mode",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_ether_sn1_fragment_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-1 ether-containing fragment (LPEt(R1)-H, LPA(R1)-H, or LPEt(R1)+H)",
+      "required_tags": [
+        "chain_related",
+        "lysophospholipid"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_ether_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of sn-1 ether chain via precursor mass balance minus sn-2 carboxylate",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_ether_forbidden_sn1_carboxylate",
+      "level": "rejected",
+      "description": "Physical violation: ether linkage cannot generate free carboxylate",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

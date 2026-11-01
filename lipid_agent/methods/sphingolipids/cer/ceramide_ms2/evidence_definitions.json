@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "cer_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与Cer神经酰胺类别一致（如骨架脱水、m/z 60.045小分子胺或负离子[M-H]-前体峰）",
+      "does_not_prove": ["unique_structure_level"]
+    },
+    {
+      "evidence_id": "cer_lcb_direct",
+      "role": "sphingoid_base",
+      "meaning": "检测到神经酰胺长链碱(LCB, R1)特异性碎片（如d18:1的m/z 264.269/282.280/300.290，d18:0的m/z 266.284/284.295/302.306，t18:0的m/z 282.280/300.290）",
+      "requires": ["native_target_identity", "candidate_lcb_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "cer_famide_direct",
+      "role": "chain_composition",
+      "meaning": "检测到酰基脂肪酸链(R2)的特异性碎片，包括负离子脂肪酰胺[FAMIDE(R2)-H]-或脂肪酸根[R2COO]-",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "cer_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

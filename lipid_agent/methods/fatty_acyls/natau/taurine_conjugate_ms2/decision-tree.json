@@ -1,0 +1,202 @@
+{
+  "method_id": "natau_taurine_conjugate_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO",
+        "R1-H2O",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "R1-H2O",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1",
+        "[DG-H2O]+"
+      ],
+      "required_all": []
+    },
+    "[M+H]+": {
+      "class_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO",
+        "R1-H2O",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "R1-H2O",
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1",
+        "[DG-H2O]+"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H8 N1 O3 S1"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "R1-H2O"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "[M+NH4]+": {
+      "class_products": [
+        "C2 H8 N1 O3 S1",
+        "R1-CO",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H8 N1 O3 S1"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "R1-H2O"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C2H8NO",
+        "C2H6N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "C2 H6 N1 O3 S1",
+        "O3 S1",
+        "HSO3",
+        "C2 H3 O3 S1",
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H6 N1 O3 S1",
+        "O3 S1",
+        "C2 H3 O3 S1"
+      ],
+      "chain_products": [
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)-H",
+        "PO3",
+        "H2PO4-",
+        "d18:1-H"
+      ],
+      "required_all": []
+    },
+    "[M-H]-": {
+      "class_products": [
+        "C2 H6 N1 O3 S1",
+        "O3 S1",
+        "HSO3",
+        "C2 H3 O3 S1",
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C2 H6 N1 O3 S1",
+        "O3 S1",
+        "C2 H3 O3 S1"
+      ],
+      "chain_products": [
+        "R1-H"
+      ],
+      "forbidden_products": [
+        "(P-Cho)-H",
+        "PO3",
+        "H2PO4-",
+        "d18:1-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "on_pass": "precursor",
+      "on_fail": "fail_unresolved",
+      "reason": "Candidate must fall within the NATau scope and possess strictly one fatty acyl chain."
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "on_pass": "class",
+      "on_fail": "fail_unresolved",
+      "reason": "Observed precursor m/z must match calculated NATau mass within tolerance."
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "on_pass": "chains",
+      "on_fail": "fail_unresolved",
+      "reason": "At least one diagnostic taurine fragment (e.g. C2H6NO3S- 124.007, SO3- 79.957, C2H8NO3S+ 126.023) must be confirmed."
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "on_pass": "pass_molecular_species",
+      "on_fail": "pass_sum_composition",
+      "reason": "Fatty acyl chain assignment via direct chain carboxylate (R1-H) or acylium (R1-CO) observation or precursor mass transition."
+    },
+    {
+      "id": "pass_molecular_species",
+      "result": "molecular_species",
+      "confidence": "high"
+    },
+    {
+      "id": "pass_sum_composition",
+      "result": "sum_composition",
+      "confidence": "medium"
+    },
+    {
+      "id": "fail_unresolved",
+      "result": "unresolved",
+      "confidence": "zero"
+    }
+  ]
+}

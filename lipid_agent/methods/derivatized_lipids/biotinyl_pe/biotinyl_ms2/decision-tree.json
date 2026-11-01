@@ -1,0 +1,131 @@
+{
+  "method_id": "biotinyl_pe_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "Biotin-OH",
+        "C10H15N2O2S-HNCH2CH2",
+        "C10H15N2O2S-HNCH2CH2OH3PO3",
+        "DG[R1_R2]-OH",
+        "NL[C10H15N2O2S-HNCH=CH2]"
+      ],
+      "adduct_diagnostic_products": [
+        "Biotin-OH",
+        "C10H15N2O2S-HNCH2CH2",
+        "C10H15N2O2S-HNCH2CH2OH3PO3",
+        "NL[C10H15N2O2S-HNCH=CH2]"
+      ],
+      "chain_products": [
+        "FA1-OH",
+        "FA2-OH",
+        "NL[R1OH]-OH",
+        "NL[R2OH]-OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R1,C10H15N2O2S-HNCH=CH2]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "C10H15N2O2S-HNCH2CH2+Na",
+        "C10H15N2O2S-HNCH2CH2OH3PO3+Na",
+        "C12H20N3O2S-PO3Na",
+        "C10H15N2O2S-HNCH2CH2OHNa",
+        "H3PO4+Na+",
+        "DG[R1_R2]-OH+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "C10H15N2O2S-HNCH2CH2+Na",
+        "C10H15N2O2S-HNCH2CH2OH3PO3+Na",
+        "C12H20N3O2S-PO3Na",
+        "C10H15N2O2S-HNCH2CH2OHNa",
+        "H3PO4+Na+"
+      ],
+      "chain_products": [
+        "NL[R2,C10H15N2O2S-HNCH=CH2]",
+        "NL[R1OH,C10H15N2O2S-HNCH=CH2]",
+        "NL[R2OH,C10H15N2O2S-HNCH=CH2]"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "PO3",
+        "H2PO4",
+        "C3H4PO4",
+        "C3H6O5P1",
+        "C12H20N3O2S-(OH)PO3",
+        "C12H20N3O2S-(OH)PO3-H2O",
+        "C15H23O6N3PS",
+        "C12H20N3O2S-OPO3C3H5O",
+        "C12H20N3O2S-OPO3C3H7O2",
+        "PA[R1_R2]-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C12H20N3O2S-(OH)PO3",
+        "C12H20N3O2S-(OH)PO3-H2O",
+        "C15H23O6N3PS",
+        "PO3",
+        "H2PO4",
+        "C3H6O5P1",
+        "C12H20N3O2S-OPO3C3H5O"
+      ],
+      "chain_products": [
+        "FA1-H",
+        "FA2-H",
+        "LPA[R1]-H",
+        "LPA[R2]-H",
+        "LPA[R1]-H3O",
+        "LPA[R2]-H3O",
+        "NL[R1OH]-H",
+        "NL[R2OH]-H",
+        "NL[R1]-H",
+        "NL[R2]-H",
+        "NL[R1OH]-C3H4OH",
+        "NL[R2OH]-C3H4OH"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "method_id": "pi_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPI(R1)+H",
+        "LPI(R2)+H",
+        "LPI(R1)-OH",
+        "LPI(R2)-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "NL[PI,+Na]+H",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPI(R1)+H",
+        "LPI(R2)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI]",
+        "NL[PI,+Na]+H"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "NL[PI,+NH4]+H",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPI(R1)+H",
+        "LPI(R2)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI]",
+        "NL[PI,+NH4]+H"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "PH(INOSITOL)-H2O-H",
+        "PH(INOSITOL)-H2O-H_lv3",
+        "IP",
+        "PA(R1/R2)-H",
+        "GP-H3O",
+        "PO3_lv3",
+        "M-FA1-FA2+H2O-H_lv3",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "LPA(R1)-H_lv3",
+        "LPA(R2)-H_lv3",
+        "LPA(R1)-H3O",
+        "LPA(R2)-H3O",
+        "LPA(R1)-H3O_lv3",
+        "LPA(R2)-H3O_lv3",
+        "LPA(R1)-H2O-H_lv3",
+        "LPA(R2)-H2O-H_lv3",
+        "LPI(R1)-H",
+        "LPI(R2)-H",
+        "LPI(R1)-H2O-H",
+        "LPI(R2)-H2O-H",
+        "M-R1-H_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "PH(INOSITOL)-H2O-H",
+        "PH(INOSITOL)-H2O-H_lv3",
+        "IP",
+        "PA(R1/R2)-H",
+        "GP-H3O",
+        "PO3_lv3",
+        "M-R1-H_lv3"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

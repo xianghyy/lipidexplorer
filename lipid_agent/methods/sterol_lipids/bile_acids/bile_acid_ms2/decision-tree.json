@@ -1,0 +1,101 @@
+{
+  "method_id": "bile_acid_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "M-H",
+        "M-H2O-H",
+        "M-2H2O-H",
+        "M-3H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "characteristic_neutral_losses": [
+        "M-H2O-H",
+        "M-2H2O-H",
+        "M-3H2O-H",
+        "M-CO2-H"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-3H2O",
+        "M+H-4H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H",
+        "M+H-H2O"
+      ],
+      "characteristic_neutral_losses": [
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-3H2O"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-3H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H-H2O"
+      ],
+      "characteristic_neutral_losses": [
+        "M+H-H2O",
+        "M+H-2H2O"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "species",
+      "fail": "unresolved"
+    },
+    {
+      "id": "species",
+      "check": "species",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "terminal": true,
+      "level": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "terminal": true,
+      "level": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "terminal": true,
+      "level": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "method_id": "ps_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "NL[PS]",
+        "NL[PS]_lv3",
+        "M-NHCH(CO2H)CH2",
+        "M-NHCH(CO2H)CH2_lv3",
+        "MG(R1)-OH",
+        "M-OH_lv3",
+        "LPS(R1)-OH",
+        "LPS(R1)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PS]",
+        "M-NHCH(CO2H)CH2"
+      ],
+      "ether_chain_products": [
+        "LPS(R1)+H",
+        "LPS(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "NL[PS]",
+        "NL[PS]_lv3",
+        "M-NHCH(CO2H)CH2",
+        "LPS(R1)+H",
+        "LPS(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PS]",
+        "M-NHCH(CO2H)CH2"
+      ],
+      "ether_chain_products": [
+        "LPS(R1)+H",
+        "LPS(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-SERINE+H2O-H",
+        "M-SERINE+H2O-H_lv3",
+        "M-C3H5NO2",
+        "PO3_lv3",
+        "GP-H3O",
+        "LPS(R1)-SERINE-H",
+        "M-FA1-FA2+H2O-H",
+        "M-FA1-FA2+H2O-H_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "M-SERINE+H2O-H",
+        "M-C3H5NO2",
+        "LPS(R1)-SERINE-H"
+      ],
+      "sn2_carboxylate_products": [
+        "R2-H",
+        "R2-H_lv3",
+        "R2-H-CO2",
+        "R2-H-CO2_lv3"
+      ],
+      "ether_chain_products": [
+        "LPA(R1)-H",
+        "LPA(R1)-H3O",
+        "LPA(R1)-H_lv3",
+        "LPA(R1)-H3O_lv3",
+        "LPA(R1)-H2O-H_lv3",
+        "LPS(R1)-H",
+        "LPS(R1)-H3O",
+        "EtherPS-sn1-gly"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    }
+  },
+  "candidate_comparison": {
+    "prefer_direct_ether_over_diacyl_without_second_carboxylate": true,
+    "prefer_closed_chain_over_unobserved": true,
+    "tie_breaker": "engine_score_or_lower_id"
+  }
+}

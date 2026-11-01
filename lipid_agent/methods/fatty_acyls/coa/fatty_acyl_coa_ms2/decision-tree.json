@@ -1,0 +1,185 @@
+{
+  "method_id": "coa_fatty_acyl_coa_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "C6 H11 N2 O1 S1",
+        "C6 H13 O2 N2 S1",
+        "C9 H14 N1 O3",
+        "C13 H23 N2 O4 S1",
+        "NL[C16 H30 O14 N5 P3]",
+        "NL[C10 H16 N5 O13 P3]"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "chain_products": [
+        "NL[C16 H30 O14 N5 P3]",
+        "NL[C10 H16 N5 O13 P3]"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "PH(ETHANOLAMINE)-H",
+        "M-SERINE+H2O-H",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "[M+H]+": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "C6 H11 N2 O1 S1",
+        "C6 H13 O2 N2 S1",
+        "C9 H14 N1 O3",
+        "C13 H23 N2 O4 S1",
+        "NL[C16 H30 O14 N5 P3]",
+        "NL[C10 H16 N5 O13 P3]"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "chain_products": [
+        "NL[C16 H30 O14 N5 P3]",
+        "NL[C10 H16 N5 O13 P3]"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "PH(ETHANOLAMINE)-H",
+        "M-SERINE+H2O-H",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "chain_products": [
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "[M+NH4]+": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5",
+        "C11 H21 O3 N2 S1",
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "chain_products": [
+        "NL[C16 H30 O14 N5 P3]"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "LCB(d18:1)",
+        "d18:1"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "chain_products": [],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N"
+      ],
+      "required_all": []
+    },
+    "[M+Na]+": {
+      "class_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "adduct_diagnostic_products": [
+        "C10 H16 O10 N5 P2",
+        "C5 H6 N5"
+      ],
+      "chain_products": [],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "method_id": "dgmg_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "C9H17O8",
+        "C6H11O5",
+        "M-Hex-NH3-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C9H17O8",
+        "C6H11O5",
+        "M-Hex-NH3-H"
+      ],
+      "chain_products": [
+        "M-Hex-NH3-H",
+        "R1"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "C9H17O8",
+        "C6H11O5"
+      ],
+      "adduct_diagnostic_products": [
+        "C9H17O8",
+        "C6H11O5"
+      ],
+      "chain_products": [],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-R1-H",
+        "M-R1-GAL-H",
+        "M-R1+H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-R1-H",
+        "M-R1-GAL-H"
+      ],
+      "chain_products": [
+        "R1-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "M-R1-H",
+        "M-R1-GAL-H",
+        "M-R1+H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-R1-H",
+        "M-R1-GAL-H"
+      ],
+      "chain_products": [
+        "R1-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "M-R1-H",
+        "M-R1-GAL-H",
+        "M-R1+H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-R1-H",
+        "M-R1-GAL-H"
+      ],
+      "chain_products": [
+        "R1-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "precursor",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "class",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "chains",
+      "fail": "exit_class"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "exit_molecular_species",
+      "fail": "exit_sum_composition"
+    },
+    {
+      "id": "exit_molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "exit_sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "exit_class",
+      "result": "class"
+    },
+    {
+      "id": "exit_unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

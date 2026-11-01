@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "tg_ether_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配醚型烷基二酰甘油 [M+NH4]+, [M+Na]+ (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_ammonium_adduct",
+      "role": "adduct",
+      "meaning": "观测到完整铵加合物阳离子 [M+NH4]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_sodium_adduct",
+      "role": "adduct",
+      "meaning": "观测到完整钠加合物阳离子 [M+Na]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_sn1_alcohol_loss",
+      "role": "chain_composition",
+      "meaning": "检测到中性丢失sn-1位醚链脂肪醇与氨后的二酰甘油碳正离子产物 [DG(R2/R3)-H2O+H]+ (NL[SN1]-EtherTG-NH4)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_sn2_acid_loss",
+      "role": "chain_composition",
+      "meaning": "检测到中性丢失sn-2位酯键脂肪酸与氨/水后的醚型二酰甘油产物离子 [DG(O-R1/R3)-H2O+H]+ (NL[SN2]-EtherTG-NH4 / NL[SN2]-EtherTG-Na)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_sn3_acid_loss",
+      "role": "chain_composition",
+      "meaning": "检测到中性丢失sn-3位酯键脂肪酸与氨/水后的醚型二酰甘油产物离子 [DG(O-R1/R2)-H2O+H]+ (NL[SN3]-EtherTG-NH4 / NL[SN3]-EtherTG-Na)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合确证的链进行质量守恒推导余链",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "tg_ether_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

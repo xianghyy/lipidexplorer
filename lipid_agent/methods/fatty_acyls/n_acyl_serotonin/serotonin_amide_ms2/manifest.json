@@ -1,0 +1,72 @@
+{
+  "method_id": "n_acyl_serotonin_serotonin_amide_ms2",
+  "version": "1.0.0",
+  "name": "N-acyl serotonin脂酰五羟色胺普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "N-acyl serotonin",
+      "Acyl Serotonin",
+      "NA-5HT"
+    ],
+    "subclass_keys": [
+      "Acyl Serotonin",
+      "N-acyl amides"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      11
+    ],
+    "class_keys": [
+      "N-acyl serotonin"
+    ],
+    "subclass_keys": [
+      "Acyl Serotonin"
+    ],
+    "product_counts": {
+      "Acyl Serotonin": 5
+    },
+    "adducts": [
+      "+H",
+      "-H"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "serotonin-derived characteristic diagnostic ions and neutral losses (C10H8NO m/z 158.061, C10H11N2O m/z 175.087, C10H13N2O m/z 177.103, C10H10NO m/z 160.076, NL[160.076], NL[177.103])",
+    "C1": "fatty acyl chain fragment R1-AI / R1-CO / R1-COO"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "two_chain_structure",
+    "three_chain_structure"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "single_chain_acyl_serotonin_axiom": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "free_serotonin"
+  ]
+}

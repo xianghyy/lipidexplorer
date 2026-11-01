@@ -1,0 +1,65 @@
+{
+  "method_id": "nagly_glycine_conjugate_ms2",
+  "evidence_definitions": {
+    "C2 H6 N1 O2": {
+      "name": "Protonated glycine ion",
+      "formula": "C2H6NO2",
+      "exact_mz": 76.0399,
+      "charge": 1,
+      "polarity": "positive",
+      "fragment_type": "class_diagnostic",
+      "description": "Protonated glycine headgroup cation [Gly+H]+ at m/z 76.0399"
+    },
+    "C2 H4 N1 O2": {
+      "name": "Deprotonated glycine ion",
+      "formula": "C2H4NO2",
+      "exact_mz": 74.0242,
+      "charge": -1,
+      "polarity": "negative",
+      "fragment_type": "class_diagnostic",
+      "description": "Deprotonated glycine headgroup anion [Gly-H]- at m/z 74.0242"
+    },
+    "M-CO2-H": {
+      "name": "Decarboxylated precursor anion",
+      "mass_offset": 43.9898,
+      "charge": -1,
+      "polarity": "negative",
+      "fragment_type": "class_diagnostic",
+      "description": "Diagnostic decarboxylation fragment [M-H-CO2]- resulting from loss of 43.9898 Da"
+    },
+    "R1-H2O": {
+      "name": "Acylium ion R1-CO",
+      "charge": 1,
+      "polarity": "positive",
+      "fragment_type": "chain_ion",
+      "description": "Fatty acyl cation [R1-CO]+ in positive mode"
+    },
+    "R1-CO": {
+      "name": "Acylium ion R1-CO",
+      "charge": 1,
+      "polarity": "positive",
+      "fragment_type": "chain_ion",
+      "description": "Fatty acyl cation [R1-CO]+ in positive mode"
+    },
+    "R1-H": {
+      "name": "Carboxylate anion R1",
+      "charge": -1,
+      "polarity": "negative",
+      "fragment_type": "chain_ion",
+      "description": "Fatty acid carboxylate anion [R1-COO]- in negative mode"
+    },
+    "R2-H": {
+      "name": "Carboxylate anion R2",
+      "charge": -1,
+      "polarity": "negative",
+      "fragment_type": "chain_ion",
+      "description": "Fatty acid carboxylate anion [R2-COO]- in negative mode"
+    },
+    "NL[R1]": {
+      "name": "Neutral loss of fatty acid R1",
+      "charge": 0,
+      "fragment_type": "chain_ion",
+      "description": "Neutral loss of ester-linked fatty acid [M-H-R1COOH]- in FAHFA glycines"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "method_id": "bisme_pa_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "HO-P(OH)(OCH3)2+",
+        "CH2=C=CHO-P(OH)(OCH3)2+",
+        "CH2=C(OH)-CH2O-P(OH)(OCH3)2+",
+        "HO-CH2-CH(OH)-CH2O-P(OH)(OCH3)2+",
+        "M+H-H2O-HO-PO(OCH3)2",
+        "M+H-HO-PO(OCH3)2",
+        "M+H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "HO-P(OH)(OCH3)2+",
+        "M+H-HO-PO(OCH3)2",
+        "CH2=C=CHO-P(OH)(OCH3)2+"
+      ],
+      "chain_products": [
+        "R1-0H",
+        "R1-OH",
+        "R2-OH",
+        "R1+H",
+        "[R1-C3H4O]",
+        "[R1-C3H4OH]+H",
+        "[R2-C3H4O]",
+        "[R2-C3H4OH]+H",
+        "C8H9",
+        "C8H11",
+        "C8H13",
+        "C9H11",
+        "C9H15",
+        "C10H11",
+        "C10H13",
+        "C15H23"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "[M+NH4]-NH3-HO-PO(OCH3)2-R2KETENE",
+        "[M+NH4]-NH3-HO-PO(OCH3)2-R1KETENE",
+        "NL[BisMePA,+NH4]+H",
+        "HO-P(OH)(OCH3)2+",
+        "M+H-HO-PO(OCH3)2"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[BisMePA,+NH4]+H",
+        "[M+NH4]-NH3-HO-PO(OCH3)2-R2KETENE",
+        "[M+NH4]-NH3-HO-PO(OCH3)2-R1KETENE"
+      ],
+      "chain_products": [
+        "[M+NH4]-NH3-R2",
+        "[M+NH4]-NH3-R1",
+        "R1-0H",
+        "R2-OH",
+        "R1-OH",
+        "R1+H"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "HO-P(OH)(OCH3)2+Na+",
+        "[M+Na]-NaO-PO(OCH3)2",
+        "[M+Na]-HO-PO(OCH3)2"
+      ],
+      "adduct_diagnostic_products": [
+        "HO-P(OH)(OCH3)2+Na+",
+        "[M+Na]-NaO-PO(OCH3)2",
+        "[M+Na]-HO-PO(OCH3)2"
+      ],
+      "chain_products": [
+        "[M+Na]-R2",
+        "[M+Na]-R1",
+        "R1-0H",
+        "R2-OH",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "-CH3": {
+      "class_products": [
+        "M-CH3"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-CH3",
+        "PO3",
+        "H2PO4"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

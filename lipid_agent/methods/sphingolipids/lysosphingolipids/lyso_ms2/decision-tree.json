@@ -1,0 +1,72 @@
+{
+  "method_id": "lyso_sphingolipid_ms2",
+  "version": "1.0.0",
+  "name": "Lysosphingolipid MS2 Arbitration Decision Tree",
+  "adduct_branches": {
+    "+H": {
+      "polarity": "positive",
+      "class_products": [
+        "(P-Cho)+H",
+        "C5H14N1O1",
+        "C5H12N1",
+        "Hex+Na",
+        "NL[PC]"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-Cho)+H",
+        "C5H14N1O1",
+        "C5H12N1",
+        "Hex+Na"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)-H2O",
+        "SPH(R1)-2H2O",
+        "SPH(R1)-H2O-CH2O"
+      ],
+      "chain_diagnostic_products": [
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O"
+      ]
+    },
+    "+Na": {
+      "polarity": "positive",
+      "class_products": [
+        "(P-Cho)+H",
+        "Hex+Na",
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-Cho)+H",
+        "Hex+Na"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)-H2O"
+      ],
+      "chain_diagnostic_products": [
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O"
+      ]
+    },
+    "+HCOO": {
+      "polarity": "negative",
+      "class_products": [
+        "(P-CHO)-CH3-H",
+        "M-CH3"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-CHO)-CH3-H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-2H2O",
+        "NL[PC]"
+      ],
+      "chain_diagnostic_products": [
+        "SPH(R1)+H-2H2O"
+      ]
+    }
+  }
+}

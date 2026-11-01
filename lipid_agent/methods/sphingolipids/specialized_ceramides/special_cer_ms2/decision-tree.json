@@ -1,0 +1,177 @@
+{
+  "method_id": "special_cer_ms2",
+  "version": "1.0.0",
+  "name": "Specialized Ceramides and Sphingomyelins MS2 Arbitration Decision Tree",
+  "adduct_branches": {
+    "+H": {
+      "polarity": "positive",
+      "class_products": [
+        "(P-Cho)+H",
+        "C5H14NO",
+        "C5H12N",
+        "CH(NH3)=CHOH",
+        "M+H",
+        "M-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-Cho)+H",
+        "M+H",
+        "M-H2O"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H",
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)-2H2O",
+        "SPH(R1)-H2O-CH2O",
+        "SPH(R1)+H-H2O__variant_1"
+      ],
+      "chain_diagnostic_products": [
+        "NL[FA3]",
+        "FA3-OH",
+        "NL[R3]",
+        "NL[R2]-OH"
+      ]
+    },
+    "+Na": {
+      "polarity": "positive",
+      "class_products": [
+        "(P-Cho)+H",
+        "(P-Cho)+Na",
+        "M+Na",
+        "Hex(R3)+Na",
+        "NL[PC]_Na",
+        "NL[C3H9N]_Na"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na",
+        "(P-Cho)+Na",
+        "Hex(R3)+Na"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-2H2O"
+      ],
+      "chain_diagnostic_products": [
+        "FA3-OH"
+      ]
+    },
+    "+NH4": {
+      "polarity": "positive",
+      "class_products": [
+        "M+H",
+        "SPH(R1)-H2O",
+        "SPH(R1)-2H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)-2H2O",
+        "SPH(R1)-H2O-CH2O"
+      ],
+      "chain_diagnostic_products": []
+    },
+    "-H": {
+      "polarity": "negative",
+      "class_products": [
+        "M-H",
+        "M-H3O",
+        "M-H-H2CO"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "lcb_diagnostic_products": [
+        "Sph+C2H2O-H",
+        "Sph-NCC-3H",
+        "Sph-C2H7NO-H"
+      ],
+      "chain_diagnostic_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "FA2-H",
+        "FA3-H"
+      ]
+    },
+    "+HCOO": {
+      "polarity": "negative",
+      "class_products": [
+        "M-H",
+        "M-H3O",
+        "M-H-H2CO"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "lcb_diagnostic_products": [
+        "Sph+C2H2O-H",
+        "Sph-NCC-3H",
+        "Sph-C2H7NO-H"
+      ],
+      "chain_diagnostic_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "FA2-H",
+        "FA3-H"
+      ]
+    },
+    "+CH3COO": {
+      "polarity": "negative",
+      "class_products": [
+        "M-H",
+        "M-H3O",
+        "M-H-H2CO"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "lcb_diagnostic_products": [
+        "Sph+C2H2O-H",
+        "Sph-NCC-3H",
+        "Sph-C2H7NO-H"
+      ],
+      "chain_diagnostic_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "FA2-H",
+        "FA3-H"
+      ]
+    },
+    "-CH3": {
+      "polarity": "negative",
+      "class_products": [
+        "M-CH3"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3"
+      ],
+      "lcb_diagnostic_products": [],
+      "chain_diagnostic_products": [
+        "R1-H"
+      ]
+    },
+    "+H-H2O": {
+      "polarity": "positive",
+      "class_products": [
+        "CH(NH3)=CHOH",
+        "M-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H2O"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-H2O",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)+H-H2O__variant_2",
+        "SPH(R1)-2H2O",
+        "SPH(R1)-H2O-CH2O"
+      ],
+      "chain_diagnostic_products": [
+        "R2-H"
+      ]
+    }
+  }
+}

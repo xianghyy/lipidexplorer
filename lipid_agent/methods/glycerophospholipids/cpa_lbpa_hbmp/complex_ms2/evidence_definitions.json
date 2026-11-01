@@ -1,0 +1,58 @@
+{
+  "method_id": "cpa_lbpa_hbmp_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "cpa_lbpa_hbmp_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known cyclic/polyglycerol phosphate diagnostic fragments (GP-H3O, C3 H6 O5 P1, cPA-Head, DG-OH, MG-OH)",
+      "required_tags": [
+        "headgroup_related",
+        "class_diagnostic"
+      ]
+    },
+    {
+      "evidence_id": "cpa_lbpa_hbmp_chain1_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 1 carboxylate anion (R1-H, FA(R1)-H) or acyl ion (R1-CO, R1-Acyl)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "cpa_lbpa_hbmp_chain2_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 2 carboxylate anion (R2-H, FA(R2)-H) or acyl ion (R2-Acyl)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "cpa_lbpa_hbmp_chain3_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 3 carboxylate anion (R3-H) or acyl ion (R3-Acyl)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "cpa_lbpa_hbmp_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of counterpart acyl chain via precursor mass balance minus observed chains",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "cpa_lbpa_hbmp_symmetric_chains_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of identical acyl chain in symmetric polyglycerol lipid (Axiom 3 exception)",
+      "required_tags": [
+        "chain_related",
+        "symmetric_chain"
+      ]
+    }
+  ]
+}

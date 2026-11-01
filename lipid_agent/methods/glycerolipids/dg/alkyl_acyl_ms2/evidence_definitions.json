@@ -1,0 +1,57 @@
+{
+  "method_id": "dg_alkyl_acyl_ms2",
+  "version": "1.0.0",
+  "evidence_types": {
+    "NL[R2]": {
+      "kind": "chain_neutral_loss",
+      "target_chain": "R2",
+      "charge": 1,
+      "description": "Neutral loss of sn-2 fatty acid [M-R2COOH+H]+ leaving monoalkylglycerol carbocation [O-R1-gro]+."
+    },
+    "M-R2OH": {
+      "kind": "chain_neutral_loss",
+      "target_chain": "R2",
+      "charge": 1,
+      "description": "Neutral loss of sn-2 fatty acid [M-R2COOH+H]+ forming intact monoalkylglycerol core ion."
+    },
+    "R2-OH": {
+      "kind": "chain_fragment",
+      "target_chain": "R2",
+      "charge": 1,
+      "description": "sn-2 fatty acylium or protonated fatty acid cation [R2-OH+H]+."
+    },
+    "R2-OH+NH4": {
+      "kind": "chain_fragment",
+      "target_chain": "R2",
+      "charge": 1,
+      "description": "Ammonium adduct of sn-2 free fatty acid [R2COOH+NH4]+."
+    },
+    "M-OH": {
+      "kind": "precursor_water_loss",
+      "charge": 1,
+      "description": "Water loss from glycerol backbone [M-OH]+."
+    },
+    "NL[NH3]": {
+      "kind": "adduct_ammonia_loss",
+      "charge": 1,
+      "description": "Loss of ammonia [M+NH4-NH3]+ yielding protonated precursor."
+    },
+    "R2-H": {
+      "kind": "chain_fragment",
+      "target_chain": "R2",
+      "charge": -1,
+      "description": "sn-2 fatty acid carboxylate anion [R2-H]-."
+    },
+    "R1-H": {
+      "kind": "chain_fragment",
+      "target_chain": "R1",
+      "charge": -1,
+      "description": "sn-1 chain carboxylate or related fragment."
+    },
+    "M-H": {
+      "kind": "precursor_deprotonated",
+      "charge": -1,
+      "description": "Intact deprotonated precursor [M-H]-."
+    }
+  }
+}

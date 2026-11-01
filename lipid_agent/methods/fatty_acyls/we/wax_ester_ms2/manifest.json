@@ -1,0 +1,73 @@
+{
+  "method_id": "we_wax_ester_ms2",
+  "version": "1.0.0",
+  "name": "WE蜡单酯普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "WE"
+    ],
+    "subclass_keys": [
+      "Wax monoesters"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      3
+    ],
+    "class_keys": [
+      "WE"
+    ],
+    "subclass_keys": [
+      "Wax monoesters"
+    ],
+    "product_counts": {
+      "Wax monoesters": 35
+    },
+    "adducts": [
+      "+Na",
+      "+NH4",
+      "+HCOO",
+      "+H",
+      "-H"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C01": "ester cleavage carboxylate or protonated product",
+    "C1": "fatty acyl or fatty alkyl specific chain product",
+    "C2": "characteristic hydrocarbon or oxo-alkyl chain fragment"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "three_chain_structure",
+    "single_chain_structure"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "two_chain_wax_ester_axiom": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "wax_diesters"
+  ]
+}

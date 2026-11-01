@@ -1,0 +1,133 @@
+{
+  "method_id": "pme_peth_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "PMe-Head",
+        "GPMe-H3O",
+        "PEth-Head",
+        "GPEth-H3O",
+        "PO3",
+        "PO3_lv3",
+        "GP-H3O",
+        "PA(R1/R2)-H",
+        "M-FA1-FA2+H2O-H_lv3",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "PMe-Head",
+        "GPMe-H3O",
+        "PEth-Head",
+        "GPEth-H3O",
+        "PO3",
+        "PO3_lv3",
+        "GP-H3O"
+      ],
+      "required_any": [
+        "PMe-Head",
+        "GPMe-H3O",
+        "PEth-Head",
+        "GPEth-H3O",
+        "PO3",
+        "PO3_lv3",
+        "GP-H3O",
+        "PA(R1/R2)-H",
+        "M-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "R1-H-CO2",
+        "R2-H-CO2",
+        "R1-H_lv3",
+        "R2-H_lv3",
+        "R1-H-CO2_lv3",
+        "R2-H-CO2_lv3",
+        "LPEt(R1)-H",
+        "LPEt(R2)-H",
+        "LPEt(R1)-H-H2O",
+        "LPEt(R2)-H-H2O",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "LPA(R1)-H3O",
+        "LPA(R2)-H3O",
+        "LPA(R1)-H_lv3",
+        "LPA(R2)-H_lv3",
+        "LPA(R1)-H3O_lv3",
+        "LPA(R2)-H3O_lv3",
+        "LPA(R1)-H2O-H_lv3",
+        "LPA(R2)-H2O-H_lv3",
+        "PA(R1/R2)-H"
+      ],
+      "carboxylate_products": [
+        "R1-H",
+        "R2-H",
+        "R1-H_lv3",
+        "R2-H_lv3"
+      ],
+      "lyso_products": [
+        "LPEt(R1)-H",
+        "LPEt(R2)-H",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "LPA(R1)-H3O",
+        "LPA(R2)-H3O"
+      ]
+    },
+    "+H": {
+      "class_products": [
+        "NL[PMe]",
+        "NL[PEth]",
+        "NL[PET]_lv3",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PMe]",
+        "NL[PEth]",
+        "NL[PET]_lv3"
+      ],
+      "required_any": [
+        "NL[PMe]",
+        "NL[PEth]",
+        "NL[PET]_lv3",
+        "M+H"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "R2-CO",
+        "NL[R1]",
+        "NL[R2]",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPEt(R1)+H",
+        "LPEt(R2)+H",
+        "LPEt(R1)-OH",
+        "LPEt(R2)-OH"
+      ]
+    },
+    "+Na": {
+      "class_products": [
+        "NL[PEth]",
+        "NL[PET]_lv3",
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PEth]",
+        "NL[PET]_lv3"
+      ],
+      "required_any": [
+        "NL[PEth]",
+        "NL[PET]_lv3",
+        "M+Na"
+      ],
+      "chain_products": [
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPEt(R1)+H",
+        "LPEt(R2)+H"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "method_id": "dg_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M+NH4",
+        "M+H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[SN1]-EtherDG",
+        "NL[R2]-H2O",
+        "R2-CO"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M+H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[R2]-H2O",
+        "R2-CO"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[R2]-H2O"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "ether_dg_backbone_confirmed",
+        "sn2_acyl_confirmed",
+        "sn1_ether_confirmed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "precursor_mass_consistent",
+        "ether_dg_backbone_confirmed"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "ether_dg_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "tg_lacks_ether_monoalkyl_fragments_and_claims_false_3_chains"
+    },
+    {
+      "competitor_classes": [
+        "PC",
+        "PE",
+        "PS",
+        "PI",
+        "PG"
+      ],
+      "demote_when": "phospholipid_lacks_phosphate_headgroup"
+    },
+    {
+      "competitor_classes": [
+        "SM",
+        "Cer",
+        "HexCer"
+      ],
+      "demote_when": "sphingolipid_lacks_sphingoid_base"
+    }
+  ]
+}

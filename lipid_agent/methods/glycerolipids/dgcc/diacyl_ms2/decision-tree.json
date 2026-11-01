@@ -1,0 +1,61 @@
+{
+  "method_id": "dgcc_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C5H14NO",
+        "C6H14NO2",
+        "NL[R1]",
+        "NL[R2]",
+        "R1-CO",
+        "R2-CO",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "C5H14NO",
+        "C6H14NO2"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "dgcc_headgroup_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "dgcc_headgroup_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "dgcc_headgroup_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": ["PC", "PE", "PS", "PI", "PG"],
+      "demote_when": "phosphorus_headgroup_absent_and_dgcc_headgroup_present"
+    },
+    {
+      "competitor_classes": ["DGTS", "DGTA"],
+      "demote_when": "dgts_headgroup_144_absent_and_dgcc_headgroup_present"
+    },
+    {
+      "competitor_classes": ["TG", "OxTG"],
+      "demote_when": "dgcc_headgroup_present_and_tg_triacylglycerol_nl_absent"
+    },
+    {
+      "competitor_classes": ["HexCer", "Cer", "SM"],
+      "demote_when": "sphingoid_base_absent_and_dgcc_headgroup_present"
+    }
+  ]
+}

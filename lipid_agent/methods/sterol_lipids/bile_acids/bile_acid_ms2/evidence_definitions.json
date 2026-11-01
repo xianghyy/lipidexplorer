@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "bile_acid_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与胆汁酸候选类别一致（如 [M-H]-、[M+H]+、脱水碎片 [M-H2O-H]-、[M-2H2O-H]-、[M-3H2O-H]- 等）",
+      "does_not_prove": ["unique_CA_over_all_stereoisomers"]
+    },
+    {
+      "evidence_id": "bile_acid_steroid_core_direct",
+      "role": "sum_composition",
+      "meaning": "观测到高分辨质谱匹配的胆酸母核离子与阶梯脱水/脱羧物理特征碎片",
+      "requires": ["native_target_identity"],
+      "does_not_prove": ["hydroxyl_stereochemistry"]
+    },
+    {
+      "evidence_id": "bile_acid_species_inferred",
+      "role": "molecular_species",
+      "meaning": "胆汁酸物理公理：前体分子量精准守恒结合母核碎片确证单一化学组分",
+      "can_support": ["candidate_consistency", "molecular_species_conditional"],
+      "cannot_alone_support": ["absolute_hydroxyl_regiochemistry_without_rt"]
+    },
+    {
+      "evidence_id": "bile_acid_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

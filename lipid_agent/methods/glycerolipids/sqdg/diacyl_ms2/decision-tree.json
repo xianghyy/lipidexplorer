@@ -1,0 +1,117 @@
+{
+  "method_id": "sqdg_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M-SQ-NH3-H",
+        "M-SQ-NH3-H3O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-SQ-NH3-H",
+        "M-SQ-NH3-H3O"
+      ],
+      "chain_products": [
+        "R1OCCC=O",
+        "R2OCCC=O"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "C6H9O7S",
+        "M-FA1-FA2-GB+2H2O-H",
+        "NL[R1,R2]-H",
+        "NL[R1,R2]-H-H2O",
+        "NL[R1,R2]-H-2H2O",
+        "C3H5O6S",
+        "PI[164]",
+        "SO3",
+        "HSO3",
+        "SQMG{R1}-H",
+        "SQMG{R2}-H",
+        "SQMG{R1}-H-H2O",
+        "SQMG{R2}-H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O7S",
+        "M-FA1-FA2-GB+2H2O-H",
+        "NL[R1,R2]-H",
+        "C3H5O6S"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "SQMG{R1}-H",
+        "SQMG{R2}-H",
+        "SQMG{R1}-H-H2O",
+        "SQMG{R2}-H-H2O"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "C6H9O7S",
+        "M-FA1-FA2-GB+2H2O-H",
+        "NL[R1,R2]-H",
+        "SQMG{R1}-H",
+        "SQMG{R2}-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O7S",
+        "M-FA1-FA2-GB+2H2O-H",
+        "NL[R1,R2]-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "SQMG{R1}-H",
+        "SQMG{R2}-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "precursor",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "class",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "chains",
+      "fail": "exit_class"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "exit_molecular_species",
+      "fail": "exit_sum_composition"
+    },
+    {
+      "id": "exit_molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "exit_sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "exit_class",
+      "result": "class"
+    },
+    {
+      "id": "exit_unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

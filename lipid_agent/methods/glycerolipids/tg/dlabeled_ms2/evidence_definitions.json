@@ -1,0 +1,85 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "tg_dlabeled_acylium_d7",
+      "role": "chain_composition",
+      "meaning": "观测到 m/z 272.297 [18:1(d7)-CO]+ 重氢同位素标记特征脂酰正离子 (+7.044 Da 质量位移)，直接证实 18:1(d7) (R2) 链组成",
+      "requires": [
+        "native_target_identity"
+      ],
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_acylium_r1_r3",
+      "role": "chain_composition",
+      "meaning": "观测到非标记脂酰正离子 [R1-CO]+ 或 [R3-CO]+ (如 m/z 239.238 对应 15:0)，证实 R1/R3 链组成",
+      "requires": [
+        "native_target_identity"
+      ],
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_nl_d7",
+      "role": "chain_composition",
+      "meaning": "观测到重氢标记脂肪酸中性丢失峰 [M+AI - 18:1(d7)COOH]+ (M-R2OH / NL[R2])，产生二酰基 DG(R1/R3) 脱水残基离子",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_nl_r1_r3",
+      "role": "chain_composition",
+      "meaning": "观测到非标记脂肪酸中性丢失峰 [M+AI - R1COOH]+ 或 [M+AI - R3COOH]+ (M-R1OH / M-R3OH)，产生含重氢标记的二酰基残基离子",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_double_nl_mg_d7",
+      "role": "chain_composition",
+      "meaning": "观测到双脂肪酸中性丢失产生的重氢单酰甘油核心离子 m/z 346.334 [18:1(d7)-MG-H2O+H]+",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_ammonia_water_loss",
+      "role": "class",
+      "meaning": "观测到特征脱氨峰 [M+NH4 - NH3]+ (NL[NH3]) 或脱水峰 [M+H - H2O]+ (M-OH)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_intact_precursor",
+      "role": "class",
+      "meaning": "观测到重氢标记三酰甘油母离子峰 [M+NH4]+, [M+H]+, 或 [M+Na]+",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_hydrocarbon_fragments",
+      "role": "class",
+      "meaning": "观测到长链烷烃特征裂解碎片 (C5-C21 系列离子)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_dlabeled_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

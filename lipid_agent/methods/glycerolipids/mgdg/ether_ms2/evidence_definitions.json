@@ -1,0 +1,81 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "mgdg_ether_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配醚型单半乳糖甘油二酯 [M+NH4]+, [M+HCOO]-, [M+CH3COO]- (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_galactosyl_loss",
+      "role": "headgroup",
+      "meaning": "正离子模式下观测到特征脱单半乳糖与脱氨中性丢失碎片 [DG_ether-OH]+ / [M-Hex-NH3-H]+",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_sn2_carboxylate",
+      "role": "chain_composition",
+      "meaning": "负离子模式下检测到sn-2位酯键脂肪酰基羧酸根阴离子 [R2COO]- (R2-H)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_sn2_dmag",
+      "role": "chain_composition",
+      "meaning": "正离子模式下检测到sn-2位酯酰基甘油衍生特征离子 [R2-Dmag+H]+",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_sn2_neutral_loss",
+      "role": "chain_composition",
+      "meaning": "负离子模式下检测到脱去sn-2位酯键脂肪酸的中性丢失阴离子碎片 [NL[R2]-H]-，其直接包含sn-1醚链与单半乳糖甘油骨架",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合sn-2酯酰链进行质量守恒推导sn-1烷基/烯基醚链",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "mgdg_ether_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "method_id": "pa_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "PO3",
+        "PO3_lv3",
+        "M-FA1-FA2+H2O-H",
+        "H2PO4",
+        "GP-H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "PO3",
+        "PO3_lv3",
+        "M-FA1-FA2+H2O-H"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-H3PO4",
+        "[M-H3PO4]",
+        "NL[H3PO4]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H3PO4",
+        "[M-H3PO4]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "(PA)+Na",
+        "NL[NAH2PO4]",
+        "M-H3PO4",
+        "[M-H3PO4]"
+      ],
+      "adduct_diagnostic_products": [
+        "(PA)+Na",
+        "NL[NAH2PO4]"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[NH4+H2PO4]",
+        "NL[R1+H2PO4+NH4]",
+        "NL[R2+H2PO4+NH4]",
+        "GP+H-H2O",
+        "M-H3PO4",
+        "[M-H3PO4]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH4+H2PO4]"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

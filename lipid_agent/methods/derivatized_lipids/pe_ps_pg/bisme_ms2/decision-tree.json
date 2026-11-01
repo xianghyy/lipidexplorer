@@ -1,0 +1,95 @@
+{
+  "method_id": "bisme_pe_ps_pg_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "(OCH3)2(P=O)O-CH2CH2NH3",
+        "[M+H]-C4H12O4NP",
+        "C15H23"
+      ],
+      "adduct_diagnostic_products": [
+        "(OCH3)2(P=O)O-CH2CH2NH3",
+        "[M+H]-C4H12O4NP"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "[R1-CH=CH-CH2-OH]+H",
+        "[R2-CH=CH-CH2-OH]+H"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "[M+NH4]-NH3-C5H12O6NP",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "[M+NH4]-NH3-C5H12O6NP"
+      ],
+      "chain_products": [
+        "[R1-CH=CH-CH2-OH]+H",
+        "[R2-CH=CH-CH2-OH]+H",
+        "R1-CO",
+        "R2-CO"
+      ],
+      "required_all": []
+    },
+    "+(CH3)2NH2": {
+      "class_products": [
+        "[M+(CH3)2NH2]-C2H7N-C5H13O6P",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "[M+(CH3)2NH2]-C2H7N-C5H13O6P"
+      ],
+      "chain_products": [
+        "[R1-C3H4OH]+H",
+        "[R2-C3H4OH]+H",
+        "R1-CO",
+        "R2-CO"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

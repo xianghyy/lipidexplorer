@@ -1,0 +1,48 @@
+{
+  "method_id": "pi_ether_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "pi_ether_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known PI ether inositol phosphate diagnostic fragment (m/z 241.011, 259.022) or inositol neutral loss (NL 162.053 Da)",
+      "required_tags": [
+        "headgroup_related",
+        "neutral_loss"
+      ]
+    },
+    {
+      "evidence_id": "pi_ether_sn2_carboxylate_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-2 acyl carboxylate anion (R2-H) in negative mode",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pi_ether_sn1_fragment_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-1 ether-containing lyso-PI or ether-LPA fragment",
+      "required_tags": [
+        "chain_related",
+        "lysophospholipid"
+      ]
+    },
+    {
+      "evidence_id": "pi_ether_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of sn-1 ether chain via precursor mass balance minus sn-2 carboxylate",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "pi_ether_forbidden_sn1_carboxylate",
+      "level": "rejected",
+      "description": "Physical violation: ether linkage cannot generate free carboxylate",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

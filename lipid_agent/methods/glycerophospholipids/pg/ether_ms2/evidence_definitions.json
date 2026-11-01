@@ -1,0 +1,48 @@
+{
+  "method_id": "pg_ether_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "pg_ether_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known PG ether diagnostic fragment, phosphoglycerol headgroup or glycerol neutral loss",
+      "required_tags": [
+        "headgroup_related",
+        "neutral_loss"
+      ]
+    },
+    {
+      "evidence_id": "pg_ether_sn2_carboxylate_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-2 acyl carboxylate anion (R2-H) in negative mode",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pg_ether_sn1_fragment_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of sn-1 ether-containing lyso-PG or ether-LPA fragment",
+      "required_tags": [
+        "chain_related",
+        "lysophospholipid"
+      ]
+    },
+    {
+      "evidence_id": "pg_ether_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of sn-1 ether chain via precursor mass balance minus sn-2 carboxylate",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "pg_ether_forbidden_sn1_carboxylate",
+      "level": "rejected",
+      "description": "Physical violation: ether linkage cannot generate free carboxylate",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

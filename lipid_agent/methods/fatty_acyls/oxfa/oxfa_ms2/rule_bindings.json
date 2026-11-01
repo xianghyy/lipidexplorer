@@ -1,0 +1,20 @@
+{
+  "method_id": "oxfa_ms2",
+  "rule_bindings": {
+    "semantic_validation": {
+      "required_semantic_status": "template_supported",
+      "reject_unresolved": true
+    },
+    "adduct_policy": {
+      "enforce_adduct_match": true,
+      "allow_generic_negative_for_deprotonated": true
+    },
+    "single_chain_policy": {
+      "enforce_single_fatty_acyl_chain": true,
+      "reject_multichain_claims": true
+    },
+    "oxidation_policy": {
+      "require_oxidation_neutral_loss_or_diagnostic_for_species": true
+    }
+  }
+}

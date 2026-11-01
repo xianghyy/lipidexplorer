@@ -1,0 +1,47 @@
+{
+  "method_id": "coa_fatty_acyl_coa_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "coa_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches CoA characteristic fragments (m/z 428.037 [ADP-H2O+H]+, m/z 136.062 [Adenine+H]+, or pantetheine ions)",
+      "required_tags": [
+        "coa_backbone",
+        "adp_fragment"
+      ]
+    },
+    {
+      "evidence_id": "coa_acyl_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of fatty acyl chain R1 via characteristic neutral loss NL[507] or NL[427]",
+      "required_tags": [
+        "chain_related",
+        "neutral_loss_chain"
+      ]
+    },
+    {
+      "evidence_id": "coa_forbidden_two_chains",
+      "level": "rejected",
+      "description": "Physical violation: Fatty acyl CoAs strictly possess one fatty acyl chain attached via a thioester bond, not two chains",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "coa_forbidden_three_chains",
+      "level": "rejected",
+      "description": "Physical violation: Fatty acyl CoAs cannot possess three chains like triacylglycerols",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "coa_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: Fatty acyl CoAs do not possess phospholipid polar headgroups",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

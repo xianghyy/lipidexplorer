@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "ox_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与氧化甘油磷脂(OxPC/OxPE/OxPS/OxPG/OxPI/OxPA/EtherOxPC/EtherOxPE)候选类别一致",
+      "does_not_prove": ["unique_ox_over_all_competitors"]
+    },
+    {
+      "evidence_id": "ox_headgroup_diagnostic",
+      "role": "headgroup",
+      "meaning": "诊断性头基碎片(如OxPC m/z 184.07/168.04, OxPE NL 141.02/m/z 140.01, OxPS NL 87.03/m/z 185.01, OxPI m/z 241.01, OxPG m/z 152.99, OxPA m/z 78.96/96.97/152.99)",
+      "does_not_prove": ["oxidation_position_or_chain_composition"]
+    },
+    {
+      "evidence_id": "ox_chain_direct",
+      "role": "chain_composition",
+      "meaning": "sn-1未氧化链或sn-2氧化链直接观测峰(如[R1COO]-, [R2COO]-)且通过身份校验",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "ox_specific_diagnostic",
+      "role": "oxidation_state",
+      "meaning": "特异性氧化链诊断离子(如[R2-H-H2O]-, 5/12/15-HETE, 9/13-HODE, 截短短链醛/羧酸碎片)",
+      "requires": ["native_target_identity"],
+      "does_not_prove": ["sn_position"]
+    },
+    {
+      "evidence_id": "ether_ox_sn1_alkyl_diagnostic",
+      "role": "ether_backbone",
+      "meaning": "醚键氧化磷脂sn-1烷基溶血碎片(LPC(R1)-CH3, LPE(R1)-H)确证醚键骨架，严禁释放羧酸根",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn1_carboxylate"]
+    },
+    {
+      "evidence_id": "ox_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子质量及一条链推导但缺少直接碎片支持",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "ox_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "method_id": "pi_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "MG(R1)-OH",
+        "M-OH_lv3",
+        "LPI(R1)-OH",
+        "LPI(R1)+H",
+        "NL[PI,+NH4]+H",
+        "NL[PI,+Na]+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI]",
+        "NL[PI,+NH4]+H"
+      ],
+      "ether_chain_products": [
+        "LPI(R1)+H",
+        "LPI(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "NL[PI,+Na]+H",
+        "MG(R1)-OH",
+        "LPI(R1)-OH",
+        "LPI(R1)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI,+Na]+H",
+        "NL[PI]"
+      ],
+      "ether_chain_products": [
+        "LPI(R1)+H",
+        "LPI(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[PI]",
+        "NL[PI]_lv3",
+        "NL[PI,+NH4]+H",
+        "MG(R1)-OH",
+        "LPI(R1)-OH",
+        "LPI(R1)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PI,+NH4]+H",
+        "NL[PI]"
+      ],
+      "ether_chain_products": [
+        "LPI(R1)+H",
+        "LPI(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "PH(INOSITOL)-H2O-H",
+        "PH(INOSITOL)-H2O-H_lv3",
+        "IP",
+        "InositolP-H2O",
+        "C6H10O8P",
+        "PO3",
+        "PO3_lv3",
+        "M-FA1-FA2+H2O-H",
+        "M-FA1-FA2+H2O-H_lv3",
+        "PA(R1/R2)-H"
+      ],
+      "adduct_diagnostic_products": [
+        "PH(INOSITOL)-H2O-H",
+        "IP",
+        "InositolP-H2O",
+        "C6H10O8P",
+        "PA(R1/R2)-H"
+      ],
+      "sn2_carboxylate_products": [
+        "R2-H",
+        "R2-H_lv3",
+        "R2-H-CO2",
+        "R2-H-CO2_lv3",
+        "EtherPI-sn2",
+        "NL[R2]"
+      ],
+      "ether_chain_products": [
+        "LPA(R1)-H",
+        "LPA(R1)-H3O",
+        "LPI(R1)-H",
+        "LPI(R1)-H2O-H",
+        "LPA(R1)-H_lv3",
+        "LPA(R1)-H3O_lv3",
+        "LPA(R1)-H2O-H_lv3",
+        "EtherPI-sn1-gly"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    }
+  },
+  "candidate_comparison": {
+    "prefer_direct_ether_over_diacyl_without_second_carboxylate": true,
+    "prefer_closed_chain_over_unobserved": true,
+    "tie_breaker": "engine_score_or_lower_id"
+  }
+}

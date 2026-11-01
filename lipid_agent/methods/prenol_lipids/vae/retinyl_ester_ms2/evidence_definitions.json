@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "retinyl_cation_diagnostic",
+      "role": "class",
+      "meaning": "共轭多烯视黄基碳正离子(Retinyl+ m/z 269.2264 C20H29+)及中性丢失脂肪酸峰(NL[FA])",
+      "does_not_prove": [
+        "fatty_acyl_chain_length"
+      ]
+    },
+    {
+      "evidence_id": "vae_chain_direct",
+      "role": "chain_composition",
+      "meaning": "直接观测脂肪酰基正离子(R1-H2O 即 [R1CO]+)确证单酰链",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "vae_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体质荷比与视黄醇骨架质量守恒直接推导单酰链",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "vae_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选解释同一物理碎片峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

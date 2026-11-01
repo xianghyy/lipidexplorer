@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "coq_benzoquinone_ring_diagnostic",
+      "role": "class",
+      "meaning": "诊断性2,3-二甲氧基-5-甲基-1,4-苯醌环碎片离子(m/z 197.081 C10H13O4+ 与 m/z 235.097 C13H15O4+)",
+      "does_not_prove": [
+        "isoprene_unit_length"
+      ]
+    },
+    {
+      "evidence_id": "coq_isoprenoid_chain_direct",
+      "role": "chain_composition",
+      "meaning": "异戊二烯链特征碎片(C8H13+ m/z 109.101, C11H17+ m/z 149.132)及中性丢失苯醌环碎片(M-Q, M-Q+NH4)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "double_bond_geometry"
+      ]
+    },
+    {
+      "evidence_id": "coq_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体质荷比、加合物与苯醌环质量守恒推导多聚异戊二烯聚合度",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "coq_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选解释同一物理碎片峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

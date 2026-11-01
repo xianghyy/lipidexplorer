@@ -1,0 +1,177 @@
+{
+  "method_id": "sm_sphingomyelin_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "(P-Cho)+H",
+        "(P-Cho)+H_lv3",
+        "C5H14N1O1",
+        "C5H14N1O1_lv3",
+        "C5H12N1",
+        "C5H12N1_lv3",
+        "C2H6O4P1",
+        "C2H6O4P1_lv3",
+        "NL[PC]",
+        "NL[PC]_lv3",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)+H-2H2O_lv3",
+        "NL[R2]",
+        "NL[R2]-OH",
+        "C7H11",
+        "C7H11_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-Cho)+H",
+        "SPH(R1)+H-2H2O"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)+H-2H2O_lv3",
+        "SPH(d18:0)+H-2H2O",
+        "SPH(d18:0)+H-H2O",
+        "SPH(d18:0)+H",
+        "SPH_d18:0",
+        "SPH(t18:0)+H-2H2O",
+        "SPH(t18:0)+H-H2O",
+        "SPH(t18:0)+H",
+        "SPH_t18:0",
+        "SPH(d18:1)+H-2H2O",
+        "SPH(d18:1)+H-H2O",
+        "SPH(d18:1)+H",
+        "SPH_d18:1",
+        "C7H11"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "(P-Cho)+H",
+        "(P-Cho)+Na",
+        "NL[PC]",
+        "NL[PC]_lv3",
+        "NL[PC]_Na",
+        "NL[C3H9N]_Na",
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)+H-2H2O_lv3",
+        "SPH(d18:0)+H-2H2O",
+        "SPH(t18:0)+H-2H2O",
+        "C7H11",
+        "C7H11_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[C3H9N]_Na",
+        "(P-Cho)+Na"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R1)+H-2H2O",
+        "SPH(R1)+H-2H2O_lv3",
+        "SPH(d18:0)+H-2H2O",
+        "SPH_d18:0",
+        "SPH(t18:0)+H-2H2O",
+        "SPH_t18:0",
+        "SPH(d18:1)+H-2H2O",
+        "SPH_d18:1",
+        "C7H11",
+        "C7H11_lv3"
+      ],
+      "required_all": []
+    },
+    "-CH3": {
+      "class_products": [
+        "M-CH3",
+        "M-CH3-FA",
+        "(P-CHO)-CH3-H",
+        "M-FA",
+        "M-CH-H2O",
+        "M-CH"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3",
+        "(P-CHO)-CH3-H"
+      ],
+      "lcb_diagnostic_products": [
+        "M-CH3-FA",
+        "M-FA"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "M-CH3",
+        "M-CH3-FA",
+        "(P-CHO)-CH3-H",
+        "M-FA"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3",
+        "(P-CHO)-CH3-H"
+      ],
+      "lcb_diagnostic_products": [
+        "M-CH3-FA",
+        "M-FA"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "M-CH3",
+        "M-CH3-FA",
+        "(P-CHO)-CH3-H",
+        "M-FA"
+      ],
+      "adduct_diagnostic_products": [
+        "M-CH3",
+        "(P-CHO)-CH3-H"
+      ],
+      "lcb_diagnostic_products": [
+        "M-CH3-FA",
+        "M-FA"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

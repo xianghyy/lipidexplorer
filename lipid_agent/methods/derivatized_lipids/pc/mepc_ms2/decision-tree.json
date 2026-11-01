@@ -1,0 +1,93 @@
+{
+  "method_id": "mepc_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+M": {
+      "class_products": [
+        "CH3O-P=O(OH)O-CH2CH2N+(CH3)3",
+        "C5H14NO4P",
+        "HO-P=O(OH)O-CH2CH2N+(CH3)3",
+        "CH2C=CH-N(CH3)3",
+        "CH3O-P=O(OH)2+H",
+        "CH3O-P=O(OH)O-CH2CH2",
+        "M+"
+      ],
+      "adduct_diagnostic_products": [
+        "CH3O-P=O(OH)O-CH2CH2N+(CH3)3",
+        "C5H14NO4P",
+        "HO-P=O(OH)O-CH2CH2N+(CH3)3",
+        "CH2C=CH-N(CH3)3"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "M+-R1OH",
+        "M+-R2OH"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "CH3O-P=O(OH)O-CH2CH2N+(CH3)3",
+        "C5H14NO4P",
+        "HO-P=O(OH)O-CH2CH2N+(CH3)3",
+        "CH2C=CH-N(CH3)3",
+        "CH3O-P=O(OH)2+H",
+        "CH3O-P=O(OH)O-CH2CH2",
+        "M+"
+      ],
+      "adduct_diagnostic_products": [
+        "CH3O-P=O(OH)O-CH2CH2N+(CH3)3",
+        "C5H14NO4P",
+        "HO-P=O(OH)O-CH2CH2N+(CH3)3",
+        "CH2C=CH-N(CH3)3"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "M+-R1OH",
+        "M+-R2OH"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

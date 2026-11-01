@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "tg_alkenyl_acyl_class_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与TG(P-)烯基二酰基甘油候选类别一致",
+      "does_not_prove": ["unique_TG_alkenyl_acyl_over_all_competitors"]
+    },
+    {
+      "evidence_id": "tg_alkenyl_acyl_sn2_sn3_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定TG(P-)的sn-2或sn-3位酰基链中性丢失/碎片且观测峰通过身份校验",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "tg_alkenyl_acyl_sn1_alkenyl_backbone",
+      "role": "chain_composition",
+      "meaning": "保存规则产物证实含有sn-1位烯基醚键甘油骨架(如MG(R1)-OH或双链脱除后特征核心)",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "tg_alkenyl_acyl_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体质量守恒及已确证的各链中性丢失推导互补链组成",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "tg_alkenyl_acyl_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

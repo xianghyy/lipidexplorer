@@ -1,0 +1,87 @@
+{
+  "method_id": "oxfa_ms2",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "M-H",
+        "M-H-H2O",
+        "M-H-2H2O",
+        "M-H-3H2O",
+        "M-H-CO2",
+        "M-H-H2O-CO2",
+        "M-H-2H2O-CO2",
+        "M-H-C2H4O",
+        "M-H-C2H4O-H2O",
+        "M-H-C2H4O-2H2O"
+      ],
+      "required_any": [
+        "M-H",
+        "M-H-H2O",
+        "M-H-2H2O",
+        "M-H-CO2",
+        "M-H-H2O-CO2"
+      ],
+      "oxidation_loss_products": [
+        "M-H-H2O",
+        "M-H-2H2O",
+        "M-H-3H2O",
+        "M-H-CO2",
+        "M-H-H2O-CO2",
+        "M-H-2H2O-CO2",
+        "M-H-C2H4O",
+        "M-H-C2H4O-H2O",
+        "M-H-C2H4O-2H2O"
+      ],
+      "precursor_products": [
+        "M-H"
+      ],
+      "diagnostic_prefixes": [
+        "diag_",
+        "RvD2_diag_"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C5H14NO",
+        "C2H6O4P",
+        "LPC(R1)+H",
+        "LPE(R1)-H",
+        "LPA(R1)-H",
+        "M-CH3"
+      ]
+    },
+    "+H": {
+      "class_products": [
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-3H2O",
+        "M+H-CO"
+      ],
+      "required_any": [
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-CO"
+      ],
+      "oxidation_loss_products": [
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-3H2O",
+        "M+H-CO"
+      ],
+      "precursor_products": [
+        "M+H"
+      ],
+      "diagnostic_prefixes": [
+        "diag_"
+      ],
+      "forbidden_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C5H14NO",
+        "C2H6O4P"
+      ]
+    }
+  }
+}

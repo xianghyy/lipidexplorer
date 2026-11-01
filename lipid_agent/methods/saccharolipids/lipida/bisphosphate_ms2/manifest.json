@@ -1,0 +1,30 @@
+{
+  "method_id": "lipida_bisphosphate_ms2",
+  "version": "1.0.0",
+  "name": "Lipid A Bisphosphate MS2 Candidate Review",
+  "target_rule": {
+    "xml_ordinal": 331,
+    "class_key": "LipidA",
+    "subclass_key": "bisphosphate",
+    "subclass_name": "Lipid A bisphosphate",
+    "group": "Saccharolipids",
+    "fa_chain_count": 4,
+    "adducts": ["-H", "-2H"]
+  },
+  "polarity": "negative",
+  "supported_adducts": ["-H", "-2H"],
+  "supported_structure_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "physical_axioms": [
+    "Axiom 1: Core phosphate requirement (PO3 m/z 78.9585 / H2PO4 m/z 96.9691 in negative mode)",
+    "Axiom 2: Acyl chain verification (direct observation of Ri-H carboxylate or doubly charged loss NL[RiCOOH]_2H)",
+    "Axiom 3: Charge state agreement (precursor m/z and charge -1 vs -2 consistency)",
+    "Axiom 4: Anti-cardiolipin discrimination (separate tetra-acyl Lipid A from tetra-acyl CL [M-2H]2- using carbohydrate backbone vs glycerol-phosphate fingerprints)",
+    "Axiom 5: Conservative hierarchy (limit to class without direct chain evidence to prevent hallucination)"
+  ],
+  "author": "Antigravity Agent-08 (Saccharolipids)",
+  "reference": "LipidExplorer libraryadd.xml Ordinal 331"
+}

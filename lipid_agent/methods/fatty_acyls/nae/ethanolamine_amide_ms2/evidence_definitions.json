@@ -1,0 +1,47 @@
+{
+  "method_id": "nae_ethanolamine_amide_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "nae_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches NAE characteristic fragments (m/z 62.0606 [Ethanolamine+H]+, m/z 44.0500 [C2H6N]+, or neutral water loss M+H-H2O)",
+      "required_tags": [
+        "nae_backbone",
+        "ethanolamine_cation"
+      ]
+    },
+    {
+      "evidence_id": "nae_acyl_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of fatty acyl chain R1 via acylium ion [R1-CO]+ or [R1-OH]+",
+      "required_tags": [
+        "chain_related",
+        "acylium_ion"
+      ]
+    },
+    {
+      "evidence_id": "nae_forbidden_two_chains",
+      "level": "rejected",
+      "description": "Physical violation: N-acyl ethanolamines strictly possess one fatty acyl chain linked via an amide bond, not two chains",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "nae_forbidden_three_chains",
+      "level": "rejected",
+      "description": "Physical violation: N-acyl ethanolamines cannot possess three chains like triacylglycerols",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "nae_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: N-acyl ethanolamines do not possess phospholipid polar headgroups",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

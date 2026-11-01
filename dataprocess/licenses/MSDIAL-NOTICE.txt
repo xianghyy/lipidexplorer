@@ -1,0 +1,23 @@
+The MS-DIAL-derived algorithms in LipidExplorer/dataprocess originate from
+MsdialWorkbench/MS-DIAL, developed by the MS-DIAL contributors.
+Upstream: https://github.com/systemsomicslab/MsdialWorkbench
+Source code license: GNU LGPL version 3 (upstream README.md and LGPL.txt).
+The included LGPL text and its incorporated GPL text are reproduced unmodified.
+
+Python translations added/extended 2026-09-30:
+prossmzml/centroiding.py: SpectralCentroiding, DataAccess, Smoothing.
+prossmzml/ms2_model.py: MSDecHandler (ValuePeak LC-MS branch), MSDecProcess,
+                      MatrixCalculate, chromatogram peak shape calculations.
+prossmzml/acquisition.py: PeakSpottingCore, Ms2Dec, DataAccess,
+                         ChromatogramPeaksDataSummary, MSDecObjectHandler,
+                         SpectrumDeconvolutionProcess multi-CE wrapper.
+prossmzml/isotope_profile.py: IsotopeCalculator C/H nominal path and
+                            BasicMathematics unchecked UInt64 products.
+align/filtering.py: PeakCountFilter, QcFilter, DetectedNumberFilter, BlankFilter.
+align/msp_scoring.py: StandardAnnotationProcess per-CE candidate containers.
+These translated algorithms retain the upstream LGPL-3.0 license.
+The surrounding application is not assigned a new license by this notice.
+
+Source mapping and differential validation:
+../../docs/DATAPROCESS_MODES_MIGRATION.md
+../../docs/DATAPROCESS_SOURCE_AUDIT.md

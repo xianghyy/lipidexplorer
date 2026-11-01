@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "mg_dlabeled_acylium_d7",
+      "role": "chain_composition",
+      "meaning": "观测到 m/z 272.297 [18:1(d7)-CO]+ 重氢同位素标记特征脂酰正离子 (+7.044 Da 质量位移)，直接证实 18:1(d7) 链组成",
+      "requires": [
+        "native_target_identity"
+      ],
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mg_dlabeled_water_loss",
+      "role": "class",
+      "meaning": "观测到甘油骨架特征脱水峰 [M+H - H2O]+ (m/z 346.334) 或 [M+H - 2H2O]+ (m/z 328.323)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mg_dlabeled_intact_precursor",
+      "role": "class",
+      "meaning": "观测到重氢同位素标记完整母离子峰 [M+H]+ (m/z 364.344) 或 [M+NH4]+ (m/z 381.371)",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mg_dlabeled_glycerol_backbone",
+      "role": "class",
+      "meaning": "观测到甘油脱酰基骨架特征残基离子 m/z 75.045 或 93.055",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mg_dlabeled_hydrocarbon_fragments",
+      "role": "class",
+      "meaning": "观测到单酰基长链烷基裂解碎片 (C5-C18 系列离子)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "mg_dlabeled_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

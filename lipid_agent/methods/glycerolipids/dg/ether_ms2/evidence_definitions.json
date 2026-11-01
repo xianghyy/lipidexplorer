@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "dg_ether_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配醚型甘油二酯 [M+NH4]+, [M+H]+, [M+Na]+ (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_ammonium_adduct",
+      "role": "adduct",
+      "meaning": "观测到完整铵加合物阳离子 [M+NH4]+ (M+NH4)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_dehydration",
+      "role": "class",
+      "meaning": "观测到前体脱水质子化离子 [M+H-H2O]+ (M+H-H2O)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_sn2_acylium",
+      "role": "chain_composition",
+      "meaning": "检测到sn-2位酯键脂肪酰基碳正离子 [R2CO]+ (R2-CO)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_sn1_alcohol_loss",
+      "role": "chain_composition",
+      "meaning": "检测到脱去sn-1位醚链脂肪醇与氨后的sn-2单酰基甘油产物离子 [MG(R2)-H2O+H]+ (NL[SN1]-EtherDG)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_sn1_monoalkyl",
+      "role": "chain_composition",
+      "meaning": "检测到脱去sn-2位酯链脂肪酸后的sn-1单烷基甘油核心碎片离子 [MG(O-R1)+H]+ (NL[R2]-H2O)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合确证的单链进行质量守恒推导另一链",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "dg_ether_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

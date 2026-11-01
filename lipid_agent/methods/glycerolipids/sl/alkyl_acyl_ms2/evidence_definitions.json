@@ -1,0 +1,72 @@
+{
+  "method_id": "sl_alkyl_acyl_ms2",
+  "version": "1.0.0",
+  "class_key": "SL",
+  "subclass_key": "Seminolipid",
+  "adducts": [
+    "+H",
+    "+Na",
+    "+NH4",
+    "-H",
+    "+HCOO"
+  ],
+  "definitions": {
+    "diagnostic_class_products": [
+      {
+        "product_key": "C9H15O9S",
+        "description": "Sulfated galactosylglycerol core anion (m/z 299.043)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "C9H15O10S",
+        "description": "Sulfated galactosylglycerol oxygenated core anion (m/z 315.038)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "HSO4-",
+        "description": "Bisulfate fragment anion (m/z 96.960)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "SO3-",
+        "description": "Sulfite / sulfate radical anion (m/z 79.957)",
+        "polarity": "negative",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "M-H2SO4+H",
+        "description": "Loss of sulfuric acid in positive mode [M-H2SO4+H]+",
+        "polarity": "positive",
+        "diagnostic_level": "class"
+      },
+      {
+        "product_key": "M-H2SO4+NH4",
+        "description": "Loss of sulfuric acid in positive mode [M-H2SO4+NH4]+",
+        "polarity": "positive",
+        "diagnostic_level": "class"
+      }
+    ],
+    "diagnostic_chain_products": [
+      {
+        "product_pattern": "R2-H",
+        "description": "sn-2 fatty acyl carboxylate anion",
+        "polarity": "negative",
+        "diagnostic_level": "molecular_species"
+      },
+      {
+        "product_pattern": "LSL(R1)-H2O-H",
+        "description": "sn-1 alkyl-ether retaining lyso-seminolipid anion",
+        "polarity": "negative",
+        "diagnostic_level": "molecular_species"
+      }
+    ],
+    "forbidden_interpretations": [
+      "sn_position",
+      "double_bond_position",
+      "double_bond_geometry"
+    ]
+  }
+}

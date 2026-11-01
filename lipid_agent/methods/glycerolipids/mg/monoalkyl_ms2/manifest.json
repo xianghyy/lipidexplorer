@@ -1,0 +1,63 @@
+{
+  "method_id": "mg_monoalkyl_ms2",
+  "version": "1.0.0",
+  "name": "MG单烷基甘油醚(MG(O-))普通MS2候选复核与裁决方法",
+  "scope": {
+    "class_keys": [
+      "MG"
+    ],
+    "subclass_key": "monoalkyl",
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinal": 13,
+    "class_key": "MG",
+    "subclass_key": "monoalkyl",
+    "product_count": 29,
+    "adducts": [
+      "+H",
+      "+Na",
+      "+NH4",
+      "-H",
+      "+HCOO",
+      "+CH3COO"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "分子或骨架特征离子 (M-OH, M-H, M-2H2O)",
+    "C01": "加合物中性丢失脱氨/脱水产物 (MG(R1)NH3)",
+    "C1": "烷基链特异性碎片",
+    "C2": "烃基碎片序列 (C5-C18)"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence"
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "monoacyl_MG",
+    "alkenyl_MG"
+  ]
+}

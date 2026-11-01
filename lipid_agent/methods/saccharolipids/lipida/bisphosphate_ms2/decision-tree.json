@@ -1,0 +1,79 @@
+{
+  "method_id": "lipida_bisphosphate_ms2",
+  "version": "1.0.0",
+  "polarity": "negative",
+  "adduct_branches": {
+    "-H": {
+      "polarity": "negative",
+      "charge": -1,
+      "class_products": [
+        "PO3",
+        "H2PO4",
+        "P2O6H3",
+        "H4P2O7"
+      ],
+      "diagnostic_products": [
+        "PO3",
+        "H2PO4",
+        "P2O6H3",
+        "H4P2O7",
+        "M-H-H3PO4",
+        "M-H-H2O"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "R4-H"
+      ],
+      "precursor_ions": [
+        "M-H"
+      ],
+      "forbidden_products": [
+        "C5H14NO",
+        "C3H6O5P",
+        "152.995",
+        "NL[PE]"
+      ]
+    },
+    "-2H": {
+      "polarity": "negative",
+      "charge": -2,
+      "class_products": [
+        "PO3_2H",
+        "H2PO4_2H",
+        "P2O6H3",
+        "H4P2O7"
+      ],
+      "diagnostic_products": [
+        "PO3_2H",
+        "H2PO4_2H",
+        "P2O6H3",
+        "H4P2O7"
+      ],
+      "chain_products": [
+        "NL[R2COOH]_2H",
+        "NL[R4COOH]_2H",
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "R4-H"
+      ],
+      "neutral_losses": [
+        "R2COOH",
+        "R4COOH"
+      ],
+      "forbidden_products": [
+        "C5H14NO",
+        "C3H6O5P",
+        "152.995"
+      ]
+    }
+  },
+  "physical_rules": {
+    "require_phosphate_core_for_class": true,
+    "require_chain_ions_for_molecular_species": true,
+    "reject_cardiolipin_if_glycerol_phosphate_present": true,
+    "require_four_chains_for_complete_species": false
+  }
+}

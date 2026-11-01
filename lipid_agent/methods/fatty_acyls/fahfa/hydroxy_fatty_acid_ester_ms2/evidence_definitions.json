@@ -1,0 +1,56 @@
+{
+  "method_id": "fahfa_hydroxy_fatty_acid_ester_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "fahfa_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches FAHFA ester cleavage carboxylates ([R1-H]-, [R2+O-H]-, [NL[R1COOH]-H]-, or cation equivalents)",
+      "required_tags": [
+        "ester_cleavage",
+        "fahfa_core"
+      ]
+    },
+    {
+      "evidence_id": "fahfa_fa_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of esterified fatty acid chain R1 via carboxylate [R1-H]-, [R1-CO]+ or [FA(R1)+H]+",
+      "required_tags": [
+        "chain_related",
+        "acyl_carboxylate"
+      ]
+    },
+    {
+      "evidence_id": "fahfa_hfa_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of hydroxy fatty acid chain R2 via carboxylate [R2+O-H]- or dehydrated [NL[R1COOH]-H]-",
+      "required_tags": [
+        "chain_related",
+        "hydroxy_fatty_acid"
+      ]
+    },
+    {
+      "evidence_id": "fahfa_forbidden_three_chains",
+      "level": "rejected",
+      "description": "Physical violation: FAHFAs are two-chain branched fatty acid esters, not three-chain triacylglycerols",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "fahfa_forbidden_single_chain",
+      "level": "rejected",
+      "description": "Physical violation: FAHFAs cannot consist of a single chain like monomeric free fatty acids",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "fahfa_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: FAHFAs do not possess phospholipid polar headgroups",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

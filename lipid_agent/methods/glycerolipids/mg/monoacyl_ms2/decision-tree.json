@@ -1,0 +1,113 @@
+{
+  "method_id": "mg_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "M-OH",
+        "MG(R1)NH3",
+        "NL[R1-H+NH4]",
+        "R1-OH+NH4"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]",
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "R1-OH",
+        "NL[R1]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-OH",
+        "NL[R1-H+Na]",
+        "NL[R1]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-H",
+        "R1-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H",
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "R1-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H",
+        "M-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

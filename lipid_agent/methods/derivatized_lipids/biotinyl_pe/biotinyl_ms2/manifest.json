@@ -1,0 +1,39 @@
+{
+  "method_id": "biotinyl_pe_ms2",
+  "version": "1.0.0",
+  "title": "Biotinylated Phosphatidylethanolamine (BiotinylPE) MS2 Review Method",
+  "scope": {
+    "class_keys": [
+      "BiotinylPE"
+    ],
+    "subclasses": [
+      "diacyl"
+    ],
+    "adducts": [
+      "+H",
+      "+Na",
+      "-H"
+    ],
+    "modes": [
+      "+",
+      "-"
+    ]
+  },
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry"
+  ],
+  "supported_levels": [
+    "molecular_species",
+    "sum_composition",
+    "class",
+    "unresolved"
+  ],
+  "library_binding": {
+    "source": "libraryadd.xml",
+    "xml_ordinals": {
+      "BiotinylPE": 223
+    }
+  }
+}

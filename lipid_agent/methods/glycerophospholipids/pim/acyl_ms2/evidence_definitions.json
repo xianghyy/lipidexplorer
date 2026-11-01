@@ -1,0 +1,67 @@
+{
+  "method_id": "pim_acyl_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "pim_acyl_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known phosphatidylinositol mannoside diagnostic fragments (C6 H10 O8 P1 241.011, C12 H20 O13 P1 403.064, DAG+H)",
+      "required_tags": [
+        "headgroup_related",
+        "mannoside_diagnostic"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_chain1_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 1 carboxylate anion (R1-H)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_chain2_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 2 carboxylate anion (R2-H)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_chain3_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 3 carboxylate anion (R3-H)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_chain4_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 4 carboxylate anion (R4-H)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of single missing acyl chain via precursor mass balance minus observed chains",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "pim_acyl_symmetric_chains_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of identical acyl chain in symmetric polyacyl PIM lipid (Axiom 3 exception)",
+      "required_tags": [
+        "chain_related",
+        "symmetric_chain"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "dgts_headgroup_144",
+      "role": "class",
+      "meaning": "观测到 m/z 144.102 [C7H14NO2]+ 甜菜碱三甲基高丝氨酸头部特征离子",
+      "does_not_prove": ["chain_composition", "sn_position"]
+    },
+    {
+      "evidence_id": "dgts_backbone_236",
+      "role": "class",
+      "meaning": "观测到 m/z 236.150 [C10H22NO5]+ 甘油-甜菜碱骨架特征离子（脱除双酰基）",
+      "does_not_prove": ["chain_composition", "sn_position"]
+    },
+    {
+      "evidence_id": "dgts_chain_direct",
+      "role": "chain_composition",
+      "meaning": "观测到特定脂肪酰基中性丢失碎片 [M+H - R_iCOOH]+ 或烯酮丢失 [M+H - R_i'=C=O]+",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "dgts_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合已确定单酰基进行质量守恒推导",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "dgts_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

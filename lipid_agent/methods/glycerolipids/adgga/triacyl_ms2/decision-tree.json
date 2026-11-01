@@ -1,0 +1,70 @@
+{
+  "method_id": "adgga_triacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "R1-H",
+        "R2-H",
+        "R3-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "DG+H",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "DG+H"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "acylated_glucuronide_core_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed",
+        "chain_r3_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "acylated_glucuronide_core_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "acylated_glucuronide_core_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG",
+        "OxTG"
+      ],
+      "demote_when": "tg_lacks_acidic_sugar_core"
+    },
+    {
+      "competitor_classes": [
+        "CL"
+      ],
+      "demote_when": "cardiolipin_four_chains_contradicted_by_three_chain_adgga"
+    },
+    {
+      "competitor_classes": [
+        "DGGA"
+      ],
+      "demote_when": "dgga_two_chains_contradicted_by_three_chain_adgga"
+    }
+  ]
+}

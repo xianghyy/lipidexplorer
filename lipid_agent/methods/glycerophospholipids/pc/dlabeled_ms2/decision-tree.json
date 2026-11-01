@@ -1,0 +1,143 @@
+{
+  "method_id": "pc_dlabeled_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "(P-Cho)+H",
+        "C5H12N",
+        "C5H12N1",
+        "C2H6O4P1",
+        "NL[PC]",
+        "M+H-PC",
+        "C5H14N1O1",
+        "LPC(R1)-OH",
+        "LPC(R2)-OH",
+        "LPC(R1)+H",
+        "LPC(R2)+H",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "NL[PC,-OH,H2O]",
+        "NL[PC,+H,H2O]",
+        "M-OH-PC"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-Cho)+H"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "(P-Cho)+H",
+        "M+Na-N(CH3)3",
+        "C2H5O4NaP",
+        "NL[PC,+Na]+H",
+        "C5H12N",
+        "C5H12N1",
+        "NL[PC]",
+        "M+Na-N(CH3)3-R1",
+        "M+Na-N(CH3)3-R2",
+        "M+H-N(CH3)3-R1",
+        "M+H-N(CH3)3-R2",
+        "LPC(R1)+H",
+        "LPC(R2)+H",
+        "LPC(R1)-OH",
+        "LPC(R2)-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na-N(CH3)3",
+        "NL[PC,+Na]+H",
+        "C2H5O4NaP"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "M-CH3",
+        "(P-CHO)-CH3-H",
+        "GP-H3O",
+        "NL[CHO,+HCOO,H2O]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[CHO,+HCOO,H2O]"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "M-CH3",
+        "(P-CHO)-CH3-H",
+        "GP-H3O",
+        "NL[CHO,+CH3COO,H2O]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[CHO,+CH3COO,H2O]"
+      ],
+      "required_all": []
+    },
+    "-CH3": {
+      "class_products": [
+        "(P-CHO)-CH3-H",
+        "M-CH3",
+        "GP-H3O",
+        "NL[CHO,-CH3,H2O]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[CHO,-CH3,H2O]"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "GP-H3O",
+        "PO3",
+        "PA(R1/R2)-H"
+      ],
+      "adduct_diagnostic_products": [],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

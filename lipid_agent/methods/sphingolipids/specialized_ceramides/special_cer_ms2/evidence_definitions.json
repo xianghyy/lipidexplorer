@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "method_id": "special_cer_ms2",
+  "evidence_classes": [
+    {
+      "id": "phosphocholine_positive",
+      "name": "Phosphocholine Headgroup Cations",
+      "diagnostic_role": "class",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "(P-Cho)+H",
+          "theoretical_mz": 184.0733,
+          "tolerance_ppm": 20.0,
+          "description": "Protonated phosphocholine headgroup cation"
+        },
+        {
+          "product_key": "C5H14NO",
+          "theoretical_mz": 104.1070,
+          "tolerance_ppm": 20.0,
+          "description": "Choline fragment ion"
+        },
+        {
+          "product_key": "C5H12N",
+          "theoretical_mz": 86.0964,
+          "tolerance_ppm": 20.0,
+          "description": "Choline ethylene fragment"
+        }
+      ]
+    },
+    {
+      "id": "deoxy_ceramide_fragments",
+      "name": "1-Deoxyceramide Specific Fragments",
+      "diagnostic_role": "molecular_species",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "SPH(R1)+H",
+          "theoretical_mz": 268.2996,
+          "tolerance_ppm": 25.0,
+          "description": "1-Deoxy sphingoid base cation (m18:1)"
+        },
+        {
+          "product_key": "SPH(R1)+H-H2O__variant_1",
+          "theoretical_mz": 250.2890,
+          "tolerance_ppm": 25.0,
+          "description": "Dehydrated 1-deoxy sphingoid base cation"
+        },
+        {
+          "product_key": "CH(NH3)=CHOH",
+          "theoretical_mz": 60.0444,
+          "tolerance_ppm": 20.0,
+          "description": "Protonated 2-aminoethenol fragment"
+        }
+      ]
+    },
+    {
+      "id": "beta_hydroxy_ceramide_fragments",
+      "name": "Beta-Hydroxy Ceramide Diagnostic Fragments",
+      "diagnostic_role": "molecular_species",
+      "polarity": "both",
+      "fragments": [
+        {
+          "product_key": "Sph+C2H2O-H",
+          "theoretical_mz": 340.3221,
+          "tolerance_ppm": 25.0,
+          "description": "Sphingoid base with ketene addition anion"
+        },
+        {
+          "product_key": "Sph-NCC-3H",
+          "theoretical_mz": 254.2486,
+          "tolerance_ppm": 25.0,
+          "description": "Sphingoid base cleavage diagnostic anion (BDS)"
+        },
+        {
+          "product_key": "Sph-C2H7NO-H",
+          "theoretical_mz": 236.2380,
+          "tolerance_ppm": 25.0,
+          "description": "Sphingoid base cleavage diagnostic anion (BS)"
+        },
+        {
+          "product_key": "R2-H",
+          "theoretical_mz": null,
+          "tolerance_ppm": 20.0,
+          "description": "Beta-hydroxy fatty acid carboxylate anion"
+        }
+      ]
+    },
+    {
+      "id": "esterified_epidermal_ceramides",
+      "name": "Esterified Ceramide (EOS/EODS/EBDS) Diagnostic Fragments",
+      "diagnostic_role": "molecular_species",
+      "polarity": "both",
+      "fragments": [
+        {
+          "product_key": "FA3-H",
+          "theoretical_mz": 279.2330,
+          "tolerance_ppm": 20.0,
+          "description": "Esterified linoleic acid (18:2) carboxylate anion"
+        },
+        {
+          "product_key": "FA3-OH",
+          "theoretical_mz": 263.2369,
+          "tolerance_ppm": 20.0,
+          "description": "Esterified acylium / neutral loss fragment"
+        },
+        {
+          "product_key": "NL[FA3]",
+          "theoretical_mz": null,
+          "tolerance_ppm": 25.0,
+          "description": "Neutral loss of esterified fatty acid (linoleic acid)"
+        },
+        {
+          "product_key": "FA2-H",
+          "theoretical_mz": null,
+          "tolerance_ppm": 20.0,
+          "description": "Omega-hydroxy or beta-hydroxy fatty acid carboxylate anion"
+        },
+        {
+          "product_key": "SPH(R1)-2H2O",
+          "theoretical_mz": 264.2686,
+          "tolerance_ppm": 25.0,
+          "description": "Bis-dehydrated sphingoid base cation (d18:1)"
+        }
+      ]
+    },
+    {
+      "id": "acylated_cer_sm_fragments",
+      "name": "Acylated AHexCer and ASM Diagnostic Fragments",
+      "diagnostic_role": "molecular_species",
+      "polarity": "both",
+      "fragments": [
+        {
+          "product_key": "Hex(R3)+Na",
+          "theoretical_mz": null,
+          "tolerance_ppm": 25.0,
+          "description": "Acylated hexose sodiated cation"
+        },
+        {
+          "product_key": "NL[R3]",
+          "theoretical_mz": null,
+          "tolerance_ppm": 25.0,
+          "description": "Neutral loss of third acyl chain"
+        },
+        {
+          "product_key": "NL[PC]_Na",
+          "theoretical_mz": null,
+          "tolerance_ppm": 25.0,
+          "description": "Neutral loss of phosphocholine with sodium"
+        },
+        {
+          "product_key": "R3-H",
+          "theoretical_mz": null,
+          "tolerance_ppm": 20.0,
+          "description": "Third acyl chain carboxylate anion"
+        }
+      ]
+    }
+  ]
+}

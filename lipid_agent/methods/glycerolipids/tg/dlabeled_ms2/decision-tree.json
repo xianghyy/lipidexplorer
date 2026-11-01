@@ -1,0 +1,124 @@
+{
+  "method_id": "tg_dlabeled_triacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]",
+        "R2-OH",
+        "M-R2OH"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH",
+        "R2-OH",
+        "M-R2OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "R2-OH",
+        "M-R2OH"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "tg_ammonia_or_water_loss_confirmed",
+        "d7_labeled_acylium_observed",
+        "unlabeled_chain_or_neutral_loss_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "tg_ammonia_or_water_loss_confirmed",
+        "d7_labeled_acylium_observed"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "tg_ammonia_or_water_loss_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "unlabeled_tg_lacks_d7_shift"
+    },
+    {
+      "competitor_classes": [
+        "DG"
+      ],
+      "demote_when": "diacyl_glycerol_for_triacyl"
+    },
+    {
+      "competitor_classes": [
+        "MG"
+      ],
+      "demote_when": "monoacyl_glycerol_for_triacyl"
+    },
+    {
+      "competitor_classes": [
+        "PC",
+        "LPC"
+      ],
+      "demote_when": "lacks_phosphocholine_184"
+    },
+    {
+      "competitor_classes": [
+        "PE",
+        "LPE"
+      ],
+      "demote_when": "lacks_phosphoethanolamine"
+    }
+  ]
+}

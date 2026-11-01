@@ -1,0 +1,122 @@
+{
+  "method_id": "cpa_lbpa_hbmp_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "GP-H3O",
+        "C3 H6 O5 P1",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "GP-H3O",
+        "C3 H6 O5 P1"
+      ],
+      "required_any": [
+        "GP-H3O",
+        "C3 H6 O5 P1",
+        "M-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R1-H-CO2",
+        "FA(R1)-H",
+        "FA(R2)-H",
+        "R2-H",
+        "R3-H",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R1,C3H6O2]",
+        "NL[R2,C3H6O2]"
+      ],
+      "carboxylate_products": [
+        "R1-H",
+        "R1-H-CO2",
+        "FA(R1)-H",
+        "FA(R2)-H",
+        "R2-H",
+        "R3-H"
+      ]
+    },
+    "+H": {
+      "class_products": [
+        "cPA-Head",
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+[ion]-H2O",
+        "DG-OH",
+        "MG-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "cPA-Head",
+        "DG-OH",
+        "MG-OH",
+        "M+H-2H2O"
+      ],
+      "required_any": [
+        "cPA-Head",
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "DG-OH",
+        "MG-OH"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "FA(R1)+C3O2H7-H2O",
+        "FA(R2)+C3O2H7-H2O",
+        "DG(R1_R2)-OH",
+        "R1-Acyl",
+        "R2-Acyl",
+        "R3-Acyl"
+      ]
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na",
+        "M+[ion]-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "LPA[R1]+Na",
+        "LPA[R2]+Na"
+      ],
+      "required_any": [
+        "M+Na",
+        "M+[ion]-H2O",
+        "LPA[R1]+Na",
+        "LPA[R2]+Na"
+      ],
+      "chain_products": [
+        "R1-CO",
+        "LPA[R1]+Na",
+        "LPA[R2]+Na"
+      ]
+    },
+    "+NH4": {
+      "class_products": [
+        "M+NH4",
+        "DG-OH",
+        "MG-OH",
+        "M+H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "DG-OH",
+        "MG-OH",
+        "M+H-H2O"
+      ],
+      "required_any": [
+        "M+NH4",
+        "DG-OH",
+        "MG-OH",
+        "M+H-H2O"
+      ],
+      "chain_products": [
+        "R1-Acyl",
+        "R2-Acyl",
+        "R3-Acyl"
+      ]
+    }
+  }
+}

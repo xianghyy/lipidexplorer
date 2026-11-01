@@ -1,0 +1,130 @@
+{
+  "method_id": "spb_sphingoid_base_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "CH(NH3)=CHOH",
+        "C2H6NO",
+        "NL[CH2O+H2O]",
+        "NL[2H2O]",
+        "NL[H2O]",
+        "M+H",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-H2O-CH2O",
+        "NL[H3PO4]",
+        "NL[H3PO4,H2O]",
+        "NL[H6PO4N1]",
+        "NL[H6PO4N1,H2O]",
+        "O3P",
+        "H2PO4",
+        "M+H-H3PO4"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[H2O]",
+        "NL[2H2O]",
+        "NL[CH2O+H2O]",
+        "NL[H3PO4]",
+        "M+H"
+      ],
+      "lcb_diagnostic_products": [
+        "NL[H2O]",
+        "NL[2H2O]",
+        "NL[CH2O+H2O]",
+        "CH(NH3)=CHOH",
+        "C2H6NO",
+        "M+H-H2O",
+        "M+H-2H2O",
+        "M+H-H2O-CH2O",
+        "NL[H3PO4]",
+        "NL[H3PO4,H2O]"
+      ],
+      "chain_diagnostic_products": [
+        "NL[H2O]",
+        "NL[2H2O]",
+        "NL[CH2O+H2O]",
+        "NL[H3PO4]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na",
+        "NL[H2O]",
+        "NL[2H2O]"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na"
+      ],
+      "lcb_diagnostic_products": [
+        "NL[H2O]"
+      ],
+      "chain_diagnostic_products": [],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-H",
+        "H2PO4-",
+        "PO3-"
+      ],
+      "adduct_diagnostic_products": [
+        "H2PO4-",
+        "PO3-",
+        "M-H"
+      ],
+      "lcb_diagnostic_products": [
+        "M-H"
+      ],
+      "chain_diagnostic_products": [
+        "H2PO4-",
+        "PO3-"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

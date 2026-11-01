@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "mgdg_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与MGDG单半乳糖二酰甘油候选类别一致（如半乳糖甘油脱水离子 [Hex]OCC=C+Na、脱半乳糖氨碎片 M-Hex-NH3-H 等特征峰）",
+      "does_not_prove": ["unique_MGDG_over_all_competitors"]
+    },
+    {
+      "evidence_id": "mgdg_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定候选脂肪酰链且观测峰通过身份校验（如 R1-H/R2-H 羧酸根负离子、M-R1+Na/M-R2+Na 丢失链碎片、MGMG{R1}-H/MGMG{R2}-H 溶血MGDG阴离子）",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "mgdg_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体总碳/双键质量守恒与单链直接观测结果推导另一条脂肪酰链",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "mgdg_galactosyl_diagnostic",
+      "role": "class",
+      "meaning": "特异性半乳糖基诊断离子确证单半乳糖甘油骨架，强烈排斥无糖基磷脂与中性甘油酯",
+      "can_support": ["class_preference"]
+    },
+    {
+      "evidence_id": "mgdg_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

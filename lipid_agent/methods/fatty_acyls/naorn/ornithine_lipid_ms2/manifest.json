@@ -1,0 +1,20 @@
+{
+  "method_id": "naorn_ornithine_lipid_ms2",
+  "name": "NAOrn (Ornithine lipids) MS/MS Structural Resolution Method",
+  "version": "1.0.0",
+  "lipid_class": "NAOrn",
+  "subclass": "Ornithine lipids",
+  "description": "Rule-based structural resolution of bacterial ornithine lipids (NAOrn) from MS/MS spectra across [M+H]+, [M+NH4]+, and [M-H]- modes.",
+  "chains": 2,
+  "supported_adducts": [
+    "+H",
+    "+NH4",
+    "-H",
+    "[M+H]+",
+    "[M+NH4]+",
+    "[M-H]-"
+  ],
+  "decision_tree": "decision-tree.json",
+  "evidence_definitions": "evidence_definitions.json",
+  "rule_bindings": "rule_bindings.json"
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "lyso_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与溶血磷脂(LPC/LPE/LPS/LPG/LPA/LPI)候选类别一致",
+      "does_not_prove": ["unique_lyso_over_all_competitors"]
+    },
+    {
+      "evidence_id": "lyso_headgroup_diagnostic",
+      "role": "headgroup",
+      "meaning": "诊断性头基碎片(如LPC m/z 184.07, LPE NL 141.02, LPI m/z 241.01, LPS NL 87.03, LPG NL 74.04, LPA m/z 153/79)",
+      "does_not_prove": ["single_chain_acyl_position"]
+    },
+    {
+      "evidence_id": "lyso_chain_direct",
+      "role": "chain_composition",
+      "meaning": "单酰基链R1直接观测峰(如[R1COO]-在ESI-或R1-OH相关离子在ESI+)且通过身份校验",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "lyso_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子质量推导但缺少直接碎片支持",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "lyso_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

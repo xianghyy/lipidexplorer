@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "ldgta_headgroup_144",
+      "role": "class",
+      "meaning": "观测到 m/z 144.102 [C7H14NO2]+ 甜菜碱羟甲基三甲基-beta-丙氨酸头部共有特征离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_backbone_236",
+      "role": "class",
+      "meaning": "观测到 m/z 236.149 [C10H22NO5]+ 甘油-羟甲基三甲基-beta-丙氨酸脱酰基骨架离子（对应脱脂肪酸中性丢失 [M+H - (R1COOH - H2O)]+）",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_specific_160",
+      "role": "class",
+      "meaning": "观测到 m/z 160.097 [C7H14NO3]+ DGTA/LDGTA 特异性诊断碎片离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_specific_162",
+      "role": "class",
+      "meaning": "观测到 m/z 162.113 [C7H16NO3]+ DGTA/LDGTA 特异性质子化诊断碎片离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_minor_202",
+      "role": "class",
+      "meaning": "观测到 m/z 202.144 [C10H20NO3]+ DGTA/LDGTA 脱水骨架碎片离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_minor_204",
+      "role": "class",
+      "meaning": "观测到 m/z 204.123 [C9H18NO4]+ DGTA/LDGTA 次级骨架断裂离子",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_nl103_li",
+      "role": "adduct_diagnostic",
+      "meaning": "在锂加合物 [M+Li]+ 下观测到中性丢失 C4H9NO2 (103.063 Da) 诊断碎片 [M+Li - 103]+",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_acylium_r1",
+      "role": "chain_composition",
+      "meaning": "观测到特定脂肪酰基正离子 [R1CO]+ (R1-CO)，直接证实单酰基脂肪酸链组成",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_neutral_loss_fa",
+      "role": "chain_composition",
+      "meaning": "前体分子与甘油骨架残基 m/z 236.149 之间的质量差严格守恒对应烯酮/游离脂肪酸中性丢失",
+      "requires": [
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "ldgta_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

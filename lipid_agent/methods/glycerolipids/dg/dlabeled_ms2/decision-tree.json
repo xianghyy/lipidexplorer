@@ -1,0 +1,125 @@
+{
+  "method_id": "dg_dlabeled_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "M-R1OH",
+        "M-R2OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH",
+        "R2-OH",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH",
+        "R1-OH+NH4",
+        "R2-OH+NH4",
+        "M-R1OH",
+        "M-R2OH"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]",
+        "R2-OH",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-OH",
+        "NL[R1]",
+        "NL[R2]"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R2-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "R2-OH",
+        "R1-OH"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "dg_glycerol_or_water_ammonia_confirmed",
+        "d7_labeled_acylium_observed",
+        "r1_chain_or_neutral_loss_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "dg_glycerol_or_water_ammonia_confirmed",
+        "d7_labeled_acylium_observed"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "dg_glycerol_or_water_ammonia_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "PC",
+        "LPC"
+      ],
+      "demote_when": "lacks_phosphocholine_184"
+    },
+    {
+      "competitor_classes": [
+        "PE",
+        "LPE"
+      ],
+      "demote_when": "lacks_phosphoethanolamine"
+    },
+    {
+      "competitor_classes": [
+        "DG"
+      ],
+      "demote_when": "unlabeled_dg_lacks_d7_shift"
+    },
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "triacyl_glycerol_for_diacyl"
+    },
+    {
+      "competitor_classes": [
+        "MG"
+      ],
+      "demote_when": "monoacyl_glycerol_for_diacyl"
+    },
+    {
+      "competitor_classes": [
+        "HEXCER",
+        "CER"
+      ],
+      "demote_when": "lacks_sphingoid_base_264"
+    }
+  ]
+}

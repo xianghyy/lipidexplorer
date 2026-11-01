@@ -1,0 +1,20 @@
+{
+  "method_id": "naglyser_glycylserine_conjugate_ms2",
+  "name": "NAGlySer (FAHFA glycylserines) MS/MS Structural Resolution Method",
+  "version": "1.0.0",
+  "lipid_class": "NAGlySer",
+  "subclass": "FAHFA glycylserines",
+  "description": "Rule-based structural resolution of FAHFA glycylserines (NAGlySer) from MS/MS spectra across [M-H]-, [M+H]+, and [M+NH4]+ modes.",
+  "chains": 2,
+  "supported_adducts": [
+    "-H",
+    "+H",
+    "+NH4",
+    "[M-H]-",
+    "[M+H]+",
+    "[M+NH4]+"
+  ],
+  "decision_tree": "decision-tree.json",
+  "evidence_definitions": "evidence_definitions.json",
+  "rule_bindings": "rule_bindings.json"
+}

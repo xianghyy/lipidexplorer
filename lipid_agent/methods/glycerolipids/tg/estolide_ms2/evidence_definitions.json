@@ -1,0 +1,70 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "tg_estolide_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配甘油三酯交联脂肪酸酯 [M+NH4]+, [M+H]+, [M+Na]+ (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_fahfa_loss",
+      "role": "class",
+      "meaning": "检测到中性丢失交联羟基脂肪酸酯(FAHFA)形成的二酰甘油碳正离子碎片 [DG(R1/R3)+H]+ (M-FAHFA+H / NL[R2+R4])",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_fahfa_ion",
+      "role": "class",
+      "meaning": "检测到交联羟基脂肪酸酯诊断离子: FAHFA脂酰阳离子(FAHFA-Acyl, [FAHFA-OH+H]+) 或其钠加合物离子(FAHFA+Na)",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_r4_estolide_loss",
+      "role": "chain_composition",
+      "meaning": "检测到中性丢失外侧交联脂肪酸R4形成的特征离子 NL[R4] 或 M-R4OH",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_primary_chain_losses",
+      "role": "chain_composition",
+      "meaning": "检测到骨架主链脂肪酸R1或R3中性丢失碎片 NL[R1], NL[R3], M-R1OH, M-R3OH",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_acylium_ions",
+      "role": "chain_composition",
+      "meaning": "检测到各个脂肪酸脂酰阳离子碎片: R1-OH, R2-OH, R3-OH, R4-OH",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_estolide_sodiated_acids",
+      "role": "chain_composition",
+      "meaning": "在钠加合物模式下检测到游离脂肪酸钠加合物离子: R1-acid+Na, R2-acid+Na, R3-acid+Na, R4-acid+Na",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    }
+  ]
+}

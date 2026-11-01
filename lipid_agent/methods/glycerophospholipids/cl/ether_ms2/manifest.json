@@ -1,0 +1,108 @@
+{
+  "method_id": "cl_ether_ms2",
+  "version": "1.0.0",
+  "name": "心磷脂醚脂与缩醛心磷脂普通MS2候选复核 (Ether CL / Plasmalogen CL)",
+  "scope": {
+    "class_keys": [
+      "CL"
+    ],
+    "subclass_keys": [
+      "monoalkyl-monoacyl",
+      "monoalkenyl-monoacyl",
+      "alkylacyl-monoacyl",
+      "alkenylacyl-monoacyl",
+      "alkylacyl-diacyl",
+      "alkenylacyl-diacyl",
+      "monoalkyl-diacyl",
+      "monoalkenyl-diacyl",
+      "aldehyde monoalkyl-diacyl",
+      "carboxylic monoalkyl-diacyl"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      155,
+      156,
+      158,
+      159,
+      161,
+      162,
+      163,
+      164,
+      167,
+      170
+    ],
+    "table_ordinals": [
+      156,
+      157,
+      159,
+      160,
+      162,
+      163,
+      164,
+      165,
+      168,
+      171
+    ],
+    "class_keys": [
+      "CL"
+    ],
+    "subclass_keys": [
+      "monoalkyl-monoacyl",
+      "monoalkenyl-monoacyl",
+      "alkylacyl-monoacyl",
+      "alkenylacyl-monoacyl",
+      "alkylacyl-diacyl",
+      "alkenylacyl-diacyl",
+      "monoalkyl-diacyl",
+      "monoalkenyl-diacyl",
+      "aldehyde monoalkyl-diacyl",
+      "carboxylic monoalkyl-diacyl"
+    ],
+    "adducts": [
+      "+H",
+      "+Na",
+      "-H",
+      "-2H"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "library category retained as source metadata",
+    "C1": "library category retained as source metadata",
+    "C2": "library category retained as source metadata",
+    "C01": "library category retained as source metadata; semantic role is determined from product expression"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "sn1_carboxylate_cleavage"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "sn1_ether_no_free_carboxylate": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "diacyl_diacyl_CL"
+  ]
+}

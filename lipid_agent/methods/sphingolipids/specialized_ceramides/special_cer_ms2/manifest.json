@@ -1,0 +1,48 @@
+{
+  "method_id": "special_cer_ms2",
+  "version": "1.0.0",
+  "name": "Specialized Ceramides and Sphingomyelins MS2 Review Method",
+  "scope": {
+    "class_keys": [
+      "Cer",
+      "SM",
+      "AHexCer",
+      "ASM"
+    ],
+    "subclass_keys": [
+      "acylsphingosines_D7LCB",
+      "1-deoxyceramides",
+      "acylsphingosines_D9LCB",
+      "sphingomyelin_D7LCB",
+      "acyl",
+      "oxidized",
+      "acylsphinganines_beta_hydroxy",
+      "acylsphingosines_beta_hydroxy",
+      "Cer-EBDS",
+      "Cer-EODS",
+      "Cer-EOS"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [38, 39, 40, 45, 310, 312, 331, 518, 519, 523, 524, 525],
+    "class_keys": ["Cer", "SM", "AHexCer", "ASM"],
+    "adducts": [
+      "+H",
+      "+H-H2O",
+      "+Na",
+      "+NH4",
+      "-H",
+      "+HCOO",
+      "+CH3COO",
+      "-CH3"
+    ]
+  },
+  "structure_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ]
+}

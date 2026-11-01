@@ -1,0 +1,137 @@
+{
+  "method_id": "tg_alkenyl_acyl_ms2",
+  "version": "1.0.0",
+  "description": "Multi-tier physical decision graph for TG(P-) / Plasmenyl-TG / alkenyldiacylglycerols",
+  "initial_node": "gate_candidate_applicability",
+  "nodes": {
+    "gate_candidate_applicability": {
+      "type": "applicability_gate",
+      "required_class": "TG",
+      "required_subclasses": [
+        "alkenyl-acyl",
+        "alkenyldiacylglycerols",
+        "PlasmenylTG",
+        "TG(P-)",
+        "plasmenyl"
+      ],
+      "on_pass": "gate_precursor_adduct",
+      "on_fail": "demote_or_preserve"
+    },
+    "gate_precursor_adduct": {
+      "type": "adduct_routing_gate",
+      "supported_adducts": [
+        "+NH4",
+        "+H",
+        "+Na",
+        "+CH3COO",
+        "+HCOO",
+        "-H"
+      ],
+      "on_pass": "gate_chain_neutral_loss",
+      "on_fail": "penalize_incompatible_adduct"
+    },
+    "gate_chain_neutral_loss": {
+      "type": "structural_fragment_gate",
+      "sn1_nature": "alkenyl_ether",
+      "sn2_nature": "acyl_ester",
+      "sn3_nature": "acyl_ester",
+      "neutral_loss_chains": ["R2", "R3"],
+      "alkenyl_backbone_retained": "MG(R1)-OH",
+      "on_pass": "gate_isobaric_demotion",
+      "on_fail": "evaluate_partial_support"
+    },
+    "gate_isobaric_demotion": {
+      "type": "isobaric_cross_class_gate",
+      "competitor_classes": ["DG", "TG triacyl", "TG alkyl-acyl", "FAHFA"],
+      "demote_when_chain_pairing_confirmed": true,
+      "on_complete": "finalize_ranking"
+    }
+  },
+  "adduct_branches": {
+    "+NH4": {
+      "adduct": "+NH4",
+      "polarity": "positive",
+      "preferred_precursor": true,
+      "chain_neutral_loss_keys": [
+        "NL[R2]",
+        "NL[R3]",
+        "NL[R2-R3]",
+        "M-R2OH",
+        "M-R3OH"
+      ],
+      "diagnostic_backbone_keys": [
+        "MG(R1)-OH",
+        "NL[NH3]"
+      ],
+      "acylium_keys": [
+        "R2-OH",
+        "R3-OH"
+      ]
+    },
+    "+H": {
+      "adduct": "+H",
+      "polarity": "positive",
+      "chain_neutral_loss_keys": [
+        "NL[R2]",
+        "NL[R3]",
+        "M-R2OH",
+        "M-R3OH"
+      ],
+      "diagnostic_backbone_keys": [
+        "MG(R1)-OH"
+      ],
+      "acylium_keys": [
+        "R2-OH",
+        "R3-OH"
+      ]
+    },
+    "+Na": {
+      "adduct": "+Na",
+      "polarity": "positive",
+      "chain_neutral_loss_keys": [
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "diagnostic_backbone_keys": [
+        "MG(R1)-OH"
+      ],
+      "acylium_keys": [
+        "R2-OH",
+        "R3-OH"
+      ]
+    },
+    "-H": {
+      "adduct": "-H",
+      "polarity": "negative",
+      "carboxylate_keys": [
+        "R2-H",
+        "R3-H"
+      ],
+      "alkoxide_keys": [
+        "R1-H"
+      ]
+    },
+    "+HCOO": {
+      "adduct": "+HCOO",
+      "polarity": "negative",
+      "carboxylate_keys": [
+        "R2-H",
+        "R3-H"
+      ],
+      "alkoxide_keys": [
+        "R1-H"
+      ]
+    },
+    "+CH3COO": {
+      "adduct": "+CH3COO",
+      "polarity": "negative",
+      "carboxylate_keys": [
+        "R2-H",
+        "R3-H"
+      ],
+      "alkoxide_keys": [
+        "R1-H"
+      ]
+    }
+  }
+}

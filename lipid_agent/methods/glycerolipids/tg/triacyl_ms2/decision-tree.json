@@ -1,0 +1,157 @@
+{
+  "method_id": "tg_triacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1-R2]",
+        "NL[R2-R3]",
+        "NL[R1-R3]",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "MG(R3)-OH",
+        "R1-OH",
+        "R2-OH",
+        "R3-OH",
+        "NL[R1]_lv3",
+        "NL[R2]_lv3",
+        "NL[R3]_lv3",
+        "M-R1OH_lv3",
+        "M-R2OH_lv3",
+        "M-R3OH_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]",
+        "M-OH",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "MG(R3)-OH",
+        "R1-OH",
+        "R2-OH",
+        "R3-OH",
+        "NL[R1]_lv3",
+        "NL[R2]_lv3",
+        "NL[R3]_lv3",
+        "M-R1OH_lv3",
+        "M-R2OH_lv3",
+        "M-R3OH_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "MG(R3)-OH",
+        "NL[R1]_lv3",
+        "NL[R2]_lv3",
+        "NL[R3]_lv3",
+        "M-R1OH_lv3",
+        "M-R2OH_lv3",
+        "M-R3OH_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-OH",
+        "R2-OH",
+        "R3-OH"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

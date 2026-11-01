@@ -1,0 +1,46 @@
+{
+  "version": "4.0.0",
+  "evidence": [
+    {
+      "evidence_id": "pc_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与PC候选类别一致",
+      "does_not_prove": ["unique_PC_over_all_competitors"]
+    },
+    {
+      "evidence_id": "pc_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定一个候选链且观测峰通过身份校验",
+      "requires": ["native_target_identity", "candidate_chain_binding", "saved_tolerance_mass_agreement"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "pc_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由已支持链、具体父产物转化和总组成约束推导；候选枚举本身不构成证据",
+      "requires": ["verified_dependency_sites", "precursor_consistency", "candidate_value_agreement"],
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "pc_sum_conditional",
+      "role": "sum_composition",
+      "meaning": "类别/离子形式条件下的具体总组成；纯前体相容另列为假设",
+      "does_not_prove": ["unordered_chain_composition", "class_uniqueness", "linkage_uniqueness"]
+    },
+    {
+      "evidence_id": "pc_precursor_transition",
+      "role": "chain_composition",
+      "meaning": "由候选前体或已观测父产物到链相关产物的转化推导",
+      "requires": ["verified_parent_or_precursor", "candidate_value_agreement"],
+      "does_not_prove": ["independent_direct_chain_observation", "sn_position"]
+    },
+    {
+      "evidence_id": "pc_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}
+

@@ -1,0 +1,64 @@
+{
+  "method_id": "ldgta_monoacyl_ms2",
+  "version": "1.0.0",
+  "name": "LDGTA单酰基甘油羟甲基三甲基-beta-丙氨酸普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "LDGTA"
+    ],
+    "subclass_keys": [
+      "monoacyl"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "positive"
+  },
+  "library_binding": {
+    "xml_ordinal": 299,
+    "table_ordinal": 300,
+    "class_key": "LDGTA",
+    "subclass_key": "monoacyl",
+    "subclass_name": "Monoacylglyceryl hydroxymethyltrimethyl-beta-alanine",
+    "product_count": 10,
+    "adducts": [
+      "+H",
+      "+Na",
+      "+Li"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "hydroxymethyltrimethyl-beta-alanine headgroup and glyceryl-betaine backbone fragments",
+    "C1": "single chain direct fatty acylium fragments"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "two_chain_assignment"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "monoacyl_single_chain_axiom": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "diacyl_DGTA",
+    "diacyl_DGTS"
+  ]
+}

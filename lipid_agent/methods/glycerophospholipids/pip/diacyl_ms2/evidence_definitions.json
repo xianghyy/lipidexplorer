@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "pip_class_headgroup",
+      "role": "class",
+      "meaning": "保存规则产物与PIP/PIP2/PIP3磷酸肌醇头基（如cIP, IP, cIP2, IP2, cIP3, IP3, cIP4, IP4, PO3）一致",
+      "does_not_prove": [
+        "unique_candidate_over_isomers"
+      ]
+    },
+    {
+      "evidence_id": "pip_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定PIP二酰基候选的sn-1或sn-2链（如游离羧酸根[R-H]-或特征溶血磷脂碎片LPI/LPA）且观测峰通过身份校验",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "pip_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体精确质量和已确认的另一条酰基链推导",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "pip_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

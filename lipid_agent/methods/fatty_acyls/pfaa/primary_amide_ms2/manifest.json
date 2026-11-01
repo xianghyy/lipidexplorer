@@ -1,0 +1,72 @@
+{
+  "method_id": "pfaa_primary_amide_ms2",
+  "version": "1.0.0",
+  "name": "PFAA初级脂酰胺普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "PFAA"
+    ],
+    "subclass_keys": [
+      "Primary amides"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      10
+    ],
+    "class_keys": [
+      "PFAA"
+    ],
+    "subclass_keys": [
+      "Primary amides"
+    ],
+    "product_counts": {
+      "Primary amides": 9
+    },
+    "adducts": [
+      "+H",
+      "+NH4",
+      "+Na",
+      "-H"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C01": "charge-remote primary amide homologous fragments (C3H8NO m/z 74.061, C4H10NO m/z 88.076, C5H12NO m/z 102.092, C6H14NO m/z 116.108, C6H11N m/z 97.089, C7H13N m/z 111.105, R-H2O-NH3)",
+    "C1": "neutral loss of butyl group NL[C4H9] and acylium fragments",
+    "C2": "hydrocarbon fragment C10H15 (m/z 135.117)"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "two_chain_structure",
+    "three_chain_structure"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "single_chain_primary_amide_axiom": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD",
+    "secondary_tertiary_amides"
+  ]
+}

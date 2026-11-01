@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "tg_d5_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配重氢标记甘油三酯 (+5.031 Da D5骨架 shift, ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_d5_nh3_loss",
+      "role": "adduct",
+      "meaning": "观测到 [M+NH4]+ 典型的氨中性丢失 NL[NH3] (M_prec - 17.0265 Da)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_d5_chain_direct",
+      "role": "chain_composition",
+      "meaning": "观测到特定脂肪酰基中性丢失碎片 [DG(d5)-OH]+ 或自由酰基碎片 [R_i-OH]+",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "tg_d5_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合已知内标配方进行质量守恒推导",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "tg_d5_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

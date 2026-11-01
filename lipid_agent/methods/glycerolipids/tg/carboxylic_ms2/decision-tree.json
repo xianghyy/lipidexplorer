@@ -1,0 +1,131 @@
+{
+  "method_id": "tg_carboxylic_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "M-OH",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]",
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-OH",
+        "M-R1OH",
+        "M-R2OH",
+        "M-R3OH",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-H",
+        "R1-H",
+        "R2-H",
+        "R3-H",
+        "NL[R1]",
+        "NL[R2]",
+        "NL[R3]"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "M-H",
+        "R1-H",
+        "R2-H",
+        "R3-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "M-H",
+        "R1-H",
+        "R2-H",
+        "R3-H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

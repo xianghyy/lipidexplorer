@@ -1,0 +1,70 @@
+{
+  "method_id": "phosphoceramide_ms2",
+  "version": "1.0.0",
+  "name": "Phosphoceramides磷酸神经酰胺家族普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "CerPE",
+      "CerP",
+      "IPC",
+      "CerPG",
+      "MIPC",
+      "MIP2C",
+      "PE-Cer",
+      "PI-Cer"
+    ],
+    "subclass_keys": [
+      "Ceramide phosphoethanolamines",
+      "ceramide 1-phosphate",
+      "dihydroceramide 1-phosphates",
+      "Ceramide phosphoinositol",
+      "Ceramide phosphoglycerol",
+      "MIPC",
+      "MIP2C",
+      "oxidized"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [71, 72, 81, 82, 83, 232, 300, 332, 333],
+    "class_key": "CerPE",
+    "subclass_key": "Ceramide phosphoethanolamines",
+    "product_count": 28,
+    "adducts": [
+      "+H",
+      "+Na",
+      "+NH4",
+      "-H",
+      "+HCOO",
+      "+CH3COO"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "double_bond_position",
+    "double_bond_geometry"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence"
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "sn_position_assignment_without_canonical_intensity_ratio",
+    "double_bond_stereochemistry",
+    "unresolved_adduct_override_without_neutral_loss"
+  ]
+}

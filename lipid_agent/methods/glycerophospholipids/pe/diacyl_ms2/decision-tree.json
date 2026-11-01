@@ -1,0 +1,126 @@
+{
+  "method_id": "pe_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "NL[PE]",
+        "NL[PE]_lv3",
+        "NH3(CH2)2OH",
+        "PE(R1/R2)+H-NH(CH2)2",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPE(R1)+H",
+        "LPE(R2)+H",
+        "LPE(R1)-OH",
+        "LPE(R2)-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PE]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "(P-ETR)+Na",
+        "NL[PE,+Na]+H",
+        "PE(R1/R2)+Na-NH(CH2)2",
+        "H3O4P1Na1",
+        "NL[PE]",
+        "NL[PE]_lv3",
+        "MG(R1)-OH",
+        "MG(R2)-OH",
+        "LPE(R1)+H",
+        "LPE(R2)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "(P-ETR)+Na",
+        "PE(R1/R2)+Na-NH(CH2)2",
+        "H3O4P1Na1"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "PH(ETHANOLAMINE)-H",
+        "PH(ETHANOLAMINE)-H_lv3",
+        "PA(R1/R2)-H",
+        "M-FA1-FA2+H2O-H",
+        "GP-H3O",
+        "PO3"
+      ],
+      "adduct_diagnostic_products": [
+        "PH(ETHANOLAMINE)-H",
+        "PA(R1/R2)-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "PH(ETHANOLAMINE)-H",
+        "PH(ETHANOLAMINE)-H_lv3",
+        "PA(R1/R2)-H",
+        "GP-H3O"
+      ],
+      "adduct_diagnostic_products": [
+        "PH(ETHANOLAMINE)-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "PH(ETHANOLAMINE)-H",
+        "PH(ETHANOLAMINE)-H_lv3",
+        "PA(R1/R2)-H",
+        "GP-H3O"
+      ],
+      "adduct_diagnostic_products": [
+        "PH(ETHANOLAMINE)-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "class_only"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular",
+      "fail": "sum_only"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    },
+    {
+      "id": "class_only",
+      "result": "class"
+    },
+    {
+      "id": "sum_only",
+      "result": "sum_composition"
+    },
+    {
+      "id": "molecular",
+      "result": "molecular_species"
+    }
+  ]
+}

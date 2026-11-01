@@ -1,0 +1,59 @@
+{
+  "method_id": "smgdg_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "C6H9O8S",
+        "H2SO4-H",
+        "R1-H",
+        "R2-H",
+        "NL[R1]",
+        "NL[R2]"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O8S",
+        "H2SO4-H"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "sulfo_headgroup_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "sulfo_headgroup_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "sulfo_headgroup_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "CL"
+      ],
+      "demote_when": "competitor_claims_2h_without_cardiolipin_fragments"
+    },
+    {
+      "competitor_classes": [
+        "BisMePA",
+        "PMe",
+        "PEth",
+        "PA"
+      ],
+      "demote_when": "phospholipid_competitor_lacks_phosphate_headgroup"
+    }
+  ]
+}

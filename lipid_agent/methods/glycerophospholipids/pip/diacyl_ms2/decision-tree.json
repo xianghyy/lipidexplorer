@@ -1,0 +1,145 @@
+{
+  "method_id": "pip_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "cIP",
+        "IP",
+        "cIP2",
+        "IP2",
+        "cIP3",
+        "IP3",
+        "cIP4",
+        "IP4",
+        "IP-H-2H2O",
+        "IP2-H-2H2O",
+        "IP3-H-2H2O",
+        "IP4-H-2H2O",
+        "PO3_lv3",
+        "GP-H3O",
+        "PA(R1/R2)-H",
+        "M-FA1-FA2+H2O-H_lv3"
+      ],
+      "adduct_diagnostic_products": [
+        "cIP",
+        "IP",
+        "cIP2",
+        "IP2",
+        "cIP3",
+        "IP3",
+        "cIP4",
+        "IP4",
+        "PO3_lv3",
+        "GP-H3O"
+      ],
+      "required_any": [
+        "cIP",
+        "IP",
+        "cIP2",
+        "IP2",
+        "cIP3",
+        "IP3",
+        "cIP4",
+        "IP4",
+        "PO3_lv3",
+        "GP-H3O",
+        "PA(R1/R2)-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "R1-H-CO2",
+        "R2-H-CO2",
+        "R1-H_lv3",
+        "R2-H_lv3",
+        "R1-H-CO2_lv3",
+        "R2-H-CO2_lv3",
+        "LPI(R1)-H",
+        "LPI(R2)-H",
+        "LPI(R1)-H-H2O",
+        "LPI(R2)-H-H2O",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "LPA(R1)-H3O",
+        "LPA(R2)-H3O",
+        "LPA(R1)-H2O-H_lv3",
+        "LPA(R2)-H2O-H_lv3",
+        "PA(R1/R2)-H"
+      ],
+      "carboxylate_products": [
+        "R1-H",
+        "R2-H",
+        "R1-H_lv3",
+        "R2-H_lv3"
+      ],
+      "lyso_products": [
+        "LPI(R1)-H",
+        "LPI(R2)-H",
+        "LPA(R1)-H",
+        "LPA(R2)-H",
+        "LPA(R1)-H3O",
+        "LPA(R2)-H3O"
+      ]
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[PIP]",
+        "NL[PIP2]",
+        "NL[PIP3]",
+        "NL[PIP,+NH4]+H",
+        "NL[PIP2,+NH4]+H",
+        "NL[PIP3,+NH4]+H",
+        "MG(R1)-OH",
+        "LPI(R1)-OH",
+        "LPI(R1)+H",
+        "LPI(R2)-OH",
+        "LPI(R2)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PIP]",
+        "NL[PIP2]",
+        "NL[PIP3]",
+        "NL[PIP,+NH4]+H",
+        "NL[PIP2,+NH4]+H",
+        "NL[PIP3,+NH4]+H"
+      ],
+      "required_any": [
+        "NL[PIP]",
+        "NL[PIP2]",
+        "NL[PIP3]",
+        "NL[PIP,+NH4]+H",
+        "NL[PIP2,+NH4]+H",
+        "NL[PIP3,+NH4]+H"
+      ],
+      "chain_products": [
+        "LPI(R1)+H",
+        "LPI(R2)+H",
+        "LPI(R1)-OH",
+        "LPI(R2)-OH",
+        "MG(R1)-OH"
+      ]
+    },
+    "+H": {
+      "class_products": [
+        "NL[PIP3]",
+        "MG(R1)-OH",
+        "LPI(R1)-OH",
+        "LPI(R1)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PIP3]"
+      ],
+      "required_any": [
+        "NL[PIP3]",
+        "LPI(R1)+H"
+      ],
+      "chain_products": [
+        "LPI(R1)+H",
+        "LPI(R1)-OH",
+        "MG(R1)-OH"
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "method_id": "pip_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[PIP]",
+        "NL[PIP2]",
+        "NL[PIP3]",
+        "NL[PIP,+NH4]+H",
+        "NL[PIP2,+NH4]+H",
+        "NL[PIP3,+NH4]+H",
+        "MG(R1)-OH",
+        "LPI(R1)-OH",
+        "LPI(R1)+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[PIP]",
+        "NL[PIP2]",
+        "NL[PIP3]",
+        "NL[PIP,+NH4]+H",
+        "NL[PIP2,+NH4]+H",
+        "NL[PIP3,+NH4]+H"
+      ],
+      "ether_chain_products": [
+        "LPI(R1)+H",
+        "LPI(R1)-OH",
+        "MG(R1)-OH"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "cIP",
+        "IP",
+        "cIP2",
+        "IP2",
+        "cIP3",
+        "IP3",
+        "cIP4",
+        "IP4",
+        "PO3_lv3",
+        "M-FA1-FA2+H2O-H_lv3",
+        "PA(R1/R2)-H"
+      ],
+      "adduct_diagnostic_products": [
+        "cIP",
+        "IP",
+        "cIP2",
+        "IP2",
+        "cIP3",
+        "IP3",
+        "cIP4",
+        "IP4"
+      ],
+      "sn2_carboxylate_products": [
+        "R2-H",
+        "R2-H_lv3",
+        "R2-H-CO2",
+        "R2-H-CO2_lv3"
+      ],
+      "ether_chain_products": [
+        "LPA(R1)-H",
+        "LPA(R1)-H3O",
+        "LPI(R1)-H",
+        "LPI(R1)-H-H2O",
+        "LPA(R1)-H2O-H_lv3"
+      ],
+      "forbidden_products": [
+        "R1-H",
+        "R1-H_lv3",
+        "R1-H-CO2",
+        "R1-H-CO2_lv3"
+      ],
+      "required_all": []
+    }
+  },
+  "candidate_comparison": {
+    "prefer_direct_ether_over_diacyl_without_second_carboxylate": true,
+    "prefer_closed_chain_over_unobserved": true,
+    "tie_breaker": "engine_score_or_lower_id"
+  }
+}

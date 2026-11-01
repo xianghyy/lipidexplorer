@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "method_id": "lyso_sphingolipid_ms2",
+  "evidence_classes": [
+    {
+      "id": "phosphocholine_headgroup",
+      "name": "Phosphocholine Headgroup Fragments (Positive Mode)",
+      "diagnostic_role": "class",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "(P-Cho)+H",
+          "theoretical_mz": 184.0733,
+          "tolerance_ppm": 20.0,
+          "description": "Phosphocholine cation C5H15NO4P+"
+        },
+        {
+          "product_key": "C5H14N1O1",
+          "theoretical_mz": 104.1070,
+          "tolerance_ppm": 25.0,
+          "description": "Choline fragment cation C5H14NO+"
+        },
+        {
+          "product_key": "C5H12N1",
+          "theoretical_mz": 86.0964,
+          "tolerance_ppm": 25.0,
+          "description": "Dehydrated choline / dimethylaminoethyl cation"
+        }
+      ]
+    },
+    {
+      "id": "phosphocholine_negative",
+      "name": "Demethylated Phosphocholine Headgroup (Negative Mode)",
+      "diagnostic_role": "class",
+      "polarity": "negative",
+      "fragments": [
+        {
+          "product_key": "(P-CHO)-CH3-H",
+          "theoretical_mz": 168.0426,
+          "tolerance_ppm": 20.0,
+          "description": "Demethylated phosphocholine anion C4H11NO4P-"
+        }
+      ]
+    },
+    {
+      "id": "hexose_headgroup",
+      "name": "Hexose Headgroup Fragments for LysoHexCer",
+      "diagnostic_role": "class",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "Hex+Na",
+          "theoretical_mz": 203.0526,
+          "tolerance_ppm": 20.0,
+          "description": "Sodiated hexose oxonium ion C6H12O6Na+"
+        },
+        {
+          "product_key": "NL[Hex]",
+          "theoretical_neutral_loss": 162.0528,
+          "tolerance_ppm": 25.0,
+          "description": "Neutral loss of anhydrohexose"
+        }
+      ]
+    },
+    {
+      "id": "sphingoid_base",
+      "name": "Sphingoid Long Chain Base Fragments",
+      "diagnostic_role": "chain_composition",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "SPH(R1)+H-2H2O",
+          "pattern": "SPH(R1)+H-2H2O",
+          "description": "Sphingoid base bis-dehydrated cation (d18:1 at 264.269, d18:0 at 266.284)"
+        },
+        {
+          "product_key": "SPH(R1)+H-H2O",
+          "pattern": "SPH(R1)+H-H2O",
+          "description": "Sphingoid base monodehydrated cation (d18:1 at 282.280, d18:0 at 284.295)"
+        },
+        {
+          "product_key": "SPH(R1)-H2O-CH2O",
+          "pattern": "SPH(R1)-H2O-CH2O",
+          "description": "Sphingoid base dehydrated formaldehyde-loss cation (d18:1 at 252.269)"
+        }
+      ]
+    }
+  ]
+}

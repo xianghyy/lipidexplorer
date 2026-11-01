@@ -1,0 +1,60 @@
+{
+  "method_id": "tocopherol_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "Chroman+H",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "Chroman+H"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "Chroman-H",
+        "M-H"
+      ],
+      "adduct_diagnostic_products": [
+        "Chroman-H",
+        "M-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "molecular_species",
+      "fail": "class_level"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "class_level",
+      "result": "class"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

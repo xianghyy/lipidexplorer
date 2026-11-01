@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "cl_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与心磷脂/溶血心磷脂候选类别一致",
+      "does_not_prove": ["unique_CL_over_all_competitors"]
+    },
+    {
+      "evidence_id": "cl_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定一个心磷脂候选链（如游离羧酸根）且观测峰通过身份校验",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "cl_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体双电荷质量平衡推导",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "cl_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

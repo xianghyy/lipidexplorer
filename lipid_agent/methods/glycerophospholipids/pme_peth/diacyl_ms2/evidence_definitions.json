@@ -1,0 +1,49 @@
+{
+  "method_id": "pme_peth_diacyl_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "pme_peth_diacyl_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known phosphatidylalcohol diagnostic fragments (PMe-Head, GPMe-H3O, PEth-Head, GPEth-H3O, PO3, GP-H3O, PA(R1/R2)-H) or neutral losses (NL[PMe], NL[PEth], NL[PET]_lv3)",
+      "required_tags": [
+        "headgroup_related",
+        "neutral_loss"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_diacyl_chain1_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 1 carboxylate anion (R1-H) or acylium cation (R1-CO)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_diacyl_chain2_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 2 carboxylate anion (R2-H) or acylium cation (R2-CO)",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_diacyl_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of counterpart acyl chain via precursor mass balance minus observed single chain",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "pme_peth_diacyl_symmetric_chains_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of identical acyl chain in symmetric diacyl lipid (Axiom 3 exception)",
+      "required_tags": [
+        "chain_related",
+        "symmetric_chain"
+      ]
+    }
+  ]
+}

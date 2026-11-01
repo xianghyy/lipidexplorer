@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "spb_water_loss",
+      "role": "backbone_dehydration",
+      "meaning": "检测到长链碱基单脱水NL[H2O]或连续双脱水NL[2H2O]碎片（如d18:1的m/z 282.280与264.269）",
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "spb_formaldehyde_loss",
+      "role": "headgroup_cleavage",
+      "meaning": "检测到长链碱基脱水甲醛丢失NL[CH2O+H2O]（如d18:1的m/z 252.269）或特征胺碎片m/z 60.045",
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "spbp_phosphate_loss",
+      "role": "phosphate_headgroup",
+      "meaning": "检测到单磷酸酯特征磷酸中性丢失NL[H3PO4]或负离子磷酸根离子PO3-/H2PO4-",
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "spb_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "sterol_ester_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与甾醇酯类候选类别一致（如固醇核阳离子 M-FA / [Sterol-H2O]+、加铵母离子 M+NH4 等）",
+      "does_not_prove": ["unique_CE_over_all_competitors"]
+    },
+    {
+      "evidence_id": "sterol_ester_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定候选单酰链且观测峰通过身份校验（如 R1-CO 酰基离子、[FA+H]+ 质子化游离酸、R1-OH 碎片）",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "sterol_ester_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "单链物理公理：由前体总质量守恒、固醇母核确证与单酯键直接对应推导单酰链",
+      "can_support": ["candidate_consistency", "molecular_species_conditional"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "sterol_ester_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

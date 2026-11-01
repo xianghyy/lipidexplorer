@@ -1,0 +1,139 @@
+{
+  "method_id": "dgdg_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+Na": {
+      "class_products": [
+        "[Hex2]OCC=C + Na",
+        "[Hex]OCC=C + Na",
+        "M-Hex1+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "[Hex2]OCC=C + Na",
+        "M-Hex1+Na"
+      ],
+      "chain_products": [
+        "M-R1+Na",
+        "M-R2+Na",
+        "R1OCCC=O",
+        "R2OCCC=O"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "M-Hex2-NH3-H",
+        "M-Hex2-NH3-H3O",
+        "M-Hex1+NH4"
+      ],
+      "adduct_diagnostic_products": [
+        "M-Hex2-NH3-H",
+        "M-Hex1+NH4"
+      ],
+      "chain_products": [
+        "R1OCCC=O",
+        "R2OCCC=O"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "NL[R1,R2]-H",
+        "NL[R1,R2]-H-H2O",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "adduct_diagnostic_products": [
+        "DGMG{R1}-H",
+        "DGMG{R2}-H",
+        "NL[R1,R2]-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "NL[R1,R2]-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H",
+        "R2-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "NL[R1,R2]-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "adduct_diagnostic_products": [
+        "R1-H",
+        "R2-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "R2-H",
+        "DGMG{R1}-H",
+        "DGMG{R2}-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

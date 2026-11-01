@@ -1,0 +1,40 @@
+{
+  "method_id": "dg_alkenyl_acyl_ms2",
+  "version": "1.0.0",
+  "evidence_types": {
+    "class_marker": {
+      "description": "DG alkenyl-acyl (DG(P-)) core backbone fragments: water loss, ammonia loss, and fatty acyl neutral loss.",
+      "accepted_keys": [
+        "M-OH",
+        "M-OH_lv3",
+        "NL[NH3]",
+        "NL[R2]",
+        "M-R2OH",
+        "NL[SN1]-PlasmenylDG",
+        "NL[SN2]-PlasmenylDG",
+        "M-H"
+      ]
+    },
+    "chain_sn2_ester": {
+      "description": "sn-2 fatty acyl chain diagnostic fragment: carboxylate anion [R2-H]- or neutral loss [M+NH4-NH3-R2COOH]+ / [M+H-R2COOH]+.",
+      "accepted_keys": [
+        "R2-H",
+        "R2-OH",
+        "R2-OH+NH4",
+        "NL[R2]",
+        "M-R2OH",
+        "NL[SN2]-PlasmenylDG",
+        "NL[SN2]"
+      ]
+    },
+    "chain_sn1_alkenyl_ether": {
+      "description": "sn-1 alkenyl ether chain resolved by precursor intact mass conservation minus sn-2 acyl moiety and glycerol core.",
+      "accepted_keys": [
+        "R1-H",
+        "NL[SN1]-PlasmenylDG",
+        "NL[SN1]",
+        "M-R2OH"
+      ]
+    }
+  }
+}

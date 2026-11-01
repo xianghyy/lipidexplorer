@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "phosphoceramide_headgroup_direct",
+      "role": "headgroup",
+      "meaning": "检测到磷酸神经酰胺特征极性头基碎片（如负离子下PE头基C2H7NO4P/C2H5NO3P、肌醇磷酸Inositol-P/Inositol-P-H2O、磷酸甘油GP-H/GP-H3O、无机磷酸根PO3/H2PO4，或正离子模式下NL[PE]、NL[H3PO4]、NL[PG]、Cer-H2O等中性丢失）",
+      "does_not_prove": ["unique_structure_level"]
+    },
+    {
+      "evidence_id": "phosphoceramide_lcb_direct",
+      "role": "sphingoid_base",
+      "meaning": "检测到长链碱(LCB, R1)特征脱水碎片（如SPH(R1)-2H2O、SPH(R1)-H2O、CH(NH3)=CHOH、SPHP碎片）",
+      "requires": ["native_target_identity", "candidate_lcb_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "phosphoceramide_chain_direct",
+      "role": "chain_composition",
+      "meaning": "检测到酰基链(R2)特征碎片，包括负离子游离脂肪酸根[FA-H]-、[R2-H]-或特征酰基产物",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "phosphoceramide_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "adgga_chain_direct",
+      "role": "chain_composition",
+      "meaning": "负离子模式观测到三条脂肪酰基游离羧酸根阴离子 [R_iCOO]- 或正离子模式观测到相应中性丢失",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "adgga_dg_backbone",
+      "role": "class",
+      "meaning": "正离子模式观测到二酰甘油碎片离子 [DG+H]+ 或脱水峰 [DG+H-H2O]+",
+      "does_not_prove": [
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "adgga_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配酰基化二酰甘油葡糖醛酸分子 (ppm < 6.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "adgga_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合已确定酰基进行质量守恒推导",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "adgga_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

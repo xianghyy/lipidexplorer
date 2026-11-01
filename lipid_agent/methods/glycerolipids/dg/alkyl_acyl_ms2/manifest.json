@@ -1,0 +1,31 @@
+{
+  "method_id": "dg_alkyl_acyl_ms2",
+  "version": "1.0.0",
+  "lipid_class": "DG",
+  "subclass_key": "alkyl-acyl",
+  "subclass_name": "1-alkyl,2-acylglycerols",
+  "major_category": "Glycerolipids",
+  "agent_assigned": "Agent-03",
+  "description": "Deterministic ordinary-MS2 review method for 1-alkyl,2-acylglycerols (DG alkyl-acyl / DG(O-)).",
+  "chains": 2,
+  "adducts": [
+    "+H",
+    "+Na",
+    "+NH4",
+    "+HCOO",
+    "+CH3COO",
+    "-H"
+  ],
+  "xml_ordinal": 17,
+  "files": {
+    "manifest": "manifest.json",
+    "decision_tree": "decision-tree.json",
+    "evidence_definitions": "evidence_definitions.json",
+    "rule_bindings": "rule_bindings.json",
+    "library_adapter": "library.py",
+    "native_checks": "native_checks.py",
+    "review": "review.py",
+    "controller": "controller.py",
+    "skill": "SKILL.md"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "method_id": "naphe_phenylalanine_conjugate_ms2",
+  "name": "NAPhe (N-acyl phenylalanines) MS/MS Structural Resolution Method",
+  "version": "1.0.0",
+  "lipid_class": "NAPhe",
+  "subclass": "N-acyl phenylalanines",
+  "description": "Rule-based structural resolution of N-acyl phenylalanines (NAPhe) from MS/MS spectra across [M-H]-, [M+H]+, and [M+NH4]+ modes.",
+  "chains": 1,
+  "supported_adducts": [
+    "-H",
+    "+H",
+    "+NH4",
+    "[M-H]-",
+    "[M+H]+",
+    "[M+NH4]+"
+  ],
+  "decision_tree": "decision-tree.json",
+  "evidence_definitions": "evidence_definitions.json",
+  "rule_bindings": "rule_bindings.json"
+}

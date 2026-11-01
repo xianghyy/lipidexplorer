@@ -1,0 +1,51 @@
+{
+  "method_id": "pg_diacyl_ms2",
+  "version": "1.0.0",
+  "name": "PG二酰基普通MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "PG"
+    ],
+    "subclass_key": "diacyl",
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinal": 113,
+    "class_key": "PG",
+    "subclass_key": "diacyl",
+    "product_count": 71,
+    "adducts": [
+      "+H",
+      "+Na",
+      "+NH4",
+      "-H"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "library category retained as source metadata",
+    "C1": "library category retained as source metadata",
+    "C2": "library category retained as source metadata",
+    "C01": "library category retained as source metadata; semantic role is determined from product expression"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry",
+    "cross_class_uniqueness",
+    "unreviewed_lipid_classes"
+  ],
+  "unsupported_adducts": [
+    "-2H",
+    "+2H",
+    "+K",
+    "+Li"
+  ]
+}

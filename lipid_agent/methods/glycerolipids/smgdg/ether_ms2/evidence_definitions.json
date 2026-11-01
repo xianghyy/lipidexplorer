@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "smgdg_ether_precursor_mass",
+      "role": "class",
+      "meaning": "前体质荷比高精度匹配醚型硫代单半乳糖基甘油 [M-H]- (ppm < 5.0)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_sulfo_headgroup",
+      "role": "headgroup",
+      "meaning": "检测到特征硫代半乳糖基头基阴离子 [C6H9O8S]- (m/z 241.0018)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_bisulfate",
+      "role": "headgroup",
+      "meaning": "检测到硫酸氢根特征阴离子 [HSO4]- (m/z 96.9596) 或亚硫酸根 [SO3]- (m/z 79.9568)",
+      "does_not_prove": [
+        "chain_composition",
+        "sn_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_sn2_carboxylate",
+      "role": "chain_composition",
+      "meaning": "检测到sn-2位酯键脂肪酰基羧酸根阴离子 [R2COO]- (R2-H)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_sn2_neutral_loss",
+      "role": "chain_composition",
+      "meaning": "检测到脱去sn-2位酯键脂肪酸的中性丢失阴离子碎片 [M-H-R2COOH]- (NL[R2])，其直接包含sn-1醚链与硫代半乳糖甘油骨架",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_sn2_neutral_loss_h2o",
+      "role": "chain_composition",
+      "meaning": "检测到脱去sn-2位脂肪酸并脱水的中性丢失碎片 [M-H-R2COOH-H2O]- (NL[R2]-H2O)",
+      "requires": [
+        "native_target_identity",
+        "candidate_chain_binding"
+      ],
+      "does_not_prove": [
+        "sn_position",
+        "double_bond_position"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体分子总碳数/双键数结合sn-2酯酰链进行质量守恒推导sn-1烷基/烯基醚链",
+      "can_support": [
+        "candidate_consistency"
+      ],
+      "cannot_alone_support": [
+        "candidate_specific_direct_chain_assignment"
+      ]
+    },
+    {
+      "evidence_id": "smgdg_ether_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": [
+        "candidate_preference"
+      ]
+    }
+  ]
+}

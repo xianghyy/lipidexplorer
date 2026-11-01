@@ -1,0 +1,50 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "dap_core_anhydride",
+      "role": "class",
+      "meaning": "检测到邻苯二甲酸酐特征阳离子基峰 m/z 149.0233 ([C8H5O3]+) 或质子化邻苯二甲酸 m/z 167.0339",
+      "does_not_prove": ["molecular_species"]
+    },
+    {
+      "evidence_id": "dap_sodiated_core_direct",
+      "role": "class",
+      "meaning": "检测到加钠邻苯二甲酸二酸特征离子 m/z 189.0158 ([C8H6O4+Na]+) 或脱单烷基碎片",
+      "does_not_prove": ["molecular_species"]
+    },
+    {
+      "evidence_id": "dap_core_anion",
+      "role": "class",
+      "meaning": "检测到负离子模式邻苯二甲酸特征阴离子 m/z 165.0193 ([C8H5O4]-)",
+      "does_not_prove": ["molecular_species"]
+    },
+    {
+      "evidence_id": "dap_chain_loss_direct",
+      "role": "chain_composition",
+      "meaning": "检测到单个烷基链中性脱醇碎片 [M+H-R1OH]+ 或 [M+H-R2OH]+ 或脱烯烃 [M+Na-(R1-H)]+",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "dap_alkyl_carbocation_direct",
+      "role": "chain_composition",
+      "meaning": "检测到烷基碳正离子碎片 [R1]+ 或 [R2]+",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "dap_benzyl_carbocation_direct",
+      "role": "chain_composition",
+      "meaning": "检测到苄基/芳香芳烷基特征碎片 m/z 91.0548 ([C7H7]+ 莨菪鎓阳离子)",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "dap_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

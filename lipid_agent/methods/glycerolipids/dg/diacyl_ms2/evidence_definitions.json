@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "dg_class_rule_consistent",
+      "role": "class",
+      "meaning": "保存规则产物与DG候选类别一致（如脱氨、脱水、MG丢失等特征峰）",
+      "does_not_prove": ["unique_DG_over_all_competitors"]
+    },
+    {
+      "evidence_id": "dg_chain_direct",
+      "role": "chain_composition",
+      "meaning": "保存规则产物直接绑定一个候选链且观测峰通过身份校验（如M-R1OH、M-R2OH单酰基甘油丢失或R1-OH、R2-OH酰基离子）",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["sn_position", "double_bond_position"]
+    },
+    {
+      "evidence_id": "dg_chain_inferred",
+      "role": "chain_composition",
+      "meaning": "由前体总碳/双键守恒与已观测链互补推导",
+      "can_support": ["candidate_consistency"],
+      "cannot_alone_support": ["candidate_specific_direct_chain_assignment"]
+    },
+    {
+      "evidence_id": "dg_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

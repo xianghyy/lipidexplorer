@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "method_id": "ganglioside_ms2",
+  "evidence_classes": [
+    {
+      "id": "sialic_acid_negative",
+      "name": "Sialic Acid Fragment Anions (Negative Mode)",
+      "diagnostic_role": "class",
+      "polarity": "negative",
+      "fragments": [
+        {
+          "product_key": "Neu5Ac-H2O-H",
+          "theoretical_mz": 290.0881,
+          "tolerance_ppm": 20.0,
+          "description": "Dehydrated Neu5Ac oxonium glycosidic B1 anion"
+        },
+        {
+          "product_key": "Neu5Ac-2H2O-H",
+          "theoretical_mz": 272.0775,
+          "tolerance_ppm": 20.0,
+          "description": "Bis-dehydrated Neu5Ac anion"
+        },
+        {
+          "product_key": "Neu5Ac-H",
+          "theoretical_mz": 308.0987,
+          "tolerance_ppm": 20.0,
+          "description": "Intact Neu5Ac carboxylate C1 anion"
+        },
+        {
+          "product_key": "Neu5Gc-H",
+          "theoretical_mz": 324.0936,
+          "tolerance_ppm": 20.0,
+          "description": "Intact Neu5Gc carboxylate anion"
+        },
+        {
+          "product_key": "Neu5Gc-H2O-H",
+          "theoretical_mz": 306.0830,
+          "tolerance_ppm": 20.0,
+          "description": "Dehydrated Neu5Gc anion"
+        }
+      ]
+    },
+    {
+      "id": "glycan_oxonium_positive",
+      "name": "Glycan Oxonium Cations (Positive Mode)",
+      "diagnostic_role": "class",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "NeuAc-H2O+H",
+          "theoretical_mz": 274.0921,
+          "tolerance_ppm": 20.0,
+          "description": "Dehydrated NeuAc cation"
+        },
+        {
+          "product_key": "NeuAc+H",
+          "theoretical_mz": 292.1027,
+          "tolerance_ppm": 20.0,
+          "description": "Protonated NeuAc glycosidic B1 oxonium"
+        },
+        {
+          "product_key": "HexNAc-H2O+H",
+          "theoretical_mz": 204.0867,
+          "tolerance_ppm": 20.0,
+          "description": "Dehydrated HexNAc oxonium cation"
+        },
+        {
+          "product_key": "NeuAc-Hex+H",
+          "theoretical_mz": 454.1555,
+          "tolerance_ppm": 20.0,
+          "description": "NeuAc-Hex glycosidic B ion"
+        },
+        {
+          "product_key": "NeuAc-Hex-HexNAc+H",
+          "theoretical_mz": 657.2349,
+          "tolerance_ppm": 20.0,
+          "description": "NeuAc-Hex-HexNAc glycosidic B ion"
+        }
+      ]
+    },
+    {
+      "id": "sphingoid_base_positive",
+      "name": "Sphingoid Long Chain Base (Positive Mode)",
+      "diagnostic_role": "chain_composition",
+      "polarity": "positive",
+      "fragments": [
+        {
+          "product_key": "SPH(R2)+H-2H2O",
+          "pattern": "SPH(R2)+H-2H2O",
+          "description": "Sphingoid base dehydrated cation (d18:1 at 264.269)"
+        },
+        {
+          "product_key": "SPH(R2)+H-H2O",
+          "pattern": "SPH(R2)+H-H2O",
+          "description": "Sphingoid base monodehydrated cation (d18:1 at 282.280)"
+        },
+        {
+          "product_key": "CH(NH3)=CHOH",
+          "theoretical_mz": 60.0444,
+          "tolerance_ppm": 25.0,
+          "description": "Sphingoid terminal diagnostic fragment"
+        }
+      ]
+    },
+    {
+      "id": "fatty_acid_negative",
+      "name": "Fatty Acyl Carboxylate (Negative Mode)",
+      "diagnostic_role": "chain_composition",
+      "polarity": "negative",
+      "fragments": [
+        {
+          "product_key": "R1-H",
+          "pattern": "R1-H",
+          "description": "N-acyl fatty acid carboxylate anion [FA-H]-"
+        }
+      ]
+    }
+  ]
+}

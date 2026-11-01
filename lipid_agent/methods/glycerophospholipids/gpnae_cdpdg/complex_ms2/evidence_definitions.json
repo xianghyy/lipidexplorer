@@ -1,0 +1,49 @@
+{
+  "method_id": "gpnae_cdpdg_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "gpnae_cdpdg_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches known phospho-N-acylethanolamine (GP-H, GP-H3O, PO3, H2PO4, P-NAE+H) or cytidine diphosphate diagnostic fragments (CMP-H, CDP-H, CMP+H, CDP+H, Cytosine+H)",
+      "required_tags": [
+        "headgroup_related",
+        "class_diagnostic"
+      ]
+    },
+    {
+      "evidence_id": "gpnae_cdpdg_chain1_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 1 carboxylate anion (R1-H), decarboxylation product (R1-H-CO2), N-acylethanolamine cation (NAE+H), or lyso/NL fragment",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "gpnae_cdpdg_chain2_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of chain 2 carboxylate anion (R2-H) or lyso/NL fragment in CDP-DG",
+      "required_tags": [
+        "chain_related",
+        "chain_ion"
+      ]
+    },
+    {
+      "evidence_id": "gpnae_cdpdg_chain_inferred",
+      "level": "molecular_species",
+      "description": "Inference of counterpart acyl chain via precursor mass balance minus observed chain in CDP-DG",
+      "required_tags": [
+        "composition_balance"
+      ]
+    },
+    {
+      "evidence_id": "gpnae_cdpdg_symmetric_chains_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of identical acyl chains in symmetric CDP-DG (Axiom 3 exception)",
+      "required_tags": [
+        "chain_related",
+        "symmetric_chain"
+      ]
+    }
+  ]
+}

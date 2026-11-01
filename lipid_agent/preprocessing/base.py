@@ -1,0 +1,9 @@
+from abc import ABC, abstractmethod
+class PreprocessingAdapter(ABC):
+ @abstractmethod
+ def inspect(self,path): ...
+ @abstractmethod
+ def prepare_single(self,path,config): ...
+ def prepare_batch(self,paths,config): return [self.prepare_single(p,config) for p in paths]
+ @abstractmethod
+ def parse_result(self,output_dir): ...

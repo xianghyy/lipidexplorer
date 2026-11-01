@@ -1,0 +1,88 @@
+{
+  "method_id": "pim_acyl_ms2",
+  "version": "1.0.0",
+  "name": "Acyl-PIM磷脂酰肌醇甘露糖苷族MS2候选复核",
+  "scope": {
+    "class_keys": [
+      "Ac2PIM1",
+      "Ac2PIM2",
+      "Ac3PIM2",
+      "Ac4PIM2"
+    ],
+    "subclass_keys": [
+      "phosphatidylinositol monomannosides",
+      "phosphatidylinositol dimannosides",
+      "triacyl phosphatidylinositol dimannosides",
+      "tetraacyl phosphatidylinositol dimannosides",
+      "diacyl",
+      "triacyl",
+      "tetraacyl"
+    ],
+    "fragmentation": "ordinary_ms2",
+    "adduct": "optional",
+    "polarity": "optional"
+  },
+  "library_binding": {
+    "xml_ordinals": [
+      263,
+      264,
+      265,
+      266
+    ],
+    "table_ordinals": [
+      263,
+      264,
+      265,
+      266
+    ],
+    "class_keys": [
+      "Ac2PIM1",
+      "Ac2PIM2",
+      "Ac3PIM2",
+      "Ac4PIM2"
+    ],
+    "product_counts": {
+      "Ac2PIM1": 6,
+      "Ac2PIM2": 6,
+      "Ac3PIM2": 7,
+      "Ac4PIM2": 8
+    },
+    "adducts": [
+      "-H",
+      "+NH4"
+    ],
+    "sha256_checked_at_runtime": true
+  },
+  "product_categories": {
+    "C0": "library category retained as source metadata",
+    "C1": "library category retained as source metadata",
+    "C2": "library category retained as source metadata"
+  },
+  "supported_levels": [
+    "class",
+    "sum_composition",
+    "molecular_species"
+  ],
+  "forbidden_claims": [
+    "sn_position",
+    "double_bond_position",
+    "double_bond_geometry"
+  ],
+  "unknown_policy": "preserve_candidate_hypothesis",
+  "evidence_policy": {
+    "same_physical_peak_counts_once": true,
+    "direct_chain_evidence_required_for_preference": true,
+    "unmatched_peak_is_not_exclusion": true,
+    "native_replay": "optional_integrity_check_not_independent_evidence",
+    "symmetric_chain_single_peak_valid": true
+  },
+  "dependencies": [
+    "saved_candidate_profile",
+    "version_bound_rule_semantics"
+  ],
+  "not_supported": [
+    "EAD",
+    "EID",
+    "OAD"
+  ]
+}

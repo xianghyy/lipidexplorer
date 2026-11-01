@@ -1,0 +1,76 @@
+{
+  "method_id": "dgga_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "C6H9O7",
+        "R1-H",
+        "R2-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O7"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "DG+H",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "DG+H"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "glucuronide_headgroup_or_dg_backbone_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "glucuronide_headgroup_or_dg_backbone_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "glucuronide_headgroup_or_dg_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "PC"
+      ],
+      "demote_when": "phosphocholine_184_absent"
+    },
+    {
+      "competitor_classes": [
+        "CL"
+      ],
+      "demote_when": "only_two_chains_observed_and_cl_backbone_absent"
+    },
+    {
+      "competitor_classes": [
+        "PG",
+        "PE",
+        "PS"
+      ],
+      "demote_when": "phospholipid_headgroup_absent"
+    },
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "tg_three_chains_contradicted_by_two_chain_dgga"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "method_id": "we_wax_ester_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "we_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches wax monoester ester cleavage products ([FA+H]+, R1-CO, R2, C4H9O2, or R2-H)",
+      "required_tags": [
+        "ester_cleavage",
+        "wax_ester_core"
+      ]
+    },
+    {
+      "evidence_id": "we_acyl_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of fatty acyl chain R1 via protonated fatty acid [FA+H]+ or acylium ion [R1-CO]+",
+      "required_tags": [
+        "chain_related",
+        "acylium_ion"
+      ]
+    },
+    {
+      "evidence_id": "we_alkyl_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of fatty alkyl chain R2 via alkyl cation [R2]+ or alkoxy product",
+      "required_tags": [
+        "chain_related",
+        "alkyl_ion"
+      ]
+    },
+    {
+      "evidence_id": "we_forbidden_three_chains",
+      "level": "rejected",
+      "description": "Physical violation: Wax monoesters strictly possess two chains (one ester bond), not three like triacylglycerols",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "we_forbidden_single_chain",
+      "level": "rejected",
+      "description": "Physical violation: Wax monoesters cannot consist of a single chain like free fatty acids",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "we_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: Wax monoesters cannot contain phospholipid polar headgroups",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

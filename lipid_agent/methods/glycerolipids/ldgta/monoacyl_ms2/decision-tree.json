@@ -1,0 +1,111 @@
+{
+  "method_id": "ldgta_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C7H14NO2",
+        "C10H22NO5",
+        "C7H14N1O3+",
+        "C7H16N1O3+",
+        "C10H20N1O3+",
+        "C9H18N1O4+",
+        "M+H"
+      ],
+      "chain_products": [
+        "R1-CO"
+      ],
+      "adduct_diagnostic_products": [
+        "C7H14NO2",
+        "C10H22NO5",
+        "C7H14N1O3+",
+        "C7H16N1O3+"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "C7H14NO2",
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na",
+        "C7H14NO2"
+      ],
+      "required_all": []
+    },
+    "+Li": {
+      "class_products": [
+        "C7H14NO2",
+        "M+Li",
+        "NL[103]_Li"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Li",
+        "NL[103]_Li"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed",
+        "single_chain_r1_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "LPC"
+      ],
+      "demote_when": "lacks_phosphocholine_184"
+    },
+    {
+      "competitor_classes": [
+        "LPE"
+      ],
+      "demote_when": "lacks_phosphoethanolamine"
+    },
+    {
+      "competitor_classes": [
+        "MG"
+      ],
+      "demote_when": "has_betaine_headgroup"
+    },
+    {
+      "competitor_classes": [
+        "DGTA"
+      ],
+      "demote_when": "diacyl_betaine_for_monoacyl"
+    },
+    {
+      "competitor_classes": [
+        "HEXCER",
+        "CER",
+        "SM"
+      ],
+      "demote_when": "lacks_sphingoid_base_264"
+    },
+    {
+      "competitor_classes": [
+        "TG",
+        "OXTG"
+      ],
+      "demote_when": "lacks_triacylglycerol_fragments"
+    }
+  ]
+}

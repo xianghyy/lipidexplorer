@@ -1,0 +1,90 @@
+{
+  "method_id": "ldgts_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C7H14NO2",
+        "C10H22NO5",
+        "C9H18N1O4+",
+        "C8H17N1O3+",
+        "C8H15N1O3+",
+        "C7H16N1O3+",
+        "C6H12N1O2+"
+      ],
+      "chain_products": [
+        "R1-CO"
+      ],
+      "adduct_diagnostic_products": [
+        "C7H14NO2",
+        "C10H22NO5"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "C7H14NO2",
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na",
+        "C7H14NO2"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed",
+        "single_chain_r1_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "betaine_headgroup_or_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "LPC"
+      ],
+      "demote_when": "phosphocholine_184_absent_and_betaine_headgroup_present"
+    },
+    {
+      "competitor_classes": [
+        "LPE"
+      ],
+      "demote_when": "phosphoethanolamine_headgroup_absent"
+    },
+    {
+      "competitor_classes": [
+        "MG"
+      ],
+      "demote_when": "betaine_headgroup_present_and_mg_water_loss_absent"
+    },
+    {
+      "competitor_classes": [
+        "DGTS"
+      ],
+      "demote_when": "second_acyl_chain_absent_and_precursor_matches_monoacyl"
+    },
+    {
+      "competitor_classes": [
+        "HexCer",
+        "Cer",
+        "SM"
+      ],
+      "demote_when": "sphingoid_base_absent"
+    }
+  ]
+}

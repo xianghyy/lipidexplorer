@@ -1,0 +1,83 @@
+{
+  "method_id": "dgta_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "C7H14NO2",
+        "C10H22NO5",
+        "NL[R1]",
+        "NL[R2]",
+        "C10H20N1O3+",
+        "C9H18N1O4+",
+        "C7H14N1O3+",
+        "C7H16N1O3+"
+      ],
+      "adduct_diagnostic_products": [
+        "C7H14NO2",
+        "C10H22NO5",
+        "C7H16N1O3+"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na"
+      ],
+      "required_all": []
+    },
+    "+Li": {
+      "class_products": [
+        "M+Li",
+        "NL[103]_Li"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Li",
+        "NL[103]_Li"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "headgroup_or_backbone_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "headgroup_or_backbone_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "headgroup_or_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": ["TG", "OxTG"],
+      "demote_when": "betaine_headgroup_present_and_tg_triacylglycerol_nl_absent"
+    },
+    {
+      "competitor_classes": ["PC", "PE", "PS", "PI", "PG"],
+      "demote_when": "phosphorus_headgroup_absent"
+    },
+    {
+      "competitor_classes": ["HexCer", "SM"],
+      "demote_when": "sphingoid_base_lcb_absent"
+    },
+    {
+      "competitor_classes": ["SE"],
+      "demote_when": "sterol_core_fragment_absent"
+    }
+  ]
+}

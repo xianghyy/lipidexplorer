@@ -1,0 +1,17 @@
+{
+  "method_id": "car_carnitine_ms2",
+  "rule_bindings": {
+    "semantic_validation": {
+      "required_semantic_status": "template_supported",
+      "reject_unresolved": true
+    },
+    "adduct_policy": {
+      "enforce_adduct_match": true,
+      "allow_generic_positive_for_protonated": true
+    },
+    "single_chain_policy": {
+      "enforce_max_chains": 1,
+      "reject_multiple_chains": true
+    }
+  }
+}

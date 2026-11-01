@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "evidence": [
+    {
+      "evidence_id": "sulfatide_headgroup_direct",
+      "role": "headgroup",
+      "meaning": "检测到硫苷脂与磺基鞘脂特征极性头基碎片（负离子模式下HSO4- (m/z 96.960)、SO3- (m/z 79.957)、HSO3-、脱水磺基己糖C6H9O8S- (m/z 241.002)、磺基鞘脂头基C2H6NO3S- (m/z 124.007)；或正离子模式下NL[H2SO4]、NL[H2SO4,Hex]中性丢失）",
+      "does_not_prove": ["unique_structure_level"]
+    },
+    {
+      "evidence_id": "sulfatide_lcb_direct",
+      "role": "sphingoid_base",
+      "meaning": "检测到长链鞘氨醇碱基(LCB, R2)特征脱水碎片（如SPH(R2)+H-2H2O、SPH(R2)+H-H2O、SPH(R2)+H）",
+      "requires": ["native_target_identity", "candidate_lcb_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "sulfatide_chain_direct",
+      "role": "chain_composition",
+      "meaning": "检测到酰基侧链特征碎片，包括负离子游离脂肪酸根[FA-H]-、[R1-H]-、[R2-H]-、[R3-H]-或[R2(OH)-H]-等",
+      "requires": ["native_target_identity", "candidate_chain_binding"],
+      "does_not_prove": ["double_bond_position"]
+    },
+    {
+      "evidence_id": "sulfatide_shared_peak",
+      "role": "shared",
+      "meaning": "多个候选或规则解释同一物理观测峰",
+      "does_not_prove": ["candidate_preference"]
+    }
+  ]
+}

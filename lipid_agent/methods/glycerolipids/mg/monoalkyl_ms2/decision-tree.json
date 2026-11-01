@@ -1,0 +1,111 @@
+{
+  "method_id": "mg_monoalkyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "M-OH",
+        "MG(R1)NH3",
+        "NL[NH3]",
+        "M-2H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH",
+        "MG(R1)NH3"
+      ],
+      "required_all": []
+    },
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "M-2H2O",
+        "M+H"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M-OH",
+        "M+Na",
+        "M+Na-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH",
+        "M+Na"
+      ],
+      "required_all": []
+    },
+    "-H": {
+      "class_products": [
+        "M-H",
+        "M-H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "M-H",
+        "M-H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    },
+    "+CH3COO": {
+      "class_products": [
+        "M-H",
+        "M-H-H2O"
+      ],
+      "adduct_diagnostic_products": [
+        "M-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "class",
+      "fail": "unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "precursor",
+      "fail": "unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "chains",
+      "fail": "unresolved"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "molecular_species",
+      "fail": "sum_composition"
+    },
+    {
+      "id": "molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "method_id": "mg_dlabeled_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "M-OH",
+        "NL[R1]"
+      ],
+      "chain_products": [
+        "R1-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M-OH",
+        "R1-OH"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "MG(R1)NH3",
+        "NL[R1-H+NH4]",
+        "R1-OH+NH4"
+      ],
+      "chain_products": [
+        "R1-OH",
+        "R1-OH+NH4"
+      ],
+      "adduct_diagnostic_products": [
+        "MG(R1)NH3",
+        "R1-OH"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "mg_glycerol_backbone_or_water_loss_confirmed",
+        "d7_labeled_acylium_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "mg_glycerol_backbone_or_water_loss_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "mg_glycerol_backbone_or_water_loss_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "LPC"
+      ],
+      "demote_when": "lacks_phosphocholine_184"
+    },
+    {
+      "competitor_classes": [
+        "LPE"
+      ],
+      "demote_when": "lacks_phosphoethanolamine"
+    },
+    {
+      "competitor_classes": [
+        "MG"
+      ],
+      "demote_when": "unlabeled_mg_lacks_d7_shift"
+    },
+    {
+      "competitor_classes": [
+        "DG"
+      ],
+      "demote_when": "diacyl_glycerol_for_monoacyl"
+    },
+    {
+      "competitor_classes": [
+        "HEXCER",
+        "CER"
+      ],
+      "demote_when": "lacks_sphingoid_base_264"
+    }
+  ]
+}

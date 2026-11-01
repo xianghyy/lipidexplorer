@@ -1,0 +1,100 @@
+{
+  "method_id": "sqmg_monoacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "-H": {
+      "class_products": [
+        "C6H9O7S",
+        "C3H5O6S",
+        "HSO3",
+        "SO3",
+        "PI[164]",
+        "M-R1-GAL-H",
+        "M-R1+H2O-H",
+        "M-R1-H",
+        "M-H2O-H",
+        "M-FA-GB+H2O-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O7S",
+        "C3H5O6S",
+        "HSO3",
+        "SO3",
+        "M-R1+H2O-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "M-R1-H",
+        "M-R1+H2O-H"
+      ],
+      "required_all": []
+    },
+    "+HCOO": {
+      "class_products": [
+        "C6H9O7S",
+        "C3H5O6S",
+        "HSO3",
+        "SO3",
+        "PI[164]",
+        "M-R1-GAL-H",
+        "M-R1+H2O-H",
+        "M-R1-H"
+      ],
+      "adduct_diagnostic_products": [
+        "C6H9O7S",
+        "C3H5O6S",
+        "HSO3",
+        "M-R1+H2O-H"
+      ],
+      "chain_products": [
+        "R1-H",
+        "M-R1-H",
+        "M-R1+H2O-H"
+      ],
+      "required_all": []
+    }
+  },
+  "nodes": [
+    {
+      "id": "scope",
+      "check": "scope",
+      "pass": "precursor",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "precursor",
+      "check": "precursor",
+      "pass": "class",
+      "fail": "exit_unresolved"
+    },
+    {
+      "id": "class",
+      "check": "class",
+      "pass": "chains",
+      "fail": "exit_class"
+    },
+    {
+      "id": "chains",
+      "check": "chains",
+      "pass": "exit_molecular_species",
+      "fail": "exit_sum_composition"
+    },
+    {
+      "id": "exit_molecular_species",
+      "result": "molecular_species"
+    },
+    {
+      "id": "exit_sum_composition",
+      "result": "sum_composition"
+    },
+    {
+      "id": "exit_class",
+      "result": "class"
+    },
+    {
+      "id": "exit_unresolved",
+      "result": "unresolved"
+    }
+  ]
+}

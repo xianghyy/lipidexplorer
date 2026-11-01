@@ -1,0 +1,79 @@
+{
+  "method_id": "dg_d5_diacyl_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+H": {
+      "class_products": [
+        "NL[R1]",
+        "NL[R2]",
+        "M-R1OH",
+        "M-R2OH",
+        "M-OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M+H"
+      ],
+      "required_all": []
+    },
+    "+NH4": {
+      "class_products": [
+        "NL[NH3]",
+        "M-R1OH",
+        "M-R2OH",
+        "NL[R1]",
+        "NL[R2]"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[NH3]"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "M+Na",
+        "M-R1OH",
+        "M-R2OH"
+      ],
+      "adduct_diagnostic_products": [
+        "M+Na"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "deuterated_backbone_confirmed",
+        "chain_r1_observed",
+        "chain_r2_observed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "deuterated_backbone_confirmed",
+        "precursor_mass_consistent"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "deuterated_backbone_confirmed"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG",
+        "OxTG"
+      ],
+      "demote_when": "competitor_claims_nh4_without_nl_nh3_and_mass_error_larger_than_d5_standard"
+    },
+    {
+      "competitor_classes": [
+        "DG"
+      ],
+      "demote_when": "competitor_claims_unlabeled_nh4_adduct_without_nl_nh3"
+    }
+  ]
+}

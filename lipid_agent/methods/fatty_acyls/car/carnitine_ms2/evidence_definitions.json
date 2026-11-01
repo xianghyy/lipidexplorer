@@ -1,0 +1,48 @@
+{
+  "method_id": "car_carnitine_ms2",
+  "evidence_definitions": [
+    {
+      "evidence_id": "car_class_rule_consistent",
+      "level": "class",
+      "description": "Observation matches carnitine core ion (m/z 85.0284 or 60.0808 or 69.1373) or neutral loss of trimethylamine (NL[59.073] / NL[68.130])",
+      "required_tags": [
+        "carnitine_core",
+        "trimethylamine_loss"
+      ]
+    },
+    {
+      "evidence_id": "car_chain_direct",
+      "level": "molecular_species",
+      "description": "Direct observation of single fatty acyl chain via acylium ion [R1-CO]+, fatty acid cation [R1-OH+H]+, or chain-specific loss [NL[R1]]/[NL[R1+NMe3]]",
+      "required_tags": [
+        "chain_related",
+        "acylium_ion"
+      ]
+    },
+    {
+      "evidence_id": "car_backbone_cyclized_ion",
+      "level": "class",
+      "description": "Direct observation of characteristic cyclized oxo-carnitine fragment ion [C4H5O2]+ at m/z 85.0284",
+      "required_tags": [
+        "diagnostic_fragment",
+        "carnitine_backbone"
+      ]
+    },
+    {
+      "evidence_id": "car_forbidden_two_chains",
+      "level": "rejected",
+      "description": "Physical violation: Acylcarnitines strictly possess a single fatty acyl chain",
+      "required_tags": [
+        "physical_violation"
+      ]
+    },
+    {
+      "evidence_id": "car_forbidden_phospholipid_headgroup",
+      "level": "rejected",
+      "description": "Physical violation: Acylcarnitines cannot contain phospholipid polar headgroups or sphingoid bases",
+      "required_tags": [
+        "physical_violation"
+      ]
+    }
+  ]
+}

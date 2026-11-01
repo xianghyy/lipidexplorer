@@ -1,0 +1,217 @@
+{
+  "method_id": "ganglioside_ms2",
+  "version": "1.0.0",
+  "name": "Ganglioside MS2 Arbitration Decision Tree",
+  "adduct_branches": {
+    "-H": {
+      "polarity": "negative",
+      "class_products": [
+        "Neu5Ac-H2O-H",
+        "Neu5Ac-2H2O-H",
+        "Neu5Ac-H",
+        "Neu5Gc-H",
+        "Neu5Gc-H2O-H",
+        "NEUAC-H3O",
+        "NL[NEUAC-H2O]",
+        "NL[2NEUAC-H2O]",
+        "NL[GM1]",
+        "NL[GM2]",
+        "NL[GM3]",
+        "NL[GD]",
+        "NL[GT]",
+        "NL[GQ]"
+      ],
+      "adduct_diagnostic_products": [
+        "Neu5Ac-H2O-H",
+        "Neu5Ac-2H2O-H",
+        "Neu5Ac-H",
+        "Neu5Gc-H",
+        "Neu5Gc-H2O-H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)-H",
+        "SPH(R2)-H2O-H",
+        "FRAG[R2]-H_lv3",
+        "NL[R2,H2O]_lv3",
+        "NL[R2,2H2O]_lv3",
+        "NL[R2]_lv3"
+      ],
+      "chain_diagnostic_products": [
+        "R1-H",
+        "FA(R1)-H",
+        "FAMIDE(R1)-H_lv3",
+        "R1-H-OH+NH2"
+      ]
+    },
+    "-2H": {
+      "polarity": "negative",
+      "class_products": [
+        "Neu5Ac-H2O-H",
+        "Neu5Ac-2H2O-H",
+        "Neu5Ac-H",
+        "NEUAC-H3O",
+        "LOSS(NEUAC-H3O)",
+        "LOSS[2NEUAC-H3O]",
+        "NL[NEUAC-H2O]",
+        "NL[2NEUAC-H2O]"
+      ],
+      "adduct_diagnostic_products": [
+        "Neu5Ac-H2O-H",
+        "Neu5Ac-2H2O-H",
+        "Neu5Ac-H",
+        "LOSS(NEUAC-H3O)",
+        "LOSS[2NEUAC-H3O]"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)-H",
+        "SPH(R2)-H2O-H",
+        "FRAG[R2]-H_lv3"
+      ],
+      "chain_diagnostic_products": [
+        "R1-H",
+        "FA(R1)-H",
+        "FAMIDE(R1)-H_lv3"
+      ]
+    },
+    "+H": {
+      "polarity": "positive",
+      "class_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "Hex-HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H",
+        "M-1GLCB",
+        "NL[G1]"
+      ],
+      "adduct_diagnostic_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)+H-H2O",
+        "SPH(R2)+H-2H2O",
+        "SPH(R2)+H-H2O-CH2O",
+        "CH(NH3)=CHOH",
+        "SPH(R1)-H2O"
+      ],
+      "chain_diagnostic_products": [
+        "NL[R2,H2O]",
+        "NL[R2,2H2O]",
+        "NL[R2,H2O,CH2O]"
+      ]
+    },
+    "+Na": {
+      "polarity": "positive",
+      "class_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "Hex-HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)+H-H2O",
+        "SPH(R2)+H-2H2O",
+        "CH(NH3)=CHOH"
+      ],
+      "chain_diagnostic_products": [
+        "NL[R2,H2O]",
+        "NL[R2,2H2O]"
+      ]
+    },
+    "+NH4": {
+      "polarity": "positive",
+      "class_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "Hex-HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)+H-H2O",
+        "SPH(R2)+H-2H2O",
+        "CH(NH3)=CHOH"
+      ],
+      "chain_diagnostic_products": [
+        "NL[R2,H2O]",
+        "NL[R2,2H2O]"
+      ]
+    },
+    "+2H": {
+      "polarity": "positive",
+      "class_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "Hex-HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)+H-H2O",
+        "SPH(R2)+H-2H2O",
+        "CH(NH3)=CHOH"
+      ],
+      "chain_diagnostic_products": [
+        "NL[R2,H2O]",
+        "NL[R2,2H2O]"
+      ]
+    },
+    "+2NH4": {
+      "polarity": "positive",
+      "class_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "Hex-HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "adduct_diagnostic_products": [
+        "NeuAc-H2O+H",
+        "NeuAc+H",
+        "HexNAc-H2O+H",
+        "NeuAc-Hex+H",
+        "NeuAc-Hex-HexNAc+H"
+      ],
+      "lcb_diagnostic_products": [
+        "SPH(R2)+H-H2O",
+        "SPH(R2)+H-2H2O",
+        "CH(NH3)=CHOH"
+      ],
+      "chain_diagnostic_products": [
+        "NL[R2,H2O]",
+        "NL[R2,2H2O]"
+      ]
+    }
+  }
+}

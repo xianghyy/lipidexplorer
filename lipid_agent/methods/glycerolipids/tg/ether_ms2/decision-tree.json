@@ -1,0 +1,76 @@
+{
+  "method_id": "tg_ether_ms2",
+  "version": "1.0.0",
+  "start": "scope",
+  "adduct_branches": {
+    "+NH4": {
+      "class_products": [
+        "NL[SN1]-EtherTG-NH4",
+        "NL[SN2]-EtherTG-NH4",
+        "NL[SN3]-EtherTG-NH4"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[SN1]-EtherTG-NH4",
+        "NL[SN2]-EtherTG-NH4",
+        "NL[SN3]-EtherTG-NH4"
+      ],
+      "required_all": []
+    },
+    "+Na": {
+      "class_products": [
+        "NL[SN2]-EtherTG-Na",
+        "NL[SN3]-EtherTG-Na"
+      ],
+      "adduct_diagnostic_products": [
+        "NL[SN2]-EtherTG-Na",
+        "NL[SN3]-EtherTG-Na"
+      ],
+      "required_all": []
+    }
+  },
+  "structure_levels": {
+    "molecular_species": {
+      "required_evidence": [
+        "ether_tg_precursor_consistent",
+        "two_distinct_chain_neutral_losses_confirmed"
+      ]
+    },
+    "sum_composition": {
+      "required_evidence": [
+        "ether_tg_precursor_consistent",
+        "one_chain_neutral_loss_confirmed"
+      ]
+    },
+    "class": {
+      "required_evidence": [
+        "ether_tg_precursor_consistent"
+      ]
+    }
+  },
+  "competitor_demotions": [
+    {
+      "competitor_classes": [
+        "TG"
+      ],
+      "demote_when": "triacyl_tg_lacks_ether_alcohol_loss_and_claims_false_3_esters"
+    },
+    {
+      "competitor_classes": [
+        "PC",
+        "PE",
+        "PS",
+        "PI",
+        "PG"
+      ],
+      "demote_when": "phospholipid_lacks_phosphate_headgroup"
+    },
+    {
+      "competitor_classes": [
+        "SM",
+        "Cer",
+        "HexCer"
+      ],
+      "demote_when": "sphingolipid_lacks_sphingoid_base"
+    }
+  ]
+}
