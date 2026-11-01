@@ -734,6 +734,29 @@ def _cmd_predict(args: argparse.Namespace) -> int:
     else:
         payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
     out = identify_record(payload, args, db, mz_ranges)
+    if getattr(args, "arbitrate", True) and out.get("results"):
+        try:
+            try:
+                from .universal_arbitrator import arbitrate_open_candidate_list
+            except (ImportError, ValueError):
+                from universal_arbitrator import arbitrate_open_candidate_list
+
+            raw_peaks = out.get("input", {}).get("peaks", [])
+            spec_dict = {
+                "precursor_mz": float(out.get("input", {}).get("precursor_mz") or 0.0),
+                "polarity": out.get("input", {}).get("polarity"),
+                "charge": out.get("input", {}).get("charge"),
+                "adduct": out.get("input", {}).get("adduct"),
+                "peaks": raw_peaks,
+            }
+            reranked, dossiers = arbitrate_open_candidate_list(out["results"], spec_dict)
+            out["results"] = reranked
+            if getattr(args, "debug", False):
+                out["arbitration_dossiers"] = dossiers
+        except Exception as _arb_err:
+            import logging
+            logging.getLogger(__name__).warning("Arbitration pass skipped: %s", _arb_err)
+
     fmt = getattr(args, "format", "json")
     writer = {"txt": _write_txt, "simple": _write_simple_results}.get(fmt, _write_json)
     writer(out, args.output)
@@ -797,6 +820,19 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         default=50,
         help="Number of parallel workers for prediction (default=50)",
+    )
+    pr.add_argument(
+        "--arbitrate",
+        dest="arbitrate",
+        action="store_true",
+        default=True,
+        help="Apply evidence-grounded multi-stage physical arbitration and hierarchical degradation (default: True)",
+    )
+    pr.add_argument(
+        "--no-arbitrate",
+        dest="arbitrate",
+        action="store_false",
+        help="Disable arbitration pass and output raw XML rule candidates",
     )
     pr.add_argument(
         "--precursor-wide-tol-ppm",
