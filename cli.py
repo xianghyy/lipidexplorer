@@ -17,6 +17,8 @@ from pathlib import Path
 _pkg_root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 if _pkg_root not in sys.path:
     sys.path.insert(0, _pkg_root)
+if not __package__:
+    __package__ = "LipidExplorer"
 
 try:
     from .engine import MatchInput, explain_rule, match_rules, pick_best
@@ -710,10 +712,17 @@ def _grade_lipidsearch(rule, ms2_score, score: float) -> str:
 
 def _cmd_predict(args: argparse.Namespace) -> int:
     """Read input, call the shared scientific API, and serialize the result."""
-    from .prediction import identify_record
+    try:
+        from .prediction import identify_record
+    except (ImportError, ValueError):
+        from prediction import identify_record
     lib_path = getattr(args, "predict_library", None) or getattr(args, "library", None)
-    if not isinstance(lib_path, str) or not lib_path.strip():
-        raise ValueError("--library is required")
+    default_xml = Path(__file__).resolve().parent / "libraryadd.xml"
+    if not lib_path or not Path(lib_path).exists():
+        if default_xml.exists():
+            lib_path = str(default_xml)
+        else:
+            raise ValueError(f"--library is required; could not find default library at {default_xml}")
     db = load_database_condition(lib_path)
     mz_ranges = build_rule_mz_ranges(
         db, gate_ppm=getattr(args, "precursor_wide_tol_ppm", 15.0), fixed_slop_da=1.0,

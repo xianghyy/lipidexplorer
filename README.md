@@ -171,14 +171,17 @@ Testing formula: PC vs HexCer...
 Top 1 Candidate after arbitration: PC(34:1)
 ```
 
-### 2. 命令行批量质谱鉴定 (Batch MS/MS Identification)
-使用 `cli.py` 执行全谱匹配或单记录鉴定：
+### 2. 命令行质谱鉴定演示 (MS/MS Identification with Demo Data)
+仓库内置了涵盖 PE, PC, PS, PI, TG, SM, Cer, CL 等脂质大类的标准演示数据，可直接使用 `cli.py` 进行快速预测：
 
 ```bash
-# 单条目预测 (预设前体 m/z 与 MS2 碎片)
-python cli.py predict --input sample_peak.json --library libraryadd.xml
+# 单条目快速预测 (PE 示例，简要表格输出)
+python cli.py predict --input demo_data/demo_PE_18_0_18_0.json --top-n 3 --format simple
 
-# 批量 MS2 规则库扫描与打分
+# 中性脂 TG 鉴定 (输出详细 JSON 规则匹配结果)
+python cli.py predict --input demo_data/demo_TG_14_0_16_1_14_0.json --top-n 5 --output tg_result.json
+
+# 批量 mzML 规则库扫描与打分
 python cli.py batch-ms2 --mzml sample.mzML --out-dir ./results --threads 8
 ```
 
