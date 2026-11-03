@@ -1,0 +1,41 @@
+# Configuration for Phase 1: Native Theoretical Spectrum Pretraining
+run_id: "v2_phase1_native_theory"
+experiment_name: "Phase1_Theoretical_Pretrain"
+seed: 42
+device: "cuda:0"  # GPU 1 mapped to cuda:0 via CUDA_VISIBLE_DEVICES=1
+
+wandb:
+  project: "lipidexplorer"
+  name: "v2_phase1_native_theory"
+  mode: "online"
+
+model:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  ffn_dim: 384
+  dropout: 0.10
+  mass_n_pairs: 32
+  delta_n_pairs: 16
+  intensity_dim: 16
+  polarity_dim: 8
+  max_encoder_peaks: 1024
+  num_mass_bins: 2000
+
+training:
+  epochs: 20
+  batch_size: 128
+  gradient_accumulation_steps: 2  # effective batch = 256
+  lr: 3.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip_norm: 1.0
+  num_workers: 4
+  eval_interval_epochs: 1
+  save_interval_epochs: 1
+
+data:
+  data_cleaned_dir: "/data1/xiahy/software/graph/data_cleaned_v2"
+  output_dir: "/data1/xiahy/software/graph/artifacts/v2_training/phase1_native_theory"
+

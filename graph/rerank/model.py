@@ -136,19 +136,21 @@ class CandidateRelationReranker(nn.Module):
         G = graph_batch.num_graphs
         unexp_mask = peak_mask[graph_batch.graph_to_spectrum].clone()  # [G, N]
 
-        matched_indices = getattr(graph_batch, "cand_matched_peak_indices", None)
-        if matched_indices and len(matched_indices) == G:
-            for g in range(G):
-                for p_idx in matched_indices[g]:
-                    if 0 <= p_idx < max_peaks:
-                        unexp_mask[g, p_idx] = False
-        elif graph_batch.peak_node_idx.numel() > 0:
+        # Vectorized unexplained mask: eliminates 70,000+ Python loop GPU assignments
+        if graph_batch.peak_node_idx.numel() > 0 and graph_batch.peak_global_peak_idx.numel() > 0:
             p_graph_indices = graph_batch.node_graph_index[graph_batch.peak_node_idx]
-            for k in range(graph_batch.peak_global_peak_idx.numel()):
-                g_idx = int(p_graph_indices[k])
-                raw_idx = int(graph_batch.peak_global_peak_idx[k]) % max_peaks
-                if 0 <= raw_idx < max_peaks:
-                    unexp_mask[g_idx, raw_idx] = False
+            raw_indices = graph_batch.peak_global_peak_idx % max_peaks
+            valid_p = (raw_indices >= 0) & (raw_indices < max_peaks)
+            if valid_p.any():
+                unexp_mask[p_graph_indices[valid_p], raw_indices[valid_p]] = False
+        else:
+            matched_indices = getattr(graph_batch, "cand_matched_peak_indices", None)
+            if matched_indices and len(matched_indices) == G:
+                pairs = [(g, p) for g, plist in enumerate(matched_indices) for p in plist if 0 <= p < max_peaks]
+                if pairs:
+                    g_idx = torch.tensor([p[0] for p in pairs], device=unexp_mask.device, dtype=torch.long)
+                    p_idx = torch.tensor([p[1] for p in pairs], device=unexp_mask.device, dtype=torch.long)
+                    unexp_mask[g_idx, p_idx] = False
 
         return unexp_mask
 
@@ -312,11 +314,15 @@ class CandidateRelationReranker(nn.Module):
             num_graphs=G,
         )  # [G, 128]
         ontology = []
-        for position,key in enumerate(("class","subclass","adduct")):
-            ids = torch.tensor([self.candidate_token_maps[key].get(graph_batch.csa_keys[int(csa)][position],0)
-                                for csa in graph_batch.graph_to_csa],device=device,dtype=torch.long)
+        for position, key in enumerate(("class", "subclass", "adduct")):
+            csa_token_ids = torch.tensor(
+                [self.candidate_token_maps[key].get(k[position], 0) for k in graph_batch.csa_keys],
+                device=device,
+                dtype=torch.long,
+            )
+            ids = csa_token_ids[graph_batch.graph_to_csa]
             ontology.append(self.candidate_embeddings[key](ids))
-        h_ontology = self.candidate_projection(torch.cat(ontology,dim=-1))
+        h_ontology = self.candidate_projection(torch.cat(ontology, dim=-1))
         h_composition = node_x.new_zeros((G,D))
         if num_chains:
             groups = graph_batch.node_graph_index[graph_batch.chain_node_idx]
@@ -358,8 +364,12 @@ class CandidateRelationReranker(nn.Module):
             # The spectrum/candidate branch remains available when graph
             # evidence is missing. Its support is reported separately from
             # fragment-match support; no matched peak is fabricated.
-            known = torch.tensor([graph_batch.csa_keys[int(c)][0] in self.candidate_token_maps['class']
-                                  for c in graph_batch.graph_to_csa],device=device)
+            csa_known = torch.tensor(
+                [k[0] in self.candidate_token_maps['class'] for k in graph_batch.csa_keys],
+                device=device,
+                dtype=torch.bool,
+            )
+            known = csa_known[graph_batch.graph_to_csa]
             neural_valid = (neural_valid | known) & signal_available
         else:
             neural_valid = neural_valid & signal_available

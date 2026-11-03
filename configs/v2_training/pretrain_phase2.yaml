@@ -1,0 +1,49 @@
+# Configuration for Phase 2: Experimental Spectrum Self-Supervised Adaptation
+# Strictly follows TRAINING_PLAN_MS2_CE_RT_20260923.md Section 6
+phase: 2
+run_id: "v2_phase2_exp_broad_adapt"
+experiment_name: "Phase2_Experimental_Broad_Adapt"
+seed: 42
+device: "cuda:0"  # GPU 1 mapped to cuda:0 via CUDA_VISIBLE_DEVICES=1
+
+wandb:
+  project: "lipidexplorer"
+  name: "v2_phase2_exp_broad_adapt"
+  mode: "online"
+
+model:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  ffn_dim: 384
+  dropout: 0.10
+  mass_n_pairs: 32
+  delta_n_pairs: 16
+  intensity_dim: 16
+  polarity_dim: 8
+  max_encoder_peaks: 1024
+  num_mass_bins: 2000
+
+init:
+  encoder_checkpoint: "/data1/xiahy/software/graph/artifacts/v2_training/phase1_native_theory/encoder_best.pt"
+  pretrain_heads_checkpoint: "/data1/xiahy/software/graph/artifacts/v2_training/phase1_native_theory/last.pt"
+
+training:
+  epochs: 5
+  batch_size: 128
+  gradient_accumulation_steps: 2  # effective batch = 256
+  lr: 2.0e-5
+  min_lr: 1.0e-7
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip_norm: 1.0
+  num_workers: 4
+  eval_interval_epochs: 1
+  save_interval_epochs: 1
+
+data:
+  data_cleaned_dir: "/data1/xiahy/software/graph/data_cleaned_v2"
+  output_dir: "/data1/xiahy/software/graph/artifacts/v2_training/phase2_exp_broad_adapt"
+  exp_view: "broad"  # Broad view: 43,338 unique train experimental spectra
+  theory_replay_ratio: 0.20  # 4:1 (80% experimental, 20% theory replay)
+

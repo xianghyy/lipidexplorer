@@ -59,54 +59,70 @@ def compute_batch_loss(
 
     B = len(batch.spectrum_uids)
     losses: list[torch.Tensor] = []
-    rank_losses: list[float] = []
-    res_losses: list[float] = []
+    rank_loss_tensors: list[torch.Tensor] = []
+    res_loss_tensors: list[torch.Tensor] = []
     valid_count = 0
     molecular_count = 0
+
+    # Fast CPU grouping: eliminates 500+ PCIe sync barriers per batch
+    csa_spec_cpu = gb.csa_to_spectrum.detach().cpu().numpy()
+    graph_spec_cpu = gb.graph_to_spectrum.detach().cpu().numpy()
+
+    csa_groups: dict[int, list[int]] = {}
+    for i, s_idx in enumerate(csa_spec_cpu):
+        csa_groups.setdefault(int(s_idx), []).append(i)
+
+    graph_groups: dict[int, list[int]] = {}
+    for i, s_idx in enumerate(graph_spec_cpu):
+        graph_groups.setdefault(int(s_idx), []).append(i)
 
     for b_idx in range(B):
         if not batch.is_valid_for_loss[b_idx]:
             continue
 
-        csa_mask = gb.csa_to_spectrum == b_idx
-        if not csa_mask.any():
+        csa_indices = csa_groups.get(b_idx)
+        if not csa_indices:
             continue
 
-        csa_indices = torch.nonzero(csa_mask, as_tuple=False).squeeze(-1)
-        spec_s_H = out.s_H[csa_indices]
-        spec_r_H = out.r_C[gb.graph_to_spectrum == b_idx] if out.r_C is not None else out.r_H[csa_indices]
-
-        # Targets for this spectrum in global CSA index -> map to relative in spec_s_H
-        csa_idx_map = {int(idx): i for i, idx in enumerate(csa_indices)}
         abs_targets = batch.target_indices_per_spectrum[b_idx]
+        csa_idx_map = {idx: i for i, idx in enumerate(csa_indices)}
         rel_targets = [csa_idx_map[idx] for idx in abs_targets if idx in csa_idx_map]
 
         if not rel_targets:
             continue
 
+        spec_s_H = out.s_H[csa_indices]
+        if out.r_C is not None:
+            g_indices = graph_groups.get(b_idx, [])
+            spec_r_H = out.r_C[g_indices]
+        else:
+            spec_r_H = out.r_H[csa_indices]
+
         loss_out = loss_fn(spec_s_H, spec_r_H, rel_targets)
         if loss_out.is_valid:
             losses.append(loss_out.total_loss)
-            rank_losses.append(loss_out.rank_loss.item())
-            res_losses.append(loss_out.res_loss.item())
+            rank_loss_tensors.append(loss_out.rank_loss)
+            res_loss_tensors.append(loss_out.res_loss)
             valid_count += 1
 
     if getattr(batch, "molecular_target_indices_per_spectrum", None):
         for b_idx, targets in enumerate(batch.molecular_target_indices_per_spectrum):
-            candidate_indices = torch.nonzero(gb.graph_to_spectrum == b_idx, as_tuple=False).squeeze(-1).tolist()
-            if targets and len(candidate_indices) > 1:
-                relative = [candidate_indices.index(i) for i in targets]
-                molecular_loss = loss_fn(out.s_C[candidate_indices], out.r_C[candidate_indices], relative)
-                if molecular_loss.is_valid:
-                    losses.append(molecular_loss.total_loss)
-                    rank_losses.append(molecular_loss.rank_loss.item())
-                    res_losses.append(molecular_loss.res_loss.item())
-                    molecular_count += 1
+            cand_indices = graph_groups.get(b_idx, [])
+            if targets and len(cand_indices) > 1:
+                cand_idx_map = {idx: i for i, idx in enumerate(cand_indices)}
+                relative = [cand_idx_map[i] for i in targets if i in cand_idx_map]
+                if relative:
+                    molecular_loss = loss_fn(out.s_C[cand_indices], out.r_C[cand_indices], relative)
+                    if molecular_loss.is_valid:
+                        losses.append(molecular_loss.total_loss)
+                        rank_loss_tensors.append(molecular_loss.rank_loss)
+                        res_loss_tensors.append(molecular_loss.res_loss)
+                        molecular_count += 1
 
     if losses:
         total_batch_loss = torch.stack(losses).mean()
-        mean_rank = float(sum(rank_losses) / len(rank_losses))
-        mean_res = float(sum(res_losses) / len(res_losses))
+        mean_rank = float(torch.stack(rank_loss_tensors).mean().item())
+        mean_res = float(torch.stack(res_loss_tensors).mean().item())
     else:
         # No valid spectra in batch (e.g. no targets provided or single CSA)
         total_batch_loss = torch.tensor(0.0, device=device, requires_grad=True)

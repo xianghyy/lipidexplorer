@@ -380,141 +380,137 @@ def collate_candidate_graphs(
             csa_to_spectrum_list.append(s_idx)
         graph_to_csa_list.append(csa_map[csa_id_key])
 
-    node_types: list[int] = []
-    node_graph_indices: list[int] = []
+    # Node counts and offsets across all graphs
+    p_counts = [g.num_peaks for g in graphs]
+    f_counts = [g.num_fragments for g in graphs]
+    r_counts = [g.num_chains for g in graphs]
+    tot_nodes = [p + f + r for p, f, r in zip(p_counts, f_counts, r_counts)]
 
-    peak_globals: list[int] = []
-    peak_node_indices: list[int] = []
+    cur_node_offsets = [0]
+    for n in tot_nodes[:-1]:
+        cur_node_offsets.append(cur_node_offsets[-1] + n)
 
-    frag_mzs: list[float] = []
-    frag_deltas: list[float] = []
-    frag_charges: list[int] = []
-    frag_node_indices: list[int] = []
+    node_types_list: list[Tensor] = []
+    node_graph_indices_list: list[Tensor] = []
+    peak_node_indices_list: list[Tensor] = []
+    peak_globals_list: list[Tensor] = []
+    frag_node_indices_list: list[Tensor] = []
+    frag_mz_list: list[Tensor] = []
+    frag_delta_list: list[Tensor] = []
+    frag_charge_list: list[Tensor] = []
+    frag_chem_attrs_list: list[Tensor] = []
+    chain_node_indices_list: list[Tensor] = []
+    chain_chem_attrs_list: list[Tensor] = []
 
-    chain_node_indices: list[int] = []
-
-    all_edge_src: list[int] = []
-    all_edge_dst: list[int] = []
-    all_edge_type: list[int] = []
-    all_edge_attr_idx: list[int] = []
+    edge_src_list: list[Tensor] = []
+    edge_dst_list: list[Tensor] = []
+    edge_type_list: list[Tensor] = []
+    edge_attr_idx_list: list[Tensor] = []
 
     match_attrs_list: list[Tensor] = []
     parent_attrs_list: list[Tensor] = []
     chain_attrs_list: list[Tensor] = []
-    frag_chem_attrs_list: list[Tensor] = []
-    chain_chem_attrs_list: list[Tensor] = []
 
-    cur_node_offset = 0
+    attr_match_offset = 0
+    attr_parent_offset = 0
+    attr_chain_offset = 0
 
     for g_idx, g in enumerate(graphs):
-        p_offset = cur_node_offset
+        p_offset = cur_node_offsets[g_idx]
         f_offset = p_offset + g.num_peaks
         r_offset = f_offset + g.num_fragments
-
         spec_peak_base = spectrum_peak_offsets[g_idx]
 
-        # 1. P nodes
-        for i in range(g.num_peaks):
-            p_node = p_offset + i
-            node_types.append(0)
-            node_graph_indices.append(g_idx)
-            peak_node_indices.append(p_node)
-            peak_globals.append(spec_peak_base + int(g.peak_raw_indices[i]))
+        Np, Nf, Nr = g.num_peaks, g.num_fragments, g.num_chains
 
-        # 2. F nodes
-        for i in range(g.num_fragments):
-            f_node = f_offset + i
-            node_types.append(1)
-            node_graph_indices.append(g_idx)
-            frag_node_indices.append(f_node)
-            frag_mzs.append(float(g.fragment_mz[i]))
-            frag_deltas.append(float(g.fragment_delta[i]))
-            frag_charges.append(int(g.fragment_charge[i]))
+        # 1. P nodes (vectorized)
+        if Np > 0:
+            node_types_list.append(torch.zeros(Np, dtype=torch.long))
+            node_graph_indices_list.append(torch.full((Np,), g_idx, dtype=torch.long))
+            peak_node_indices_list.append(torch.arange(p_offset, p_offset + Np, dtype=torch.long))
+            peak_globals_list.append(spec_peak_base + g.peak_raw_indices)
+
+        # 2. F nodes (vectorized)
+        if Nf > 0:
+            node_types_list.append(torch.ones(Nf, dtype=torch.long))
+            node_graph_indices_list.append(torch.full((Nf,), g_idx, dtype=torch.long))
+            frag_node_indices_list.append(torch.arange(f_offset, f_offset + Nf, dtype=torch.long))
+            frag_mz_list.append(g.fragment_mz)
+            frag_delta_list.append(g.fragment_delta)
+            frag_charge_list.append(g.fragment_charge)
 
         if hasattr(g, "fragment_chem_attr") and g.fragment_chem_attr is not None and g.fragment_chem_attr.numel() > 0:
             frag_chem_attrs_list.append(g.fragment_chem_attr)
-        elif g.num_fragments > 0:
-            frag_chem_attrs_list.append(torch.zeros((g.num_fragments, 12), dtype=torch.float32))
+        elif Nf > 0:
+            frag_chem_attrs_list.append(torch.zeros((Nf, 12), dtype=torch.float32))
 
-        # 3. R nodes
-        for i in range(g.num_chains):
-            r_node = r_offset + i
-            node_types.append(2)
-            node_graph_indices.append(g_idx)
-            chain_node_indices.append(r_node)
+        # 3. R nodes (vectorized)
+        if Nr > 0:
+            node_types_list.append(torch.full((Nr,), 2, dtype=torch.long))
+            node_graph_indices_list.append(torch.full((Nr,), g_idx, dtype=torch.long))
+            chain_node_indices_list.append(torch.arange(r_offset, r_offset + Nr, dtype=torch.long))
 
         if hasattr(g, "chain_chem_attr") and g.chain_chem_attr is not None and g.chain_chem_attr.numel() > 0:
             chain_chem_attrs_list.append(g.chain_chem_attr)
-        elif g.num_chains > 0:
-            chain_chem_attrs_list.append(torch.zeros((g.num_chains, 10), dtype=torch.float32))
+        elif Nr > 0:
+            chain_chem_attrs_list.append(torch.zeros((Nr, 10), dtype=torch.float32))
 
-        # 4. Edges
+        # 4. Edges (vectorized)
         # MATCH: P -> F (REL_MATCH) and F -> P (REL_REV_MATCH)
-        if g.match_src_p.numel() > 0:
-            for k in range(g.match_src_p.numel()):
-                src = p_offset + int(g.match_src_p[k])
-                dst = f_offset + int(g.match_dst_f[k])
-                attr_idx = len(match_attrs_list)
-                match_attrs_list.append(g.match_attr[k])
+        Em = g.match_src_p.numel()
+        if Em > 0:
+            src = p_offset + g.match_src_p
+            dst = f_offset + g.match_dst_f
+            a_idx = torch.arange(attr_match_offset, attr_match_offset + Em, dtype=torch.long)
+            attr_match_offset += Em
+            match_attrs_list.append(g.match_attr)
 
-                # Forward: P -> F
-                all_edge_src.append(src)
-                all_edge_dst.append(dst)
-                all_edge_type.append(REL_MATCH)
-                all_edge_attr_idx.append(attr_idx)
-
-                # Reverse: F -> P
-                all_edge_src.append(dst)
-                all_edge_dst.append(src)
-                all_edge_type.append(REL_REV_MATCH)
-                all_edge_attr_idx.append(attr_idx)
+            edge_src_list.append(torch.stack([src, dst], dim=1).reshape(-1))
+            edge_dst_list.append(torch.stack([dst, src], dim=1).reshape(-1))
+            edge_type_list.append(torch.stack([
+                torch.full((Em,), REL_MATCH, dtype=torch.long),
+                torch.full((Em,), REL_REV_MATCH, dtype=torch.long),
+            ], dim=1).reshape(-1))
+            edge_attr_idx_list.append(torch.stack([a_idx, a_idx], dim=1).reshape(-1))
 
         # RULE_PARENT: F_parent -> F_child (REL_RULE_PARENT) and reverse
-        if g.parent_src_f.numel() > 0:
-            for k in range(g.parent_src_f.numel()):
-                src = f_offset + int(g.parent_src_f[k])
-                dst = f_offset + int(g.parent_dst_f[k])
-                attr_idx = len(parent_attrs_list)
-                parent_attrs_list.append(g.parent_attr[k])
+        Ep = g.parent_src_f.numel()
+        if Ep > 0:
+            src = f_offset + g.parent_src_f
+            dst = f_offset + g.parent_dst_f
+            a_idx = torch.arange(attr_parent_offset, attr_parent_offset + Ep, dtype=torch.long)
+            attr_parent_offset += Ep
+            parent_attrs_list.append(g.parent_attr)
 
-                # Forward: F_p -> F_c
-                all_edge_src.append(src)
-                all_edge_dst.append(dst)
-                all_edge_type.append(REL_RULE_PARENT)
-                all_edge_attr_idx.append(attr_idx)
-
-                # Reverse: F_c -> F_p
-                all_edge_src.append(dst)
-                all_edge_dst.append(src)
-                all_edge_type.append(REL_REV_RULE_PARENT)
-                all_edge_attr_idx.append(attr_idx)
+            edge_src_list.append(torch.stack([src, dst], dim=1).reshape(-1))
+            edge_dst_list.append(torch.stack([dst, src], dim=1).reshape(-1))
+            edge_type_list.append(torch.stack([
+                torch.full((Ep,), REL_RULE_PARENT, dtype=torch.long),
+                torch.full((Ep,), REL_REV_RULE_PARENT, dtype=torch.long),
+            ], dim=1).reshape(-1))
+            edge_attr_idx_list.append(torch.stack([a_idx, a_idx], dim=1).reshape(-1))
 
         # USES_CHAIN: F -> R (REL_USES_CHAIN) and reverse
-        if g.chain_src_f.numel() > 0:
-            for k in range(g.chain_src_f.numel()):
-                src = f_offset + int(g.chain_src_f[k])
-                dst = r_offset + int(g.chain_dst_r[k])
-                attr_idx = len(chain_attrs_list)
-                chain_attrs_list.append(g.chain_attr[k])
+        Ec = g.chain_src_f.numel()
+        if Ec > 0:
+            src = f_offset + g.chain_src_f
+            dst = r_offset + g.chain_dst_r
+            a_idx = torch.arange(attr_chain_offset, attr_chain_offset + Ec, dtype=torch.long)
+            attr_chain_offset += Ec
+            chain_attrs_list.append(g.chain_attr)
 
-                # Forward: F -> R
-                all_edge_src.append(src)
-                all_edge_dst.append(dst)
-                all_edge_type.append(REL_USES_CHAIN)
-                all_edge_attr_idx.append(attr_idx)
+            edge_src_list.append(torch.stack([src, dst], dim=1).reshape(-1))
+            edge_dst_list.append(torch.stack([dst, src], dim=1).reshape(-1))
+            edge_type_list.append(torch.stack([
+                torch.full((Ec,), REL_USES_CHAIN, dtype=torch.long),
+                torch.full((Ec,), REL_REV_USES_CHAIN, dtype=torch.long),
+            ], dim=1).reshape(-1))
+            edge_attr_idx_list.append(torch.stack([a_idx, a_idx], dim=1).reshape(-1))
 
-                # Reverse: R -> F
-                all_edge_src.append(dst)
-                all_edge_dst.append(src)
-                all_edge_type.append(REL_REV_USES_CHAIN)
-                all_edge_attr_idx.append(attr_idx)
-
-        cur_node_offset += (g.num_peaks + g.num_fragments + g.num_chains)
-
-    num_total_nodes = cur_node_offset
-    edge_src_t = torch.tensor(all_edge_src, dtype=torch.long)
-    edge_dst_t = torch.tensor(all_edge_dst, dtype=torch.long)
-    node_graph_idx_t = torch.tensor(node_graph_indices, dtype=torch.long)
+    num_total_nodes = cur_node_offsets[-1] + tot_nodes[-1] if graphs else 0
+    edge_src_t = torch.cat(edge_src_list) if edge_src_list else torch.zeros(0, dtype=torch.long)
+    edge_dst_t = torch.cat(edge_dst_list) if edge_dst_list else torch.zeros(0, dtype=torch.long)
+    node_graph_idx_t = torch.cat(node_graph_indices_list) if node_graph_indices_list else torch.zeros(0, dtype=torch.long)
 
     # STRICT ASSERTION: ZERO CROSS-CANDIDATE LEAKAGE
     if edge_src_t.numel() > 0:
@@ -534,23 +530,23 @@ def collate_candidate_graphs(
         baseline_orders=torch.tensor([g.baseline_order for g in graphs], dtype=torch.long),
         graph_neural_valid=torch.tensor([bool(getattr(g, "neural_valid", True)) for g in graphs], dtype=torch.bool),
         num_nodes=num_total_nodes,
-        node_type=torch.tensor(node_types, dtype=torch.long),
+        node_type=torch.cat(node_types_list) if node_types_list else torch.zeros(0, dtype=torch.long),
         node_graph_index=node_graph_idx_t,
-        peak_global_peak_idx=torch.tensor(peak_globals, dtype=torch.long),
-        peak_node_idx=torch.tensor(peak_node_indices, dtype=torch.long),
-        frag_mz=torch.tensor(frag_mzs, dtype=torch.float64),
-        frag_delta=torch.tensor(frag_deltas, dtype=torch.float64),
-        frag_charge=torch.tensor(frag_charges, dtype=torch.long),
-        frag_node_idx=torch.tensor(frag_node_indices, dtype=torch.long),
+        peak_global_peak_idx=torch.cat(peak_globals_list) if peak_globals_list else torch.zeros(0, dtype=torch.long),
+        peak_node_idx=torch.cat(peak_node_indices_list) if peak_node_indices_list else torch.zeros(0, dtype=torch.long),
+        frag_mz=torch.cat(frag_mz_list) if frag_mz_list else torch.zeros(0, dtype=torch.float64),
+        frag_delta=torch.cat(frag_delta_list) if frag_delta_list else torch.zeros(0, dtype=torch.float64),
+        frag_charge=torch.cat(frag_charge_list) if frag_charge_list else torch.zeros(0, dtype=torch.long),
+        frag_node_idx=torch.cat(frag_node_indices_list) if frag_node_indices_list else torch.zeros(0, dtype=torch.long),
         frag_chem_attr=torch.cat(frag_chem_attrs_list, dim=0) if frag_chem_attrs_list else torch.zeros((0, 12), dtype=torch.float32),
-        chain_node_idx=torch.tensor(chain_node_indices, dtype=torch.long),
+        chain_node_idx=torch.cat(chain_node_indices_list) if chain_node_indices_list else torch.zeros(0, dtype=torch.long),
         chain_chem_attr=torch.cat(chain_chem_attrs_list, dim=0) if chain_chem_attrs_list else torch.zeros((0, 10), dtype=torch.float32),
         edge_src=edge_src_t,
         edge_dst=edge_dst_t,
-        edge_type=torch.tensor(all_edge_type, dtype=torch.long),
-        edge_raw_match_attr=torch.stack(match_attrs_list, dim=0) if match_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
-        edge_raw_parent_attr=torch.stack(parent_attrs_list, dim=0) if parent_attrs_list else torch.zeros((0, 32), dtype=torch.float32),
-        edge_raw_chain_attr=torch.stack(chain_attrs_list, dim=0) if chain_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
-        edge_attr_idx=torch.tensor(all_edge_attr_idx, dtype=torch.long),
+        edge_type=torch.cat(edge_type_list) if edge_type_list else torch.zeros(0, dtype=torch.long),
+        edge_raw_match_attr=torch.cat(match_attrs_list, dim=0) if match_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
+        edge_raw_parent_attr=torch.cat(parent_attrs_list, dim=0) if parent_attrs_list else torch.zeros((0, 32), dtype=torch.float32),
+        edge_raw_chain_attr=torch.cat(chain_attrs_list, dim=0) if chain_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
+        edge_attr_idx=torch.cat(edge_attr_idx_list) if edge_attr_idx_list else torch.zeros(0, dtype=torch.long),
         cand_matched_peak_indices=[g.peak_raw_indices.tolist() for g in graphs],
     )

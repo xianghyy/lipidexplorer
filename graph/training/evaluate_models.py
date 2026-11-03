@@ -177,15 +177,27 @@ def evaluate_checkpoint_on_split(
             csa_baseline_scores = batch.csa_baseline_scores.to(device)
             gb = batch.graph_batch.to(device)
 
-            out = model(
-                precursor_mz=precursor_mz,
-                polarity=polarity,
-                peak_mz=peak_mz,
-                peak_intensity=peak_intensity,
-                peak_mask=peak_mask,
-                graph_batch=gb,
-                csa_baseline_scores=csa_baseline_scores,
-            )
+            if device.type == "cuda" and torch.cuda.is_bf16_supported():
+                with torch.amp.autocast(device_type="cuda", dtype=torch.bfloat16):
+                    out = model(
+                        precursor_mz=precursor_mz,
+                        polarity=polarity,
+                        peak_mz=peak_mz,
+                        peak_intensity=peak_intensity,
+                        peak_mask=peak_mask,
+                        graph_batch=gb,
+                        csa_baseline_scores=csa_baseline_scores,
+                    )
+            else:
+                out = model(
+                    precursor_mz=precursor_mz,
+                    polarity=polarity,
+                    peak_mz=peak_mz,
+                    peak_intensity=peak_intensity,
+                    peak_mask=peak_mask,
+                    graph_batch=gb,
+                    csa_baseline_scores=csa_baseline_scores,
+                )
 
             B = len(batch.spectrum_uids)
             for b_idx in range(B):

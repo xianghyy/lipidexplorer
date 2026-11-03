@@ -58,6 +58,9 @@ def load_evidence_manifest_dataset(
     max_samples: Optional[int] = None,
     budget: Optional[BudgetConfig] = None,
     split_seed: int = 42,
+    lmdb_path: Optional[str | Path] = None,
+    precomputed_lmdb_path: Optional[str | Path] = None,
+    in_memory: bool = False,
 ) -> Tuple[EvidenceDataset, List[str]]:
     """Loads EvidenceDataset strictly filtering eligible records with evidence available."""
     import duckdb
@@ -66,6 +69,24 @@ def load_evidence_manifest_dataset(
     cleaned_dir = Path(manifest_parquet).parent.parent
     pm = ProtocolManager(data_cleaned_dir=cleaned_dir)
     val_map = pm.get_val_subsplit_mapping(seed=split_seed)
+
+    lmdb_p = Path(lmdb_path).resolve() if lmdb_path else None
+    if lmdb_p is None:
+        candidate1 = ev_path.with_suffix(".lmdb")
+        candidate2 = ev_path / "evidence.lmdb"
+        if candidate1.exists():
+            lmdb_p = candidate1
+        elif candidate2.exists():
+            lmdb_p = candidate2
+
+    precomputed_lmdb_p = Path(precomputed_lmdb_path).resolve() if precomputed_lmdb_path else None
+    if precomputed_lmdb_p is None:
+        p_cand1 = ev_path.parent / "precomputed_graphs.lmdb"
+        p_cand2 = ev_path / "precomputed_graphs.lmdb"
+        if p_cand1.exists():
+            precomputed_lmdb_p = p_cand1
+        elif p_cand2.exists():
+            precomputed_lmdb_p = p_cand2
 
     con = duckdb.connect()
     base_split = "val" if split.startswith("val") else split
@@ -81,6 +102,8 @@ def load_evidence_manifest_dataset(
 
     filtered_records = []
     missing_evidence = []
+    has_lmdb = bool(lmdb_p is not None and lmdb_p.exists())
+
     for r in rows:
         rec_uid = str(r[0])
         lg_id = str(r[3])
@@ -90,7 +113,7 @@ def load_evidence_manifest_dataset(
                 continue
 
         evidence_file = ev_path / f"{rec_uid}.evidence.json"
-        if evidence_file.exists():
+        if has_lmdb or evidence_file.exists():
             filtered_records.append(
                 {
                     "record_uid": rec_uid,
@@ -123,6 +146,9 @@ def load_evidence_manifest_dataset(
         evidence_files,
         labels=labels,
         budget=budget or BudgetConfig(max_csa_per_spectrum=20, max_chain_candidates_per_csa=5),
+        lmdb_path=lmdb_p,
+        precomputed_lmdb_path=precomputed_lmdb_p,
+        in_memory=in_memory,
     )
     return dataset, [r["record_uid"] for r in filtered_records]
 
@@ -260,6 +286,10 @@ def train_rerank_model(
     no_wandb: bool = False,
     override_seed: Optional[int] = None,
     override_batch_size: Optional[int] = None,
+    override_lmdb_path: Optional[str] = None,
+    override_resume: Optional[str | bool] = None,
+    override_precomputed_lmdb_path: Optional[str] = None,
+    override_in_memory: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """Executes full Phase 5 training session for one model configuration."""
     with open(config_path, "r", encoding="utf-8") as f:
@@ -298,6 +328,9 @@ def train_rerank_model(
     # Datasets
     manifest_p = Path(cfg["data"]["manifest_parquet"])
     evidence_dir = Path(cfg["data"]["evidence_dir"])
+    lmdb_p = override_lmdb_path or cfg["data"].get("lmdb_path")
+    precomputed_lmdb_p = override_precomputed_lmdb_path or cfg["data"].get("precomputed_lmdb_path")
+    in_memory = cfg["training"].get("in_memory", False) if override_in_memory is None else override_in_memory
     batch_size = override_batch_size or int(cfg["training"].get("batch_size", 192))
     num_workers = int(cfg["training"].get("num_workers", 8))
     budget_cfg = rerank_cfg.budget
@@ -306,10 +339,10 @@ def train_rerank_model(
     max_val_samples = 50 if smoke_test else cfg["training"].get("max_val_samples")
 
     train_ds, train_uids = load_evidence_manifest_dataset(
-        manifest_p, evidence_dir, split="train", seed=seed, max_samples=max_train_samples, budget=budget_cfg
+        manifest_p, evidence_dir, split="train", seed=seed, max_samples=max_train_samples, budget=budget_cfg, lmdb_path=lmdb_p, precomputed_lmdb_path=precomputed_lmdb_p, in_memory=in_memory
     )
     val_ds, val_uids = load_evidence_manifest_dataset(
-        manifest_p, evidence_dir, split="val_model_selection", seed=seed, split_seed=int(cfg.get("split_seed", 42)), max_samples=max_val_samples, budget=budget_cfg
+        manifest_p, evidence_dir, split="val_model_selection", seed=seed, split_seed=int(cfg.get("split_seed", 42)), max_samples=max_val_samples, budget=budget_cfg, lmdb_path=lmdb_p, precomputed_lmdb_path=precomputed_lmdb_p, in_memory=in_memory
     )
 
     print(f"[{experiment_id}] Loaded Train: {len(train_ds)} samples, Val: {len(val_ds)} samples.")
@@ -324,6 +357,8 @@ def train_rerank_model(
         shuffle=True,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
+        persistent_workers=(num_workers > 0),
+        prefetch_factor=2 if num_workers > 0 else None,
         collate_fn=lambda items: collate_evidence_batch(items, budget=budget_cfg),
     )
     val_loader = DataLoader(
@@ -332,6 +367,8 @@ def train_rerank_model(
         shuffle=False,
         num_workers=num_workers,
         pin_memory=torch.cuda.is_available(),
+        persistent_workers=(num_workers > 0),
+        prefetch_factor=2 if num_workers > 0 else None,
         collate_fn=lambda items: collate_evidence_batch(items, budget=budget_cfg),
     )
 
@@ -348,16 +385,61 @@ def train_rerank_model(
     use_wandb = (not no_wandb) and (not smoke_test)
     if use_wandb:
         wb_cfg = cfg.get("wandb", {})
-        wandb.init(
-            project=wb_cfg.get("project", "lipidexplorer"),
-            name=f"{experiment_id}_seed{seed}",
-            config=cfg,
-            dir=str(Path(".").resolve()),
-        )
-        print(f"[{experiment_id}] Initialized WandB run '{experiment_id}_seed{seed}'")
+        wb_project = wb_cfg.get("project", "lipidexplorer")
+        wb_name = f"{experiment_id}_seed{seed}"
+        wb_dir = str(Path(".").resolve())
+        for attempt in range(1, 4):
+            try:
+                wandb.init(
+                    project=wb_project,
+                    name=wb_name,
+                    config=cfg,
+                    dir=wb_dir,
+                    settings=wandb.Settings(init_timeout=120),
+                )
+                print(f"[{experiment_id}] Initialized WandB run '{wb_name}' (attempt {attempt})")
+                break
+            except Exception as e:
+                print(f"[{experiment_id}] Warning: WandB init attempt {attempt}/3 failed: {e}")
+                if attempt == 3:
+                    print(f"[{experiment_id}] Falling back to offline mode for WandB...")
+                    try:
+                        wandb.init(
+                            project=wb_project,
+                            name=wb_name,
+                            config=cfg,
+                            dir=wb_dir,
+                            mode="offline",
+                        )
+                        print(f"[{experiment_id}] Initialized WandB in offline mode.")
+                    except Exception as e_off:
+                        print(f"[{experiment_id}] Warning: Could not init offline WandB: {e_off}. Disabling WandB.")
+                        use_wandb = False
+                else:
+                    time.sleep(5)
 
-    # Optimizer initialization
-    current_freeze = (experiment_id in ("v2_native_theory", "v2_native_theory_exp"))
+    start_epoch = 0
+    best_val_mrr = -1.0
+    patience_counter = 0
+
+    # Resume from checkpoint if exists
+    resume_path = None
+    if override_resume is not False:
+        if isinstance(override_resume, (str, Path)):
+            resume_path = Path(override_resume).resolve()
+        elif not smoke_test and (output_dir / "last.pt").exists():
+            resume_path = output_dir / "last.pt"
+
+    if resume_path and resume_path.exists():
+        ckpt = torch.load(str(resume_path), map_location="cpu", weights_only=False)
+        if isinstance(ckpt, dict) and "model_state" in ckpt:
+            model.load_state_dict(ckpt["model_state"], strict=False)
+            start_epoch = int(ckpt.get("epoch", 0))
+            best_val_mrr = float(ckpt.get("best_val_mrr", -1.0))
+            print(f"[{experiment_id}] Resumed model weights from {resume_path} (epoch {start_epoch}, best_val_mrr {best_val_mrr:.4f})")
+
+    # Optimizer initialization with freeze policy
+    current_freeze = (experiment_id in ("v2_native_theory", "v2_native_theory_exp")) and (start_epoch < 2)
     optimizer = build_optimizer_and_groups(
         model=model,
         experiment_id=experiment_id,
@@ -365,12 +447,11 @@ def train_rerank_model(
         encoder_lr=encoder_lr,
         freeze_encoder=current_freeze,
     )
+    if start_epoch >= 2 and (experiment_id in ("v2_native_theory", "v2_native_theory_exp")):
+        print(f"[{experiment_id}] Resumed in unfrozen encoder regime: encoder_lr={encoder_lr}, base_lr={base_lr}")
 
-    best_val_mrr = -1.0
-    patience_counter = 0
-
-    print(f"[{experiment_id}] Starting training ({epochs} epochs)...")
-    for epoch in range(epochs):
+    print(f"[{experiment_id}] Starting training (epoch {start_epoch+1}/{epochs})...")
+    for epoch in range(start_epoch, epochs):
         t0 = time.time()
 
         # Dynamic freeze policy for A2 / A3: freeze encoder for first 2 epochs
@@ -514,7 +595,15 @@ def main():
     parser.add_argument("--no-wandb", action="store_true", help="Disable WandB sync")
     parser.add_argument("--seed", type=int, default=None, help="Override random seed")
     parser.add_argument("--batch-size", type=int, default=None, help="Override training batch size")
+    parser.add_argument("--lmdb-path", type=str, default=None, help="Explicit path to LMDB cache directory")
+    parser.add_argument("--precomputed-lmdb", type=str, default=None, help="Explicit path to precomputed graphs LMDB")
+    parser.add_argument("--in-memory", action="store_true", default=None, help="Preload precomputed dataset into RAM")
+    parser.add_argument("--no-in-memory", action="store_true", help="Disable RAM preloading")
+    parser.add_argument("--resume", type=str, default=None, help="Explicit path to checkpoint to resume from")
+    parser.add_argument("--no-resume", action="store_true", help="Do not auto-resume from existing last.pt")
     args = parser.parse_args()
+
+    in_mem_override = False if args.no_in_memory else (True if args.in_memory else None)
 
     train_rerank_model(
         config_path=args.config,
@@ -523,6 +612,10 @@ def main():
         no_wandb=args.no_wandb,
         override_seed=args.seed,
         override_batch_size=args.batch_size,
+        override_lmdb_path=args.lmdb_path,
+        override_resume=False if args.no_resume else args.resume,
+        override_precomputed_lmdb_path=args.precomputed_lmdb,
+        override_in_memory=in_mem_override,
     )
 
 

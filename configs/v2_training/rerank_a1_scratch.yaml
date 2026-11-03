@@ -1,0 +1,26 @@
+# Configuration for A1: v2_native_scratch (Randomly initialized Native spectrum encoder)
+# Strictly follows TRAINING_PLAN_MS2_CE_RT_20260923.md Section 9
+phase: 5
+experiment_id: "v2_native_scratch"
+seed: 42
+baseline_scale: 1.0
+
+wandb:
+  project: "lipidexplorer"
+  name: "v2_native_scratch_s42"
+
+data:
+  manifest_parquet: "/data1/xiahy/software/graph/data_cleaned_v2/manifests/rerank_candidates.parquet"
+  evidence_dir: "/data1/xiahy/software/graph/artifacts/v2_training/evidence"
+  output_dir: "/data1/xiahy/software/graph/artifacts/v2_training/rerank_a1_scratch"
+
+training:
+  epochs: 20
+  batch_size: 256
+  num_workers: 8
+  patience: 5
+  lr: 1.0e-4
+  encoder_lr: 1.0e-4
+  weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+
