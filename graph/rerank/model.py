@@ -1,6 +1,7 @@
 """Full Candidate Relation Reranker Model assembling Spectrum, GNN, Pooling, and Late Fusion."""
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass
 from typing import Any, Sequence
 
@@ -23,6 +24,9 @@ from .pool_and_fuse import (
 from .relation_gnn import RelationGNN
 from .spectrum_encoder import NativeSpectrumEncoder, SpectrumEncoderOutput
 from .mass_encoding import MassFourierEncoder
+
+# One-shot guard so the shadowed-baseline warning is emitted once per process.
+_WARNED_SHADOWED_CSA_BASELINE = [False]
 
 
 @dataclass
@@ -383,10 +387,26 @@ class CandidateRelationReranker(nn.Module):
         # ------------------------------------------------------------------
         # 5. Candidate-Level Residual Fusion (P0-1 Fix: Eliminate Frankenstein CSA)
         # ------------------------------------------------------------------
+        # Baseline precedence (first match wins):
+        #   1. cand_baseline_scores           [G]        explicit override
+        #   2. graph_batch.baseline_final_scores [G]     per-candidate rule score
+        #   3. csa_baseline_scores            [num_csas] per-CSA rule score
+        # (2) is populated by every current collate, so (3) is only a fallback.
+        # Warn loudly when (3) is supplied but shadowed -- an ablation that
+        # perturbs it would otherwise silently measure nothing.
         if cand_baseline_scores is not None:
             b_C = cand_baseline_scores
         elif hasattr(graph_batch, "baseline_final_scores") and graph_batch.baseline_final_scores is not None:
             b_C = graph_batch.baseline_final_scores
+            if csa_baseline_scores is not None and not _WARNED_SHADOWED_CSA_BASELINE[0]:
+                warnings.warn(
+                    "csa_baseline_scores was supplied but is ignored: "
+                    "graph_batch.baseline_final_scores takes precedence. "
+                    "Perturbing csa_baseline_scores will NOT change the output; "
+                    "modify graph_batch.baseline_final_scores instead.",
+                    RuntimeWarning, stacklevel=2,
+                )
+                _WARNED_SHADOWED_CSA_BASELINE[0] = True
         else:
             b_C = csa_baseline_scores[graph_batch.graph_to_csa]
         # Preserve strict rule-score ordering even for differences below float32

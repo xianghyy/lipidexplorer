@@ -90,6 +90,10 @@ class ListwiseRankingLoss(nn.Module):
         device = s_H.device
         if any(i < 0 or i >= s_H.shape[0] for i in target_indices):
             raise ValueError('Ranking target index outside candidate pool')
+        # Acceptable targets form a SET. Duplicated indices would make
+        # logsumexp(logits[targets]) over-count the target mass and can exceed
+        # logsumexp(all), producing a negative loss.
+        target_indices = sorted(set(int(i) for i in target_indices))
         if not target_indices or s_H.shape[0] < 2 or len(set(target_indices)) == s_H.shape[0]:
             zero = torch.tensor(0.0, device=device, requires_grad=True)
             return RankingLossOutput(

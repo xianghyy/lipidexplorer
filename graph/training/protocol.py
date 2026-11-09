@@ -58,6 +58,8 @@ class ProtocolManager:
         self,
         project_root: Optional[Path | str] = None,
         data_cleaned_dir: Optional[Path | str] = None,
+        acknowledge_library_drift: bool = False,
+        library_drift_reason: Optional[str] = None,
     ) -> None:
         self.project_root = Path(project_root or "/data1/xiahy/software").resolve()
         self.data_cleaned_dir = Path(
@@ -66,14 +68,42 @@ class ProtocolManager:
         self.library_xml_path = self.project_root / "libraryadd.xml"
         self.master_parquet_path = self.data_cleaned_dir / "manifests/master.parquet"
 
+        # Opt-in acknowledgement of libraryadd.xml provenance drift.
+        # FROZEN_LIBRARYADD_SHA256 stays untouched; an acknowledged drift is
+        # recorded (both hashes + reason) in every run manifest instead.
+        self.acknowledge_library_drift = bool(acknowledge_library_drift)
+        self.library_drift_reason = library_drift_reason
+
         self._con = duckdb.connect()
 
     def verify_frozen_assets(self) -> Dict[str, Any]:
         """Verify SHA256 of libraryadd.xml and frozen config."""
         lib_sha256 = sha256_file(self.library_xml_path)
+        library_drift: Optional[Dict[str, Any]] = None
         if lib_sha256 != FROZEN_LIBRARYADD_SHA256:
-            raise ValueError(
-                f"libraryadd.xml SHA256 mismatch! Expected {FROZEN_LIBRARYADD_SHA256}, got {lib_sha256}"
+            if not self.acknowledge_library_drift:
+                raise ValueError(
+                    f"libraryadd.xml SHA256 mismatch! Expected {FROZEN_LIBRARYADD_SHA256}, got {lib_sha256}. "
+                    "If this drift is intentional and does not affect the training corpus, re-run with "
+                    "data.library_drift.acknowledge=true and a non-empty data.library_drift.reason so that "
+                    "both hashes are recorded in the run manifest."
+                )
+            if not (self.library_drift_reason or "").strip():
+                raise ValueError(
+                    "libraryadd.xml drift acknowledged but no reason given: set data.library_drift.reason "
+                    "to a non-empty explanation; it is written into the run manifest."
+                )
+            library_drift = {
+                "acknowledged": True,
+                "reason": self.library_drift_reason,
+                "expected_sha256": FROZEN_LIBRARYADD_SHA256,
+                "observed_sha256": lib_sha256,
+            }
+            print(
+                "[!] WARNING: libraryadd.xml SHA256 drift acknowledged.\n"
+                f"    frozen  : {FROZEN_LIBRARYADD_SHA256}\n"
+                f"    observed: {lib_sha256}\n"
+                f"    reason  : {self.library_drift_reason}"
             )
 
         config_path = self.data_cleaned_dir / "config/frozen_config.json"
@@ -88,8 +118,10 @@ class ProtocolManager:
 
         return {
             "libraryadd_sha256": lib_sha256,
+            "libraryadd_sha256_frozen": FROZEN_LIBRARYADD_SHA256,
+            "library_drift": library_drift,
             "v2_version": cfg.get("version"),
-            "status": "PASS",
+            "status": "PASS" if library_drift is None else "PASS_WITH_ACKNOWLEDGED_LIBRARY_DRIFT",
         }
 
     def recalculate_counts(self) -> Dict[str, int]:

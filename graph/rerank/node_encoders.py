@@ -163,22 +163,22 @@ class EdgeEncoders(nn.Module):
         p_emb = self.parent_encoder(raw_parent) if raw_parent.numel() > 0 else torch.zeros((0, self.edge_dim), device=edge_type.device)
         c_emb = self.chain_encoder(raw_chain) if raw_chain.numel() > 0 else torch.zeros((0, self.edge_dim), device=edge_type.device)
 
-        target_dtype = m_emb.dtype if m_emb.numel() > 0 else (p_emb.dtype if p_emb.numel() > 0 else torch.float32)
+        target_dtype = m_emb.dtype if m_emb.numel() > 0 else (p_emb.dtype if p_emb.numel() > 0 else (c_emb.dtype if c_emb.numel() > 0 else torch.float32))
         out_emb = torch.empty((E, self.edge_dim), dtype=target_dtype, device=edge_type.device)
 
         # MATCH (0) and REV_MATCH (1)
         match_mask = (edge_type == 0) | (edge_type == 1)
-        if match_mask.any():
-            out_emb[match_mask] = m_emb[edge_attr_idx[match_mask]]
+        if match_mask.any() and m_emb.numel() > 0:
+            out_emb[match_mask] = m_emb[edge_attr_idx[match_mask]].to(target_dtype)
 
         # RULE_PARENT (2) and REV_RULE_PARENT (3)
         parent_mask = (edge_type == 2) | (edge_type == 3)
-        if parent_mask.any():
-            out_emb[parent_mask] = p_emb[edge_attr_idx[parent_mask]]
+        if parent_mask.any() and p_emb.numel() > 0:
+            out_emb[parent_mask] = p_emb[edge_attr_idx[parent_mask]].to(target_dtype)
 
         # USES_CHAIN (4) and REV_USES_CHAIN (5)
         chain_mask = (edge_type == 4) | (edge_type == 5)
-        if chain_mask.any():
-            out_emb[chain_mask] = c_emb[edge_attr_idx[chain_mask]]
+        if chain_mask.any() and c_emb.numel() > 0:
+            out_emb[chain_mask] = c_emb[edge_attr_idx[chain_mask]].to(target_dtype)
 
         return out_emb

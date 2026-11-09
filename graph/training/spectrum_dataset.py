@@ -96,6 +96,17 @@ def collate_spectrum_batch(
     }
 
 
+def _allowlist_split_for(split: str) -> str:
+    """Map a dataset split name onto the allowlist's ``split`` column."""
+    if split == "train":
+        return "train"
+    if split.startswith("val"):
+        return "val"
+    if split == "test":
+        return "test"
+    raise ValueError(f"unsupported split for allowlist: {split!r}")
+
+
 class TheorySpectrumDataset(IterableDataset):
     """Streaming dataset over 415,967 unique theoretical MS/MS spectra."""
 
@@ -106,6 +117,8 @@ class TheorySpectrumDataset(IterableDataset):
         seed: int = 42,
         rank: int = 0,
         world_size: int = 1,
+        allowlist_path: Optional[Union[Path, str]] = None,
+        allowlist_splits: Sequence[str] = ("train",),
     ) -> None:
         super().__init__()
         self.split = split
@@ -126,10 +139,24 @@ class TheorySpectrumDataset(IterableDataset):
             pm = ProtocolManager(data_cleaned_dir=self.data_cleaned_dir)
             self._val_group_map = pm.get_val_subsplit_mapping(seed=seed)
 
+        # Optional spectrum-key allowlist (ablation arm). Applied only to the
+        # splits listed in ``allowlist_splits`` so that arms can keep an
+        # identical evaluation set and remain numerically comparable.
+        self._allowlist: Optional[frozenset[str]] = None
+        if allowlist_path is not None and split in set(allowlist_splits):
+            table = pq.read_table(Path(allowlist_path), columns=["spectrum_key", "split"])
+            keys = table.column("spectrum_key").to_pylist()
+            keys_split = table.column("split").to_pylist()
+            self._allowlist = frozenset(
+                k for k, s in zip(keys, keys_split) if s == _allowlist_split_for(split)
+            )
+
     def _should_include(
-        self, origin: str, rec_split: str, eligible: bool, group_id: str
+        self, origin: str, rec_split: str, eligible: bool, group_id: str, key: str = ""
     ) -> bool:
         if origin != "theoretical" or not eligible:
+            return False
+        if self._allowlist is not None and key not in self._allowlist:
             return False
         if self.split == "train":
             return rec_split == "train"
@@ -189,6 +216,7 @@ class TheorySpectrumDataset(IterableDataset):
                         d["split"][i],
                         d["spectrum_pretrain_eligible"][i],
                         d["leakage_group_id"][i],
+                        d["spectrum_key"][i],
                     ):
                         continue
 

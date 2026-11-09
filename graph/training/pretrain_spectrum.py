@@ -443,7 +443,12 @@ def main():
         torch.cuda.manual_seed_all(seed)
 
     # Initialize ProtocolManager and verify
-    pm = ProtocolManager(data_cleaned_dir=cfg["data"]["data_cleaned_dir"])
+    drift_cfg = (cfg.get("data") or {}).get("library_drift") or {}
+    pm = ProtocolManager(
+        data_cleaned_dir=cfg["data"]["data_cleaned_dir"],
+        acknowledge_library_drift=bool(drift_cfg.get("acknowledge", False)),
+        library_drift_reason=drift_cfg.get("reason"),
+    )
     pm.verify_frozen_assets()
     counts = pm.recalculate_counts()
     print("Asset verification passed. Master counts verified:", counts)
@@ -492,17 +497,25 @@ def main():
     batch_size = args.batch_size or train_cfg.get("batch_size", 128)
     num_workers = 0 if args.smoke_test else (args.num_workers if args.num_workers is not None else train_cfg.get("num_workers", 4))
 
+    # Optional spectrum-key allowlist (ablation arm); None -> use all admitted spectra
+    allowlist_path = data_cfg.get("allowlist_path") or None
+    allowlist_splits = tuple(data_cfg.get("allowlist_splits", ["train"]))
+
     if phase == 1:
         train_dataset = TheorySpectrumDataset(
             split="train",
             data_cleaned_dir=data_cfg["data_cleaned_dir"],
             seed=seed,
+            allowlist_path=allowlist_path,
+            allowlist_splits=allowlist_splits,
         )
         val_loader_exp = None
         val_dataset_theory = TheorySpectrumDataset(
             split="val_model_selection",
             data_cleaned_dir=data_cfg["data_cleaned_dir"],
             seed=seed,
+            allowlist_path=allowlist_path,
+            allowlist_splits=allowlist_splits,
         )
         val_loader_theory = DataLoader(
             val_dataset_theory,
@@ -511,6 +524,17 @@ def main():
             num_workers=0,
         )
         total_train_samples = counts["theoretical_train_spectra"]
+        if allowlist_path and "train" in allowlist_splits:
+            import pyarrow.parquet as _pq
+
+            _t = _pq.read_table(allowlist_path, columns=["split"])
+            total_train_samples = int(
+                sum(1 for s in _t.column("split").to_pylist() if s == "train")
+            )
+            print(
+                f"[*] allowlist active: {allowlist_path} -> {total_train_samples} train spectra "
+                f"(from {counts['theoretical_train_spectra']})"
+            )
     elif phase == 2:
         exp_view = data_cfg.get("exp_view", "broad")
         exp_train = ExperimentalSpectrumDataset(

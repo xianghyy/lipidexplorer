@@ -13580,9 +13580,9 @@
       <productIon productKey="R2+H" category="C01" level="2" charge="1">O${R2} + $AI</productIon>
       <productIon productKey="C21H35" category="C2" level="2" charge="1">$FM{C21 H35}</productIon>
       <productIon productKey="R2-H" category="C01" level="2" charge="-1">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="R1-CO" category="C1" level="2" charge="1" ionFilter="+H;+NH4;+Na">${R1}</productIon>
-      <productIon productKey="[FA+H]+" category="C1" level="2" charge="1" ionFilter="+H;+NH4">${R1} + $FM{O1 H1}</productIon>
-      <productIon productKey="R2" category="C1" level="2" charge="1" ionFilter="+H;+NH4;+Na">${R2} + $FM{H-1}</productIon>
+      <productIon productKey="R1-CO" category="C1" level="2" charge="1" ionFilter="+NH4;+Na">${R1}</productIon>
+      <productIon productKey="[FA+H]+" category="C1" level="2" charge="1" ionFilter="+NH4">${R1} + $FM{O1 H1}</productIon>
+      <productIon productKey="R2" category="C1" level="2" charge="1" ionFilter="+NH4;+Na">${R2} + $FM{H-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="CAR" tname="Fatty esters" group="Fatty Acyls" site="0" fa-chain="1" subclassKey="Fatty acyl carnitines" subclassName="Fatty acyl carnitines">
@@ -13769,7 +13769,7 @@
       <productIon productKey="C2H6N" category="C0" level="1" charge="1" ionFilter="+H">$FM{C2 H6 N1}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">OCCN${R1} + $FM{H1}</productIon>
       <productIon productKey="R1-CO" category="C1" level="2" charge="1" ionFilter="+H">${R1} + $FM{H-1}</productIon>
-      <productIon productKey="M-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">OCCN${R1} + $FM{H-1}</productIon>
+      <productIon productKey="M-H_adduct" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">OCCN${R1} + $FM{H-1}</productIon>
       <productIon productKey="M-H" category="C0" level="2" charge="-1" ionFilter="-H">OCCN${R1} + $AI</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-H">O${R1} + $FM{H-1}</productIon>
     </productIonCondition>
@@ -14180,19 +14180,19 @@
       <productIon productKey="R1-OH" category="C1" level="2" charge="1">${R1}O + $FM{H-1 O-1}</productIon>
       <productIon productKey="R2-OH" category="C1" level="2" charge="1">O${R2} + $FM{H-1 O-1}</productIon>
       <productIon productKey="C21H35" category="C2" level="2" charge="1">$FM{C21 H35}</productIon>
-      <productIon productKey="NL[R2]" category="C01" level="2" charge="1" ionFilter="+Na,+NH4,+Li,+K">${R1}OCC(CO)O + $FM{H-2 O-1} + $AI</productIon>
+      <productIon productKey="NL[R2]" category="C01" level="2" charge="1" ionFilter="+Na,+NH4">${R1}OCC(CO)O + $FM{H-2 O-1} + $AI</productIon>
       <productIon productKey="NL[R1]_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH">OCC(CO)O + $FM{H-2 O-1} + $FM{H1} + $FM{H-2 O-1}</productIon>
       <productIon productKey="R1-OH_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH">${R1}O + $FM{H-1 O-1}</productIon>
       <productIon productKey="M-OH_lv3__variant_1" category="C2" level="3" charge="1" parentKey="M-R2OH">${R1}OCC(CO)O + $FM{H-2 O-1} + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[R1]" category="C01" level="2" charge="1" ionFilter="+Na,+NH4,+Li,+K">OCC(CO)O${R2} + $FM{H-2 O-1} + $AI</productIon>
+      <productIon productKey="NL[R1]" category="C01" level="2" charge="1" ionFilter="+Na,+NH4">OCC(CO)O${R2} + $FM{H-2 O-1} + $AI</productIon>
       <productIon productKey="M-OH" category="C0" level="2" charge="1">${R1}OCC(CO)O${R2} + $FM{H-1 O-1}</productIon>
       <productIon productKey="R1-OH+NH4" category="C1" level="2" charge="1" ionFilter="+NH4">${R1}O + $AI - $FM{H1 O1}</productIon>
       <productIon productKey="R2-OH+NH4" category="C1" level="2" charge="1" ionFilter="+NH4">O${R2} + $AI - $FM{H1 O1}</productIon>
-      <productIon productKey="M-R2OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4,+Li,+K">${R1}OCC(CO)O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M-R2OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4">${R1}OCC(CO)O + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[R1-OH]_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH">OCC(CO)O + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[R1OH,H2O]_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH">OCC(CO)O + $FM{H-2 O-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="R1-OH+NH4_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH" ionFilter="+NH4">${R1}O + $FM{H4 N1} - $FM{H1 O1}</productIon>
-      <productIon productKey="M-R1OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4,+Li,+K">OCC(CO)O${R2} + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M-R1OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4">OCC(CO)O${R2} + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[R1-H+(CH3CH2)3NH]_lv3" category="C1" level="3" charge="1" parentKey="M-R2OH" ionFilter="+NH4">OCC(CO)O + $FM{H-2 O-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[NH3]" category="C0" level="2" charge="1" ionFilter="+NH4">${R1}OCC(CO)O${R2} + $AI - $FM{H3 N1}</productIon>
       <productIon productKey="NL[R2]_lv3" category="C1" level="3" charge="1" parentKey="M-R1OH">OCC(CO)O + $FM{H-2 O-1} + $FM{H1} + $FM{H-2 O-1}</productIon>
@@ -14263,7 +14263,7 @@
       <productIon productKey="M-OH_lv3" category="C2" level="3" charge="1" parentKey="M-R2OH">${R1}OCC(CO)O + $FM{H-2 O-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="M-OH" category="C0" level="2" charge="1">${R1}OCC(CO)O${R2} + $FM{H-1 O-1}</productIon>
       <productIon productKey="R2-OH+NH4" category="C1" level="2" charge="1" ionFilter="+NH4">O${R2} + $AI - $FM{H1 O1}</productIon>
-      <productIon productKey="M-R2OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4,+Li,+K">${R1}OCC(CO)O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M-R2OH" category="C01" level="2" charge="1" ionFilter="+H,+Na,+NH4">${R1}OCC(CO)O + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[NH3]" category="C0" level="2" charge="1" ionFilter="+NH4">${R1}OCC(CO)O${R2} + $AI - $FM{H3 N1}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-H">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-H">O${R2} + $FM{H-1}</productIon>
@@ -15283,8 +15283,8 @@
       <productIon productKey="MGMG{R2}-H" category="C01" level="2" charge="-1">OCC(COC1C(C(C(C(O1)CO)O)O)O)O${R2} - $FM{H1}</productIon>
       <productIon productKey="[M-CH3COO-Gal]-" category="C0" level="2" charge="-1" ionFilter="+CH3COO">${R1}OCC(O)CO${R2} - $FM{H1}</productIon>
       <productIon productKey="M-CH3COO-Gal" category="C0" level="2" charge="-1" ionFilter="+CH3COO">${R1}OCC(O)CO${R2} - $FM{H1}</productIon>
-      <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="+CH3COO">${R1}O + $FM{H-1}</productIon>
-      <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+CH3COO">O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="R1-H_acetate" category="C1" level="2" charge="-1" ionFilter="+CH3COO">${R1}O + $FM{H-1}</productIon>
+      <productIon productKey="R2-H_acetate" category="C1" level="2" charge="-1" ionFilter="+CH3COO">O${R2} + $FM{H-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="DGDG" tname="Glycosyldiacylglycerols" group="Glycerolipids" site="0" fa-chain="2" subclassKey="Digalactosyldiacylglycerol" subclassName="Digalactosyldiacylglycerols_DGDG">
@@ -15434,7 +15434,7 @@
     <productIonCondition>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LSL(R1)-H2O-H" category="C1" level="2" charge="-1">${R1}OCC(COC1C(C(C(C(O1)CO)O)OS(=O)(=O)O)O)O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="M-H" level="2" charge="-1">${R1}OCC(COC1C(C(C(C(O1)CO)O)OS(=O)(=O)O)O)O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="M-H" level="2" charge="-1" category="C0">${R1}OCC(COC1C(C(C(C(O1)CO)O)OS(=O)(=O)O)O)O${R2} + $FM{H-1}</productIon>
       <productIon productKey="C9H15O9S" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H15 O9 S1}</productIon>
       <productIon productKey="C9H15O10S" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H15 O10 S1}</productIon>
       <productIon productKey="HSO4-" category="C0" level="1" charge="-1" ionFilter="-H">$FM{H1 O4 S1}</productIon>
@@ -15913,27 +15913,27 @@
     </substituentCondition>
     <adductIonCondition>+H;+H-H2O;-H;+HCOO;+CH3COO</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1">C([NH3])=CO</productIon>
-      <productIon productKey="SPH(R1)+H-H2O-CH2O" category="C01" charge="1">${R1}C(C(CO)N)O + $FM{H1} - $FM{C1 H4 O2}</productIon>
-      <productIon productKey="SPH(R1)+H-2H2O" category="C01" charge="1">${R1}C(C(CO)N)O + $FM{H1} - $FM{H4 O2}</productIon>
-      <productIon productKey="SPH(R1)+H-H2O" category="C01" charge="1">${R1}C(C(CO)N)O + $FM{H1} - $FM{H2 O1}</productIon>
-      <productIon productKey="SPH(R1)+H" category="C01" charge="1">${R1}C(C(CO)N)O + $FM{H1}</productIon>
-      <productIon productKey="FA2-OH" category="C1" charge="-1">${R2}[O-] + $FM{O-1}</productIon>
-      <productIon productKey="FA2-H" category="C1" charge="-1">${R2}[O-]</productIon>
-      <productIon productKey="FAmide(FA2)-CH2-H" category="C01" charge="-1">N${R2} + $FM{H-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="FAmide(FA2)-H" category="C01" charge="-1">N${R2} + $FM{H-1}</productIon>
-      <productIon productKey="LCB(FA2)-H" category="C01" charge="-1">C(CO)N${R2} + $FM{C-2 H-5}</productIon>
-      <productIon productKey="LCB(FA2)-H-H2-H2CO" category="C01" charge="-1">C(CO)N${R2} + $FM{C-2 H-5} + $FM{C-1 H-4 O-1}</productIon>
-      <productIon productKey="Frag[dFA1]-H" category="C1" charge="-1">${R1}CCO + $FM{H-3}</productIon>
-      <productIon productKey="NL[dFA1,H2O]" category="C1" charge="-1">C(CO)N${R2} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="NL[dFA1,H2]" category="C1" charge="-1">C(CO)N${R2} + $FM{H-3}</productIon>
-      <productIon productKey="NL[dFA1]" category="C1" charge="-1">C(CO)N${R2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[H2O,FAmide(FA2)]" category="C1" charge="-1">${R1}CC(C(CO))O + $FM{H-3} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="M-H3O" category="C1" charge="-1">${R1}CC(C(CO)N${R2})O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+HCOO;+CH3COO">O${R3} + $FM{H-1}</productIon>
-      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+H-H2O">${R3}O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N${R2})O + $FM{H1}</productIon>
-      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+HCOO;+CH3COO">${R1}C(C(CO${R3})N${R2})O + $FM{H-1}</productIon>
+      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" level="2">C([NH3])=CO</productIon>
+      <productIon productKey="SPH(R1)+H-H2O-CH2O" category="C01" charge="1" level="3" parentKey="SPH(R1)+H">${R1}C(C(CO)N)O + $FM{H1} - $FM{C1 H4 O2}</productIon>
+      <productIon productKey="SPH(R1)+H-2H2O" category="C01" charge="1" level="3" parentKey="SPH(R1)+H">${R1}C(C(CO)N)O + $FM{H1} - $FM{H4 O2}</productIon>
+      <productIon productKey="SPH(R1)+H-H2O" category="C01" charge="1" level="3" parentKey="SPH(R1)+H">${R1}C(C(CO)N)O + $FM{H1} - $FM{H2 O1}</productIon>
+      <productIon productKey="SPH(R1)+H" category="C01" charge="1" level="2">${R1}C(C(CO)N)O + $FM{H1}</productIon>
+      <productIon productKey="FA2-OH" category="C1" charge="-1" level="2">${R2}[O-] + $FM{O-1}</productIon>
+      <productIon productKey="FA2-H" category="C1" charge="-1" level="2">${R2}[O-]</productIon>
+      <productIon productKey="FAmide(FA2)-CH2-H" category="C01" charge="-1" level="2">N${R2} + $FM{H-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="FAmide(FA2)-H" category="C01" charge="-1" level="2">N${R2} + $FM{H-1}</productIon>
+      <productIon productKey="LCB(FA2)-H" category="C01" charge="-1" level="2">C(CO)N${R2} + $FM{C-2 H-5}</productIon>
+      <productIon productKey="LCB(FA2)-H-H2-H2CO" category="C01" charge="-1" level="3" parentKey="LCB(FA2)-H">C(CO)N${R2} + $FM{C-2 H-5} + $FM{C-1 H-4 O-1}</productIon>
+      <productIon productKey="Frag[dFA1]-H" category="C1" charge="-1" level="2">${R1}CCO + $FM{H-3}</productIon>
+      <productIon productKey="NL[dFA1,H2O]" category="C1" charge="-1" level="2">C(CO)N${R2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="NL[dFA1,H2]" category="C1" charge="-1" level="2">C(CO)N${R2} + $FM{H-3}</productIon>
+      <productIon productKey="NL[dFA1]" category="C1" charge="-1" level="2">C(CO)N${R2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[H2O,FAmide(FA2)]" category="C1" charge="-1" level="2">${R1}CC(C(CO))O + $FM{H-3} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="M-H3O" category="C1" charge="-1" level="2">${R1}CC(C(CO)N${R2})O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+HCOO;+CH3COO" level="2">O${R3} + $FM{H-1}</productIon>
+      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+H-H2O" level="2">${R3}O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N${R2})O + $FM{H1}</productIon>
+      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+HCOO;+CH3COO" level="2">${R1}C(C(CO${R3})N${R2})O + $FM{H-1}</productIon>
     <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="-H;+HCOO;+CH3COO">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="Cer" tname="Ceramides" group="Sphingolipids" site="0" fa-chain="2" subclassKey="acylsphingosines_D7LCB" subclassName="N-acylsphingosines (ceramides)_D7LCB">
@@ -16188,7 +16188,7 @@
         <doubleBond cIndex="44" maxDb="8" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H12N1" category="C2" level="2" charge="1" ionFilter="+H">$FM{C5 H12 N1}</productIon>
       <productIon productKey="C7H11" category="C2" level="2" charge="1">$FM{C7 H11}</productIon>
@@ -16206,14 +16206,14 @@
       <productIon productKey="C2H6O4P1_lv3" category="C2" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C2 H6 O4 P1}</productIon>
       <productIon productKey="(P-Cho)+H_lv3" category="C0" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C5 H14 N1 O4 P1} + $FM{H1}</productIon>
       <productIon productKey="NL[PC]" category="C0" level="2" charge="1">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-4 P-1} + $AI</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-CH3-FA" category="C1" level="2" charge="-1">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="M-CH-H2O" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
-      <productIon productKey="M-CH" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-CH-H2O" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
+      <productIon productKey="M-CH" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO,+Cl">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
-    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon></productIonCondition>
+    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon><productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon><productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SM" tname="Phosphosphingolipids" group="Sphingolipids" site="0" fa-chain="2" subclassKey="sphingomyelin" subclassName="Ceramide phosphocholines (sphingomyelins)">
     <baseStructure type="SMILES">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C)</baseStructure>
@@ -16255,7 +16255,7 @@
         <doubleBond cIndex="44" maxDb="8" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H12N1" category="C2" level="2" charge="1" ionFilter="+H">$FM{C5 H12 N1}</productIon>
       <productIon productKey="C7H11" category="C2" level="2" charge="1">$FM{C7 H11}</productIon>
@@ -16273,14 +16273,14 @@
       <productIon productKey="C2H6O4P1_lv3" category="C2" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C2 H6 O4 P1}</productIon>
       <productIon productKey="(P-Cho)+H_lv3" category="C0" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C5 H14 N1 O4 P1} + $FM{H1}</productIon>
       <productIon productKey="NL[PC]" category="C0" level="2" charge="1">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-4 P-1} + $AI</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-CH3-FA" category="C2" level="2" charge="-1">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
-      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
+      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO,+Cl">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
-    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon></productIonCondition>
+    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon><productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon><productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SM" tname="Phosphosphingolipids" group="Sphingolipids" site="0" fa-chain="2" subclassKey="dihydrosphingomyelins" subclassName="Dihydroceramide phosphocholines (dihydrosphingomyelins)">
     <baseStructure type="SMILES">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C)</baseStructure>
@@ -16320,7 +16320,7 @@
         <doubleBond cIndex="44" maxDb="8" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H12N1" category="C2" level="2" charge="1" ionFilter="+H">$FM{C5 H12 N1}</productIon>
       <productIon productKey="C7H11" category="C2" level="2" charge="1">$FM{C7 H11}</productIon>
@@ -16338,13 +16338,13 @@
       <productIon productKey="C2H6O4P1_lv3" category="C2" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C2 H6 O4 P1}</productIon>
       <productIon productKey="(P-Cho)+H_lv3" category="C0" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C5 H14 N1 O4 P1} + $FM{H1}</productIon>
       <productIon productKey="NL[PC]" category="C0" level="2" charge="1">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-4 P-1} + $AI</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-CH3-FA" category="C2" level="2" charge="-1">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
-      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
-      <productIon productKey="M-CH3" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3" ionFilter="-CH3;+CH3COO">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
-    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon></productIonCondition>
+      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
+      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
+      <productIon productKey="M-CH3" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3" ionFilter="-CH3;+CH3COO,+Cl">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
+    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon><productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon><productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SM" tname="Phosphosphingolipids" group="Sphingolipids" site="0" fa-chain="2" subclassKey="phytosphingomyelins" subclassName="Ceramide phosphocholines (sphingomyelins)_phSM">
     <baseStructure type="SMILES">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C)</baseStructure>
@@ -16403,7 +16403,7 @@
         <doubleBond cIndex="60" maxDb="16" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H12N1" category="C2" level="2" charge="1" ionFilter="+H">$FM{C5 H12 N1}</productIon>
       <productIon productKey="C7H11" category="C2" level="2" charge="1">$FM{C7 H11}</productIon>
@@ -16421,14 +16421,14 @@
       <productIon productKey="C2H6O4P1_lv3" category="C2" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C2 H6 O4 P1}</productIon>
       <productIon productKey="(P-Cho)+H_lv3" category="C0" level="3" charge="1" parentKey="NL[R2]" ionFilter="+H">$FM{C5 H14 N1 O4 P1} + $FM{H1}</productIon>
       <productIon productKey="NL[PC]" category="C0" level="2" charge="1">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-4 P-1} + $AI</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-CH3-FA" category="C2" level="2" charge="-1">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
-      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-CH-H2O" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-14 N-1 O-1}</productIon>
+      <productIon productKey="M-CH" category="C2" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-5 H-12 N-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+HCOO;+CH3COO,+Cl">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1" ionFilter="-CH3;+CH3COO,+Cl">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
-    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon></productIonCondition>
+    <productIon productKey="(P-Cho)+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C5 H14 N1 O4 P1 Na1}</productIon><productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C3 H9 N1}</productIon><productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon><productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $AI</productIon><productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon><productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SM" tname="Phosphosphingolipids" group="Sphingolipids" site="0" fa-chain="2" subclassKey="sphingomyelin_D7LCB" subclassName="sphingomyelin_D9FA">
     <baseStructure type="SMILES">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C)</baseStructure>
@@ -16455,7 +16455,7 @@
         <doubleBond cIndex="24" maxDb="6" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H12N1" category="C2" level="2" charge="1">$FM{C5 H12 N1}</productIon>
       <productIon productKey="C7H11" category="C2" level="2" charge="1">$FM{C7 H11}</productIon>
@@ -16483,7 +16483,7 @@
       <productIon productKey="M-CH3" category="C0" level="2" charge="-1">${R1}C(O)C(N${R2})(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-FA__variant_1" category="C1" level="2" charge="-1">${R1}C(O)C(N)(COP(=O)([O-])OCC[N+](C)(C)C) + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-FA" category="C01" level="3" charge="-1" parentKey="M-CH3">${R1}C(O)C(N)(COP(=O)([O-])OCCN(C)C)</productIon>
-    </productIonCondition>
+    <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon><productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">O${R2} + $FM{H-1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SPHG1" tname="Neutral glycosphingolipids" group="Sphingolipids" site="0" fa-chain="1" subclassKey="Simple Glc series" subclassName="Simple Glc series _SPHG1">
     <baseStructure type="SMILES">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N)O</baseStructure>
@@ -19140,7 +19140,7 @@
         <doubleBond cIndex="24" maxDb="6" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19202,8 +19202,8 @@
       <productIon productKey="NL[PC,+Na]+H" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-14 N-1 O-4 P-1} + $FM{H1}</productIon>
       <productIon productKey="M+Na-N(CH3)3" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-3 H-9 N-1 Na1}</productIon>
       <productIon productKey="GP-H3O" category="C2" level="2" charge="-1">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="R1-H-CO2" category="C1" level="2" charge="-1">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H-CO2" category="C1" level="2" charge="-1">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1">${R1}O + $FM{H-1}</productIon>
@@ -19215,18 +19215,18 @@
       <productIon productKey="LPA(R1)-H" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H3O" category="C2" level="2" charge="-1">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R2)-H" category="C2" level="2" charge="-1">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
-      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="LdMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="LPC(R1)-CH3" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LdMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="LPC(R1)-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R1)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R1)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="LPC(R2)-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LPC(R2)-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R2)-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R2)-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="NL[R2]" category="C1" level="2" charge="-1" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[FA(R2)]+H2O" category="C01" level="2" charge="-1" name="NL[FA(R2)]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
       <productIon productKey="NL[R1]" category="C1" level="2" charge="-1" name="NL[R1] from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="NL[R1]+H2O" category="C1" level="2" charge="-1" name="NL[R1]+H2O from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
@@ -19235,19 +19235,19 @@
       <productIon productKey="R2-H_lv3__variant_1" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R1]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R1]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,+Cl">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R1)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R1)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="R1-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">${R1}O + $FM{H-1}</productIon>
-      <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="R1-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
-      <productIon productKey="R2-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="R1-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}O + $FM{H-1}</productIon>
+      <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="R1-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
+      <productIon productKey="R2-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R1-H_lv3" category="C1" level="3" charge="-1" parentKey="R1-H">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="R2-H">O${R2} + $FM{H-1}</productIon>
     </productIonCondition>
@@ -19273,7 +19273,7 @@
       </substituentTarget>
       <doubleBondCondition />
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19327,32 +19327,32 @@
       <productIon productKey="M+Na-N(CH3)3-R2" category="C01" level="2" charge="1" ionFilter="+Na">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-3 H-9 N-1 Na1}</productIon>
       <productIon productKey="NL[PC,+Na]+H" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-14 N-1 O-4 P-1} + $FM{H1}</productIon>
       <productIon productKey="M+Na-N(CH3)3" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-3 H-9 N-1 Na1}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="R2-H-CO2" category="C1" level="2" charge="-1">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H3O" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="PO3_lv3" category="C2" level="3" charge="-1" parentKey="LPA(R1)-H3O">$FM{O3 P1}</productIon>
       <productIon productKey="LPA(R1)-H" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
-      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R1)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="NL[R2]" category="C01" level="2" charge="-1" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[R2]+H2O" category="C1" level="2" charge="-1" name="NL[R2]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
       <productIon productKey="PA(R1/R2)-H" category="C2" level="2" charge="-1">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
       <productIon productKey="R2-H-CO2_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,+Cl">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="R2-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
     </productIonCondition>
@@ -19378,7 +19378,7 @@
       </substituentTarget>
       <doubleBondCondition />
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19432,32 +19432,32 @@
       <productIon productKey="M+Na-N(CH3)3-R2" category="C01" level="2" charge="1" ionFilter="+Na">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-3 H-9 N-1 Na1}</productIon>
       <productIon productKey="NL[PC,+Na]+H" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-14 N-1 O-4 P-1} + $FM{H1}</productIon>
       <productIon productKey="M+Na-N(CH3)3" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-3 H-9 N-1 Na1}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="R2-H-CO2" category="C1" level="2" charge="-1">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H3O" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="PO3_lv3" category="C2" level="3" charge="-1" parentKey="LPA(R1)-H3O">$FM{O3 P1}</productIon>
       <productIon productKey="LPA(R1)-H" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
-      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R1)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="NL[R2]" category="C01" level="2" charge="-1" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[R2]+H2O" category="C1" level="2" charge="-1" name="NL[R2]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
       <productIon productKey="PA(R1/R2)-H" category="C2" level="2" charge="-1">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
       <productIon productKey="R2-H-CO2_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,+Cl">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="R2-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
     </productIonCondition>
@@ -19507,7 +19507,7 @@
         <doubleBond cIndex="34" maxDb="1" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19543,7 +19543,7 @@
       <productIon productKey="M-OH_lv3" category="C2" level="3" charge="1" parentKey="MG(R2)-OH">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="MG(R1)-OH" category="C01" level="2" charge="1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[R1]_lv3" category="C1" level="3" charge="1" parentKey="MG(R1)-OH">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[R1-H-OH]_lv3" category="C1" level="3" charge="1" parentKey="MG(R1)-OH" ionFilter="+H;+Li;+Cl;+CH3COO;+HCOO">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[R1-H-OH]_lv3" category="C1" level="3" charge="1" parentKey="MG(R1)-OH" ionFilter="+H;+CH3COO;+HCOO,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="R1-OH_lv3" category="C1" level="3" charge="1" parentKey="MG(R1)-OH">${R1}O + $FM{H-1 O-1}</productIon>
       <productIon productKey="LPC(R2)-OH" category="C1" level="2" charge="1">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-1 O-1}</productIon>
       <productIon productKey="C5H12N_lv3" category="C2" level="3" charge="1" parentKey="LPC(R2)-OH">$FM{C5 H12 N1}</productIon>
@@ -19569,8 +19569,8 @@
       <productIon productKey="NL[PC,+Na]+H" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-14 N-1 O-4 P-1} + $FM{H1}</productIon>
       <productIon productKey="M+Na-N(CH3)3" category="C0" level="2" charge="1" ionFilter="+Na">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-3 H-9 N-1 Na1}</productIon>
       <productIon productKey="GP-H3O" category="C2" level="2" charge="-1">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-FA1-FA2+H2O-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H3O" category="C2" level="2" charge="-1">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
@@ -19579,18 +19579,18 @@
       <productIon productKey="LPA(R1)-H3O" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="R1-H_lv3" category="C1" level="3" charge="-1" parentKey="LPA(R1)-H3O">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H" category="C2" level="2" charge="-1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-1}</productIon>
-      <productIon productKey="LPC(R2)-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LPC(R2)-CH3" category="C2" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R2)-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R2)-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="LdMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="LPC(R1)-CH3" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="LPC(R1)-CH3" category="C01" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="LdMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="LPC(R1)-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R1)-H3O_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="LPA(R1)-H_lv3" category="C0" level="3" charge="-1" parentKey="LPC(R1)-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
       <productIon productKey="NL[R1]" category="C01" level="2" charge="-1" name="NL[R1] from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+HCOO">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{H2 O1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO,+Cl">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+HCOO,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
+      <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{H2 O1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[R1]+H2O" category="C1" level="2" charge="-1" name="NL[R1]+H2O from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
       <productIon productKey="NL[R2]" category="C01" level="2" charge="-1" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="NL[FA(R2)]+H2O" category="C01" level="2" charge="-1" name="NL[FA(R2)]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
@@ -19598,15 +19598,15 @@
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="NL[FA(R1]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R1]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+HCOO,+Cl">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3" ionFilter="+CH3COO,+HCOO,-CH3,+Cl">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
+      <productIon productKey="NL[FA(R1)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R1)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="+CH3COO,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R1]" ionFilter="-CH3,+Cl">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PC" tname="Glycerophosphocholines" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="aldehyde" subclassName="aldehyde-Diacylglycerophosphocholines">
@@ -19624,7 +19624,7 @@
         <doubleBond cIndex="24" maxDb="6" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19710,7 +19710,7 @@
       <productIon productKey="NL[R2]" category="C1" level="2" charge="-1" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+HCOO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[FA(R2)]+H2O" category="C01" level="2" charge="-1" name="NL[FA(R2)]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
       <productIon productKey="NL[R1]" category="C1" level="2" charge="-1" name="NL[R1] from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
@@ -19723,13 +19723,13 @@
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="M-CH3" category="C0" level="2" charge="-1">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R1]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R1]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R1)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R1)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="+CH3COO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]" ionFilter="-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="R1-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="R1-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
@@ -19753,7 +19753,7 @@
         <doubleBond cIndex="24" maxDb="6" />
       </doubleBondCondition>
     </substituentCondition>
-    <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C5H7" category="C2" level="2" charge="1">$FM{C5 H7}</productIon>
       <productIon productKey="C5H9" category="C2" level="2" charge="1">$FM{C5 H9}</productIon>
@@ -19839,7 +19839,7 @@
       <productIon productKey="NL[R2]" category="C1" level="2" charge="-1" ionFilter="-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $AI</productIon>
       <productIon productKey="(P-CHO)-CH3-H_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]">$FM{C5 H14 N1 O4 P1} + $FM{C-1 H-3}</productIon>
       <productIon productKey="M-R1-CH3_lv3" category="C2" level="3" charge="-1" parentKey="NL[R2]">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-1 H-2}</productIon>
-      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="+HCOO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+HCOO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="+HCOO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="M-CH3_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-1} + $FM{C-1 H-2}</productIon>
       <productIon productKey="NL[FA(R2)]+H2O" category="C01" level="2" charge="-1" ionFilter="-H">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $AI</productIon>
       <productIon productKey="NL[R1]" category="C1" level="2" charge="-1" ionFilter="-H">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $AI</productIon>
@@ -19852,23 +19852,23 @@
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-11 N-1} + $FM{H-3 O-1}</productIon>
       <productIon productKey="M-CH3" category="C0" level="2" charge="-1">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="dMeGPE-H3O_lv3" category="C2" level="3" charge="-1" parentKey="M-CH3">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-3 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R2]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[FA(R1]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[FA(R1]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R2)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="NL[FA(R1)]_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{H-2 O-1}</productIon>
+      <productIon productKey="NL[FA(R1)]+H2O_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="PA(R1/R2)-H_lv3" category="C0" level="3" charge="-1" parentKey="M-CH3">${R1}OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-2} + $FM{H-1} + $FM{C-4 H-9 N-1}</productIon>
-      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="+CH3COO">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
-      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="-CH3">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,+CH3COO,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="+CH3COO,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
+      <productIon productKey="NL[CHO,-CH3,H2O]_lv3" category="C0" level="3" charge="-1" parentKey="NL[R2]__demethylated" ionFilter="-CH3,+Cl">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{H-3 O-1} + $FM{C-5 H-11 N-1}</productIon>
       <productIon productKey="R1-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="R2-H_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="R1-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H-CO2_M-CH3_lv3" category="C1" level="3" charge="-1" parentKey="M-CH3">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R1-H_lv3" category="C1" level="3" charge="-1" parentKey="R1-H">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="R2-H">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="NL[R2]__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="NL[FA(R2)]+H2O__demethylated" category="C01" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3" name="NL[FA(R2)]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
-      <productIon productKey="NL[R1]__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3" name="NL[R1] from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
-      <productIon productKey="NL[R1]+H2O__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3" name="NL[R1]+H2O from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
+      <productIon productKey="NL[R2]__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3,+Cl" name="NL[R2] from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="NL[FA(R2)]+H2O__demethylated" category="C01" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3,+Cl" name="NL[FA(R2)]+H2O from [M-CH3]-">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
+      <productIon productKey="NL[R1]__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3,+Cl" name="NL[R1] from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{H-2 O-1} + $FM{C-1 H-3}</productIon>
+      <productIon productKey="NL[R1]+H2O__demethylated" category="C1" level="2" charge="-1" ionFilter="+CH3COO;+HCOO;-CH3,+Cl" name="NL[R1]+H2O from [M-CH3]-">OC(CO${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="LPC" tname="Glycerophosphocholines" group="Glycerophospholipids" site="0" fa-chain="1" subclassKey="monoacyl" subclassName="Monoacylglycerophosphocholines">
@@ -20167,7 +20167,7 @@
       <productIon productKey="C18H27" category="C2" level="2" charge="1">$FM{C18 H27}</productIon>
       <productIon productKey="NL[PC,+H,H2O]" category="C0" level="2" charge="1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-2 O-1}</productIon>
       <productIon productKey="NL[R1]_lv3" category="C1" level="3" charge="1" parentKey="NL[PC,+H,H2O]">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-2 O-1} + $FM{H-2 O-1}</productIon>
-      <productIon productKey="NL[R1-H-H2O]_lv3" category="C1" level="3" charge="1" parentKey="NL[PC,+H,H2O]" ionFilter="+H;+Li;+Cl;+CH3COO;+HCOO">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[R1-H-H2O]_lv3" category="C1" level="3" charge="1" parentKey="NL[PC,+H,H2O]" ionFilter="+H;+CH3COO;+HCOO">OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="R1-OH_lv3" category="C1" level="3" charge="1" parentKey="NL[PC,+H,H2O]">${R1}O + $FM{H-1 O-1}</productIon>
       <productIon productKey="M-OH_lv3" category="C2" level="3" charge="1" parentKey="NL[PC,+H,H2O]">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-12 N-1 O-3 P-1} + $FM{H-1 O-1}</productIon>
       <productIon productKey="NL[PC]" category="C0" level="2" charge="1">${R1}OC(CO)COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-5 H-14 N-1 O-4 P-1} + $AI</productIon>
@@ -21805,7 +21805,7 @@
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)(O)OCC(CO)O + $FM{C-3 H-6 O-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon>
       <productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H10 O6 P1}</productIon><productIon productKey="GP-Gro-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H12 O7 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon><productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PG" tname="Glycerophosphoglycerols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkyl-acyl" subclassName="1-alkyl,2-acylglycerophosphoglycerols">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OCC(CO)O</baseStructure>
@@ -21882,7 +21882,7 @@
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OCC(CO)O + $FM{C-3 H-6 O-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon>
       <productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H10 O6 P1}</productIon><productIon productKey="GP-Gro-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H12 O7 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon><productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PG" tname="Glycerophosphoglycerols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkenyl-acyl" subclassName="1Z-alkenylglycerophosphoglycerols">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OCC(CO)O</baseStructure>
@@ -21959,7 +21959,7 @@
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OCC(CO)O + $FM{C-3 H-6 O-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon>
       <productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H10 O6 P1}</productIon><productIon productKey="GP-Gro-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H12 O7 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon><productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PG" tname="Glycerophosphoglycerols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="Dlabeled FA" subclassName="Dlabeled FA">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OCC(CO)O</baseStructure>
@@ -22075,7 +22075,7 @@
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OCC(CO)O + $FM{C-3 H-6 O-2} + $FM{H-3 O-1}</productIon>
       <productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon>
       <productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H10 O6 P1}</productIon><productIon productKey="GP-Gro-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H12 O7 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon><productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="LPG" tname="Glycerophosphoglycerols" group="Glycerophospholipids" site="0" fa-chain="1" subclassKey="monoacyl" subclassName="Monoacylglycerophosphoglycerols">
     <baseStructure type="SMILES">${R1}OC(CO)COP(=O)(O)OCC(CO)O</baseStructure>
@@ -22399,7 +22399,7 @@
       <productIon productKey="R1-H-CO2_lv3" category="C1" name="18:4-26.98" level="3" charge="-1" parentKey="LPA(R1)-H2O-H">${R1}O + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R1-H_lv3" category="C1" name="18:4+17.00" level="3" charge="-1" parentKey="LPA(R1)-H2O-H">${R1}O + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H2O-H" category="C01" name="NL[18:4+18.01]" level="2" charge="-1">OC(CO${R2})COP(=O)(O)O + $FM{H-3 O-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="LPA(R1)-H" category="C01" level="2" charge="-1" ionFilter="-H">${R1}OC(CO)COP(=O)(O)O + $AI</productIon><productIon productKey="LPA(R2)-H" category="C01" level="2" charge="-1" ionFilter="-H">OC(CO${R2})COP(=O)(O)O + $AI</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PA" tname="Glycerophosphates" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkyl-acyl" subclassName="1-alkyl,2-acylglycerophosphates">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)O</baseStructure>
@@ -22437,7 +22437,7 @@
       <productIon productKey="R2-H" category="C1" name="20:4+17.00" level="2" charge="-1">O${R2} + $AI</productIon>
       <productIon productKey="LPA(R1)-H2O-H" category="C01" name="NL[20:4+18.01]" level="2" charge="-1">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
       <productIon productKey="PO3_lv3" category="C2" name="O3 P1" level="3" charge="-1" parentKey="LPA(R1)-H2O-H">$FM{O3 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="LPA(R1)-H" category="C01" level="2" charge="-1" ionFilter="-H">${R1}CC(CO)COP(=O)(O)O + $AI</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PA" tname="Glycerophosphates" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkenyl-acyl" subclassName="1-(1Z-alkenyl),2-acylglycerophosphates">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)O</baseStructure>
@@ -22475,7 +22475,7 @@
       <productIon productKey="R2-H" category="C1" name="20:4+17.00" level="2" charge="-1">O${R2} + $AI</productIon>
       <productIon productKey="LPA(R1)-H2O-H" category="C01" name="NL[20:4+18.01]" level="2" charge="-1">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
       <productIon productKey="PO3_lv3" category="C2" name="O3 P1" level="3" charge="-1" parentKey="LPA(R1)-H2O-H">$FM{O3 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="LPA(R1)-H" category="C01" level="2" charge="-1" ionFilter="-H">${R1}C=C(CO)COP(=O)(O)O + $AI</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PA" tname="Glycerophosphates" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="Dlabeled FA" subclassName="Dlabeled FA">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)O</baseStructure>
@@ -22541,7 +22541,7 @@
       <productIon productKey="PO3_lv3" category="C2" level="3" charge="-1" parentKey="LPA(R2)-H2O-H">$FM{O3 P1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H" category="C01" level="2" charge="-1">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
       <productIon productKey="R1-H_lv3" category="C1" level="3" charge="-1" parentKey="LPA(R1)-H2O-H">${R1}O + $FM{H-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="LPA(R1)-H" category="C01" level="2" charge="-1" ionFilter="-H">${R1}OC(CO)COP(=O)(O)O + $AI</productIon><productIon productKey="LPA(R2)-H" category="C01" level="2" charge="-1" ionFilter="-H">OC(CO${R2})COP(=O)(O)O + $AI</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="LPA" tname="Glycerophosphates" group="Glycerophospholipids" site="0" fa-chain="1" subclassKey="monoacyl" subclassName="Monoacylglycerophosphates">
     <baseStructure type="SMILES">${R1}OC(CO)COP(=O)(O)O</baseStructure>
@@ -22771,7 +22771,7 @@
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="IP-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H8 O7 P1}</productIon><productIon productKey="GP-Inositol-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H14 O9 P1}</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PI" tname="Glycerophosphoinositols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkyl-acyl" subclassName="1-alkyl,2-acylglycerophosphoinositols">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O</baseStructure>
@@ -22846,7 +22846,7 @@
       <productIon productKey="R2-H-CO2_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="IP-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H8 O7 P1}</productIon><productIon productKey="GP-Inositol-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H14 O9 P1}</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PI" tname="Glycerophosphoinositols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="alkenyl-acyl" subclassName="1-(1Z-alkenyl),2-acylglycerophosphoinositols">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O</baseStructure>
@@ -22921,7 +22921,7 @@
       <productIon productKey="R2-H-CO2_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1} - $FM{C1 O2}</productIon>
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="IP-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H8 O7 P1}</productIon><productIon productKey="GP-Inositol-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H14 O9 P1}</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PI" tname="Glycerophosphoinositols" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="Dlabeled FA" subclassName="Dlabeled FA">
     <baseStructure type="SMILES">${R1}OC(CO${R2})COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O</baseStructure>
@@ -23035,7 +23035,7 @@
       <productIon productKey="R2-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">O${R2} + $FM{H-1}</productIon>
       <productIon productKey="LPA(R2)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">OC(CO${R2})COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
       <productIon productKey="LPA(R1)-H2O-H_lv3" category="C1" level="3" charge="-1" parentKey="PA(R1/R2)-H">${R1}OC(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{C-6 H-10 O-5} + $FM{H-3 O-1}</productIon>
-    </productIonCondition>
+    <productIon productKey="IP-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H8 O7 P1}</productIon><productIon productKey="GP-Inositol-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C9 H14 O9 P1}</productIon><productIon productKey="H2PO4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="GP-H-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C3 H6 O5 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="LPI" tname="Glycerophosphoinositols" group="Glycerophospholipids" site="0" fa-chain="1" subclassKey="monoacyl" subclassName="Monoacylglycerophosphoinositols">
     <baseStructure type="SMILES">${R1}OC(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O</baseStructure>
@@ -23361,14 +23361,14 @@
     </substituentCondition>
     <adductIonCondition>+NH4;-H</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="NL[PI]" category="C0" charge="1">${R1}OC(CO)C + $FM{H-2} + $AI</productIon>
-      <productIon productKey="NL[PI,Ion]+H" category="C0" charge="1">${R1}OC(CO)C + $FM{H-1}</productIon>
-      <productIon productKey="GP-H3O" category="C2" charge="-1">OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="FA1-H" category="C1" charge="-1">${R1}[O-]</productIon>
-      <productIon productKey="PH(inositol)-H2O-H" category="C0" charge="-1">P(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
-      <productIon productKey="LPA(FA1)-H3O" category="C1" charge="-1">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="LPA(FA1)-H" category="C1" charge="-1">${R1}OC(CO)COP(=O)(O)[O]</productIon>
-      <productIon productKey="M-FA1-H" category="C1" charge="-1">C(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
+      <productIon productKey="NL[PI]" category="C0" charge="1" level="2">${R1}OC(CO)C + $FM{H-2} + $AI</productIon>
+      <productIon productKey="NL[PI,Ion]+H" category="C0" charge="1" level="2">${R1}OC(CO)C + $FM{H-1}</productIon>
+      <productIon productKey="GP-H3O" category="C2" charge="-1" level="2">OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="FA1-H" category="C1" charge="-1" level="2">${R1}[O-]</productIon>
+      <productIon productKey="PH(inositol)-H2O-H" category="C0" charge="-1" level="2">P(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
+      <productIon productKey="LPA(FA1)-H3O" category="C1" charge="-1" level="2">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="LPA(FA1)-H" category="C1" charge="-1" level="2">${R1}OC(CO)COP(=O)(O)[O]</productIon>
+      <productIon productKey="M-FA1-H" category="C1" charge="-1" level="2">C(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="PIP" tname="Glycerophosphoinositols monophosphates" group="Glycerophospholipids" site="0" fa-chain="2" subclassKey="diacyl" subclassName="Diacylglycerophosphoinositols monophosphates">
@@ -23731,14 +23731,14 @@
     </substituentCondition>
     <adductIonCondition>+NH4;-H</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="NL[PI]" category="C0" charge="1">${R1}OC(CO)C + $FM{H-2} + $AI</productIon>
-      <productIon productKey="NL[PI,Ion]+H" category="C0" charge="1">${R1}OC(CO)C + $FM{H-1}</productIon>
-      <productIon productKey="GP-H3O" category="C2" charge="-1">OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="FA1-H" category="C1" charge="-1">${R1}[O-]</productIon>
-      <productIon productKey="PH(inositol)-H2O-H" category="C0" charge="-1">P(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
-      <productIon productKey="LPA(FA1)-H3O" category="C1" charge="-1">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
-      <productIon productKey="LPA(FA1)-H" category="C1" charge="-1">${R1}OC(CO)COP(=O)(O)[O]</productIon>
-      <productIon productKey="M-FA1-H" category="C1" charge="-1">C(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
+      <productIon productKey="NL[PI]" category="C0" charge="1" level="2">${R1}OC(CO)C + $FM{H-2} + $AI</productIon>
+      <productIon productKey="NL[PI,Ion]+H" category="C0" charge="1" level="2">${R1}OC(CO)C + $FM{H-1}</productIon>
+      <productIon productKey="GP-H3O" category="C2" charge="-1" level="2">OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="FA1-H" category="C1" charge="-1" level="2">${R1}[O-]</productIon>
+      <productIon productKey="PH(inositol)-H2O-H" category="C0" charge="-1" level="2">P(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
+      <productIon productKey="LPA(FA1)-H3O" category="C1" charge="-1" level="2">${R1}OC(CO)COP(=O)(O)O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="LPA(FA1)-H" category="C1" charge="-1" level="2">${R1}OC(CO)COP(=O)(O)[O]</productIon>
+      <productIon productKey="M-FA1-H" category="C1" charge="-1" level="2">C(CO)COP(=O)(O)OC1C(C(C(C(C1O)O)O)O)O + $FM{H-3}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="LPIP2" tname="Glycerophosphoinositols bisphosphates" group="Glycerophospholipids" site="0" fa-chain="1" subclassKey="monoalkyl" subclassName="Monoalkylglycerophosphoinositols bisphosphates">
@@ -24772,7 +24772,7 @@
       <productIon productKey="LPA(R3)-H3O" category="C01" level="2" charge="-1">OC(CO${R3})COP(=O)(O)O - $FM{H3 O1}</productIon>
       <productIon productKey="NL[MG(R3)]" category="C01" level="2" charge="-1">${R1}OCC(O${R2})CO[P](O)(=O)OCC1CO[P](O)(=O)O1 - $FM{H1}</productIon>
       <productIon productKey="NL[DG(R1_R2)]" category="C01" level="2" charge="-1">C1OP(=O)(O)OC1COP(=O)(O)OCC(O${R3})CO - $FM{H1}</productIon>
-      <productIon productKey="DG(R1_R2)-OH" category="2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
+      <productIon productKey="DG(R1_R2)-OH" category="C2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
       <productIon productKey="MG(R3)-OH" category="C1" level="2" charge="1">${R3}OCC(O)CO - $FM{O1 H1}</productIon>
       <productIon productKey="C3H10NaO9P2" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C3 H10 Na1 O9 P2}</productIon>
       <productIon productKey="NL[R1,R2]+Na" category="C1" level="2" charge="1" ionFilter="+Na">OP(=O)(O)OCC(O)COP(=O)(O)OCC(O)CO${R3} + $AI</productIon>
@@ -25471,7 +25471,7 @@
       <productIon productKey="LPA(R3)-H3O" category="C01" level="2" charge="-1">OC(CO${R3})COP(=O)(O)O - $FM{H3 O1}</productIon>
       <productIon productKey="NL[MG(R3)]" category="C01" level="2" charge="-1">${R1}OCC(O${R2})CO[P](O)(=O)OCC1CO[P](O)(=O)O1 - $FM{H1}</productIon>
       <productIon productKey="NL[DG(R1_R2)]" category="C01" level="2" charge="-1">C1OP(=O)(O)OC1COP(=O)(O)OCC(O${R3})CO - $FM{H1}</productIon>
-      <productIon productKey="DG(R1_R2)-OH" category="2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
+      <productIon productKey="DG(R1_R2)-OH" category="C2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
       <productIon productKey="MG(R3)-OH" category="C1" level="2" charge="1">${R3}OCC(O)CO - $FM{O1 H1}</productIon>
       <productIon productKey="C3H10NaO9P2" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C3 H10 Na1 O9 P2}</productIon>
       <productIon productKey="NL[R1,R2]+Na" category="C1" level="2" charge="1" ionFilter="+Na">OP(=O)(O)OCC(O)COP(=O)(O)OCC(O)CO${R3} + $AI</productIon>
@@ -25577,7 +25577,7 @@
       <productIon productKey="LPA(R3)-H3O" category="C01" level="2" charge="-1">OC(CO${R3})COP(=O)(O)O - $FM{H3 O1}</productIon>
       <productIon productKey="NL[MG(R3)]" category="C01" level="2" charge="-1">${R1}OCC(O${R2})CO[P](O)(=O)OCC1CO[P](O)(=O)O1 - $FM{H1}</productIon>
       <productIon productKey="NL[DG(R1_R2)]" category="C01" level="2" charge="-1">C1OP(=O)(O)OC1COP(=O)(O)OCC(O${R3})CO - $FM{H1}</productIon>
-      <productIon productKey="DG(R1_R2)-OH" category="2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
+      <productIon productKey="DG(R1_R2)-OH" category="C2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
       <productIon productKey="MG(R3)-OH" category="C1" level="2" charge="1">${R3}OCC(O)CO - $FM{O1 H1}</productIon>
       <productIon productKey="C3H10NaO9P2" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C3 H10 Na1 O9 P2}</productIon>
       <productIon productKey="NL[R1,R2]+Na" category="C1" level="2" charge="1" ionFilter="+Na">OP(=O)(O)OCC(O)COP(=O)(O)OCC(O)CO${R3} + $AI</productIon>
@@ -26645,7 +26645,7 @@
       <productIon productKey="M+[ion]-H2O" category="C2" level="2" charge="1">${R1}OC(CO)COP(=O)(O)OCC(CO)O${R2} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="LPA[R1]+Na" category="C1" level="2" charge="1" ionFilter="+Na">${R1}OC(CO)COP(=O)(O)O + $FM{Na1}</productIon>
       <productIon productKey="LPA[R2]+Na" category="C1" level="2" charge="1" ionFilter="+Na">C(O${R2})C(O)COP(=O)(O)O + $FM{Na1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon><productIon productKey="GP-Gro-H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H12 O7 P1}</productIon><productIon productKey="GP-Gro-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H10 O6 P1}</productIon><productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon><productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon><productIon productKey="PO3" category="C2" level="2" charge="-1">$FM{O3 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="CoQ" tname="Quinones and hydroquinones" group="Prenol Lipids" site="0" fa-chain="1" subclassKey="Coenzyme Q" subclassName="Coenzyme Q">
     <baseStructure type="SMILES">CC1=C(C(=O)C(=C(C1=O)OC)OC)${R1}</baseStructure>
@@ -28185,7 +28185,7 @@
       <productIon productKey="NL[R2]" category="C1" level="2" charge="-1" ionFilter="-H">${R1}OC(CO)COP(=O)(O)OCC(O)CO + $AI</productIon>
       <productIon productKey="GP-H" category="C2" level="2" charge="-1" ionFilter="-H">$FM{C3 H8 O6 P1}</productIon>
       <productIon productKey="H2PO4" category="C2" level="2" charge="-1" ionFilter="-H">$FM{H2 O4 P1}</productIon>
-    </productIonCondition>
+    <productIon productKey="GP-Gro" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C6 H14 O8 P1}</productIon></productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="MLCL" tname="Glycerophosphoglycerophosphoglycerols" group="Glycerophospholipids" site="0" fa-chain="3" subclassKey="triacyl" subclassName="Monolysocardiolipin">
     <baseStructure type="SMILES">${R1}OCC(O${R2})COP(=O)(O)OCC(O)COP(=O)(O)OCC(O)CO${R3}</baseStructure>
@@ -28196,7 +28196,7 @@
       <substituentTarget siteKey="R3" baseKey="FA1" direction="l" />
       <doubleBondCondition />
     </substituentCondition>
-    <adductIonCondition>-H;-2H;+NH4</adductIonCondition>
+    <adductIonCondition>-H;-2H;+NH4;+H;+Na</adductIonCondition>
     <productIonCondition>
       <productIon productKey="PA(R1/R2)-H" category="C0" level="2" charge="-1" ionFilter="-H;-2H">${R1}OC(CO${R2})COP(=O)(O)O - $FM{H1}</productIon>
       <productIon productKey="LPA(R3)-H" category="C01" level="2" charge="-1">C(O${R3})(CO)COP(=O)(O)O - $FM{H1}</productIon>
@@ -28211,7 +28211,7 @@
       <productIon productKey="LPA(R3)-H3O" category="C01" level="2" charge="-1">OC(CO${R3})COP(=O)(O)O - $FM{H3 O1}</productIon>
       <productIon productKey="NL[MG(R3)]" category="C01" level="2" charge="-1">${R1}OCC(O${R2})CO[P](O)(=O)OCC1CO[P](O)(=O)O1 - $FM{H1}</productIon>
       <productIon productKey="NL[DG(R1_R2)]" category="C01" level="2" charge="-1">C1OP(=O)(O)OC1COP(=O)(O)OCC(O${R3})CO - $FM{H1}</productIon>
-      <productIon productKey="DG(R1_R2)-OH" category="2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
+      <productIon productKey="DG(R1_R2)-OH" category="C2" level="2" charge="1">${R1}OCC(O${R2})CO - $FM{O1 H1}</productIon>
       <productIon productKey="MG(R3)-OH" category="C1" level="2" charge="1">${R3}OCC(O)CO - $FM{O1 H1}</productIon>
       <productIon productKey="C3H10NaO9P2" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C3 H10 Na1 O9 P2}</productIon>
       <productIon productKey="NL[R1,R2]+Na" category="C1" level="2" charge="1" ionFilter="+Na">OP(=O)(O)OCC(O)COP(=O)(O)OCC(O)CO${R3} + $AI</productIon>
@@ -28570,11 +28570,11 @@
     <adductIonCondition>+H;+NH4;-H</adductIonCondition>
     <productIonCondition>
       <productIon productKey="C2 H6 N1 O2" category="C0" level="2" charge="1" ionFilter="+H;+NH4">$FM{C2 H6 N1 O2}</productIon>
-      <productIon productKey="NL[R1]" category="C01" level="2" charge="1" ionFilter="+H;+NH4">${R2}NCC(=O)O + $AI</productIon>
+      <productIon productKey="NL[R1]_pos" category="C01" level="2" charge="1" ionFilter="+H;+NH4">${R2}NCC(=O)O + $AI</productIon>
       <productIon productKey="C2 H4 N1 O2" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C2 H4 N1 O2}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="-H">${R1}O + $AI</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="-H">${R2}O + $AI</productIon>
-      <productIon productKey="NL[R1]" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)O + $AI</productIon>
+      <productIon productKey="NL[R1]_neg" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)O + $AI</productIon>
       <productIon productKey="NL[R1]-CO2" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)O - $FM{C1 O2} + $AI</productIon>
     </productIonCondition>
   </lipidIonCondition>
@@ -28611,8 +28611,8 @@
       <productIon productKey="C3 H8 N1 O3" category="C0" level="2" charge="1" ionFilter="+H;+NH4">$FM{C3 H8 N1 O3}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="-H">${R1}O + $AI</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="-H">${R2}O + $AI</productIon>
-      <productIon productKey="NL[R1COOH]" category="C1" level="2" charge="1" ionFilter="+H;+NH4">O${R2}NCC(=O)NC(CO)C(=O)O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[R1COOH]" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)NC(CO)C(=O)O + $AI</productIon>
+      <productIon productKey="NL[R1COOH]_pos" category="C1" level="2" charge="1" ionFilter="+H;+NH4">O${R2}NCC(=O)NC(CO)C(=O)O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[R1COOH]_neg" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)NC(CO)C(=O)O + $AI</productIon>
       <productIon productKey="NL[R1COOH]-CO2" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NCC(=O)NC(CO)C(=O)O - $FM{C1 O2} + $AI</productIon>
     </productIonCondition>
   </lipidIonCondition>
@@ -28649,8 +28649,8 @@
       <productIon productKey="C4 H8 N1" category="C0" level="2" charge="1" ionFilter="+H;+NH4">$FM{C4 H8 N1}</productIon>
       <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="-H">${R1}O + $AI</productIon>
       <productIon productKey="R2-H" category="C1" level="2" charge="-1" ionFilter="-H">${R2}O + $AI</productIon>
-      <productIon productKey="NL[R1COOH]" category="C1" level="2" charge="1" ionFilter="+H;+NH4">O${R2}NC(CCCN)C(=O)O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[R1COOH]" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NC(CCCN)C(=O)O + $AI</productIon>
+      <productIon productKey="NL[R1COOH]_pos" category="C1" level="2" charge="1" ionFilter="+H;+NH4">O${R2}NC(CCCN)C(=O)O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[R1COOH]_neg" category="C01" level="2" charge="-1" ionFilter="-H">${R2}NC(CCCN)C(=O)O + $AI</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="NATau" tname="N-acyl taurines" group="Fatty Acyls" site="0" fa-chain="1" subclassKey="N-acyl taurines" subclassName="N-acyl taurines">
@@ -30212,14 +30212,14 @@
       <substituentTarget siteKey="R2" baseKey="dFA1" direction="l" />
       <doubleBondCondition />
     </substituentCondition>
-    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3</adductIonCondition>
+    <adductIonCondition>+H;+Na;+HCOO;+CH3COO;-CH3;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="(P-Cho)+H" category="C0" level="2" charge="1" ionFilter="+H;+Na">$FM{C5 H15 N1 O4 P1}</productIon>
       <productIon productKey="C5H14NO" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H14 N1 O1}</productIon>
       <productIon productKey="C5H12N" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H12 N1}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $AI</productIon>
-      <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3">${R1}O + $FM{H-1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $FM{C-1 H-2} + $FM{H-1}</productIon>
+      <productIon productKey="R1-H" category="C1" level="2" charge="-1" ionFilter="+HCOO;+CH3COO;-CH3,+Cl">${R1}O + $FM{H-1}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+Cl">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $FM{C-1 H-2} + $FM{H-1}</productIon>
       <productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $AI</productIon>
       <productIon productKey="NL[C3H9N]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $FM{Na1} - $FM{C3 H9 N1}</productIon>
       <productIon productKey="NL[PC]_Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}NC(COP(=O)([O-])OCC[N+](C)(C)C)C(O)${R2}O + $FM{Na1} - $FM{C5 H14 N1 O4 P1}</productIon>
@@ -32723,7 +32723,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="PGJ2@R1;delta-12-PGJ2@R1;15R-15-methyl-PGJ2@R1;6-oxo-PGE1@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
@@ -32826,8 +32826,8 @@
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
-      <productIon productKey="diag_305_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C19 H29 O3}</productIon>
-      <productIon productKey="diag_287_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C19 H27 O2}</productIon>
+      <productIon productKey="diag_305_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="11-dehydro-TXB2@R1;11-dehydro-TXB3@R1">$FM{C19 H29 O3}</productIon>
+      <productIon productKey="diag_287_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="11-dehydro-TXB2@R1;11-dehydro-TXB3@R1">$FM{C19 H27 O2}</productIon>
       <productIon productKey="diag_243_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C18 H27}</productIon>
       <productIon productKey="diag_161_dhtxb" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C12 H17}</productIon>
     </productIonCondition>
@@ -32939,7 +32939,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="_-1920-DiHDTE@R1;717-DiHDPA@R1;LMFA02000393@R1;ent-7-F2t-dihomo-IsoP@R1;_-78-DiHDTE@R1;_-1314-DiHDoTrE@R1;10E12Z14E-916-DiHOTrE@R1;1013-Dihydroxystearic_acid@R1;15Z-1013-DiHOME@R1;alpha-1516-DiHODE@R1;3Z6Z9Z12Z-1516-DiHOTE@R1;3Z9Z12Z15Z-67-DiHOTE@R1;56-DiHODE@R1;6Z9Z12Z-1516-DiHOTrE@R1;6Z-1013-DiHOME@R1;7S10S-diHOME@R1;8R11S-DiHODE@R1;9Z12Z15Z-67-DiHOTrE@R1;gamma-_67-DiHODE@R1;17S-HpDHA@R1;ent-7RS-7-F2t-dihomo-IsoP@R1;ent-5-epi-7-F2t-dihomo-IsoP@R1;7RS-ST-delta8-11-dihomo-IsoF@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
@@ -33314,7 +33314,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="9-hydroxy-1213-epoxy-10-octadecenoic_acid@R1;1213-Epoxy-9-oxo-OME@R1;Hepoxilin_B3@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
@@ -33513,7 +33513,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="12-oxo-13-hydroxy-9Z-oleic_acid@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
@@ -33587,7 +33587,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="9-keto-9-L1-PhytoP@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
@@ -33635,7 +33635,7 @@
       <productIon productKey="M-H-2H2O" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M-H-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 O2}</productIon>
       <productIon productKey="M-H-H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H2 O3}</productIon>
-      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
+      <productIon productKey="M-H-2H2O-CO2" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="9-hydroxy-10-oxo-12Z-octadecenoic_acid@R1">O${R1} + $AI - $FM{C1 H4 O4}</productIon>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI</productIon>
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
@@ -34896,15 +34896,15 @@
     </substituentCondition>
     <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H">C([NH3])=CO</productIon>
-      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
-      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R3} + $FM{H-1}</productIon>
-      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">OC(=O)CC(O)${R2} + $FM{H-1}</productIon>
-      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $FM{H-1}</productIon>
-      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na">${R3}O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)NC(=O)CC(O)${R2})O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $AI</productIon>
-      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H" level="2">C([NH3])=CO</productIon>
+      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
+      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R3} + $FM{H-1}</productIon>
+      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">OC(=O)CC(O)${R2} + $FM{H-1}</productIon>
+      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $FM{H-1}</productIon>
+      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na" level="2">${R3}O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)NC(=O)CC(O)${R2})O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $AI</productIon>
+      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)NC(=O)CC(O${R3})${R2})O + $FM{H-3 O-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="Cer" tname="Ceramides" group="Sphingolipids" site="0" fa-chain="3" subclassKey="Cer-EODS" subclassName="Ceramide esterified omega-hydroxy FA-dihydrosphingosine (Cer_EODS)">
@@ -34917,15 +34917,15 @@
     </substituentCondition>
     <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H">C([NH3])=CO</productIon>
-      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
-      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R3} + $FM{H-1}</productIon>
-      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)N${R2}${R3})O + $FM{H-1}</productIon>
-      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na">${R3}O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N${R2})O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H">${R1}C(C(CO)N${R2}${R3})O + $AI</productIon>
-      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)N${R2}${R3})O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H" level="2">C([NH3])=CO</productIon>
+      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
+      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R3} + $FM{H-1}</productIon>
+      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)N${R2}${R3})O + $FM{H-1}</productIon>
+      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na" level="2">${R3}O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N${R2})O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N${R2}${R3})O + $AI</productIon>
+      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)N${R2}${R3})O + $FM{H-3 O-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="Cer" tname="Ceramides" group="Sphingolipids" site="0" fa-chain="3" subclassKey="Cer-EOS" subclassName="Ceramide esterified omega-hydroxy FA-sphingosine (Cer_EOS)">
@@ -34938,16 +34938,16 @@
     </substituentCondition>
     <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO</adductIonCondition>
     <productIonCondition>
-      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H">C([NH3])=CO</productIon>
-      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
-      <productIon productKey="SPH(R1)-H2O-CH2O" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N)O + $AI - $FM{C1 H4 O2}</productIon>
-      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R3} + $FM{H-1}</productIon>
-      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)N${R2}${R3})O + $FM{H-1}</productIon>
-      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na">${R3}O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N${R2})O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H">${R1}C(C(CO)N${R2}${R3})O + $AI</productIon>
-      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(CO)N${R2}${R3})O + $FM{H-3 O-1}</productIon>
+      <productIon productKey="CH(NH3)=CHOH" category="C0" charge="1" ionFilter="+H" level="2">C([NH3])=CO</productIon>
+      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
+      <productIon productKey="SPH(R1)-H2O-CH2O" category="C01" charge="1" ionFilter="+H" level="3">${R1}C(C(CO)N)O + $AI - $FM{C1 H4 O2}</productIon>
+      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R3} + $FM{H-1}</productIon>
+      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)N${R2}${R3})O + $FM{H-1}</productIon>
+      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na" level="2">${R3}O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N${R2})O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N${R2}${R3})O + $AI</productIon>
+      <productIon productKey="M-H3O" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(CO)N${R2}${R3})O + $FM{H-3 O-1}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="HexCer" tname="Acylated neutral glycosphingolipids" group="Sphingolipids" site="0" fa-chain="3" subclassKey="HexCer-EOS" subclassName="Hexosylceramide esterified omega-hydroxy FA-sphingosine (HexCer_EOS)">
@@ -34961,15 +34961,15 @@
     <adductIonCondition>+H;+Na;-H;+CH3COO;+HCOO</adductIonCondition>
     <productIonCondition>
       <productIon productKey="Hexose-H" category="C0" level="2" charge="-1" ionFilter="-H;+CH3COO;+HCOO">$FM{C6 H11 O6}</productIon>
-      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R3} + $FM{H-1}</productIon>
-      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO">O${R2} + $FM{H-1}</productIon>
-      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2}${R3})O + $FM{H-1}</productIon>
-      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
+      <productIon productKey="FA3-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R3} + $FM{H-1}</productIon>
+      <productIon productKey="FA2-H" category="C1" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">O${R2} + $FM{H-1}</productIon>
+      <productIon productKey="M-H" category="C0" charge="-1" ionFilter="-H;+CH3COO;+HCOO" level="2">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2}${R3})O + $FM{H-1}</productIon>
+      <productIon productKey="SPH(R1)-2H2O" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(CO)N)O + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="Hex+Na" category="C0" level="2" charge="1" ionFilter="+Na">$FM{C6 H12 Na1 O6}</productIon>
       <productIon productKey="M+Na" category="C0" level="2" charge="1" ionFilter="+Na">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2}${R3})O + $AI</productIon>
-      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na">${R3}O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2})O + $FM{H-1 O-1}</productIon>
-      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2}${R3})O + $AI</productIon>
+      <productIon productKey="FA3-OH" category="C1" charge="1" ionFilter="+H;+Na" level="2">${R3}O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="NL[FA3]" category="C01" charge="1" ionFilter="+H" level="2">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2})O + $FM{H-1 O-1}</productIon>
+      <productIon productKey="M+H" category="C0" charge="1" ionFilter="+H" level="2">${R1}C(C(COC1C(C(C(C(O1)CO)O)O)O)N${R2}${R3})O + $AI</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="Sulfonolipid" tname="Sulfonolipids" group="Sphingolipids" site="0" fa-chain="2" subclassKey="Sulfonolipid" subclassName="Sulfonolipid (capnine-derived sphingolipid)">
@@ -35138,13 +35138,13 @@
       <substituentTarget siteKey="R2" baseKey="O-FA" direction="l" />
       <doubleBondCondition />
     </substituentCondition>
-    <adductIonCondition>+H;+CH3COO</adductIonCondition>
+    <adductIonCondition>+H;+CH3COO;+Cl</adductIonCondition>
     <productIonCondition>
       <productIon productKey="M+H" category="C0" level="2" charge="1" ionFilter="+H">${R1}OCC(O${R2})COP(=O)([O-])OCC[N+](C)(C)C + $AI</productIon>
       <productIon productKey="(P-Cho)+H" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H15 N1 O4 P1}</productIon>
       <productIon productKey="C5H14N1O1" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H14 N1 O1}</productIon>
       <productIon productKey="C2H6O4P1" category="C0" level="2" charge="1" ionFilter="+H">$FM{C2 H6 O4 P1}</productIon>
-      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO">${R1}OCC(O${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
+      <productIon productKey="M-CH3" category="C0" level="2" charge="-1" ionFilter="+CH3COO,+Cl">${R1}OCC(O${R2})COP(=O)([O-])OCC[N+](C)(C)C + $FM{C-1 H-3}</productIon>
     </productIonCondition>
   </lipidIonCondition>
   <lipidIonCondition classKey="SSulfate" tname="Steroid conjugates" group="Sterol Lipids" site="0" fa-chain="0" subclassKey="campesterolSulfate" subclassName="Campesterol sulfate">
@@ -35309,19 +35309,13 @@
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
-      <productIon productKey="diag_272_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H14 N3 O6}</productIon>
-      <productIon productKey="diag_254_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H12 N3 O5}</productIon>
-      <productIon productKey="diag_308_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C10 H18 N3 O6 S1}</productIon>
       <productIon productKey="diag_179_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H11 N2 O3 S1}</productIon>
       <productIon productKey="diag_301_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C20 H29 O2}</productIon>
       <productIon productKey="diag_189_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C14 H21}</productIon>
       <productIon productKey="diag_205_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C13 H17 O2}</productIon>
       <productIon productKey="diag_177_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H9 N2 O3 S1}</productIon>
       <productIon productKey="diag_143_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H7 N2 O3}</productIon>
-      <productIon productKey="diag_120_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C3 H6 N1 O2 S1}</productIon>
-      <productIon productKey="diag_333_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H29 O2 S1}</productIon>
-      <productIon productKey="diag_235_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C15 H23 S1}</productIon>
-      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1;LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
+      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C20 H31 O3}</productIon>
     </productIonCondition>
     <evidenceCondition ionFilter="-H" requiredAny="diag_272_ltc4,diag_254_ltc4,diag_177_ltd4_neg,diag_143_ltd4_neg,diag_120_lte4_neg,diag_333_lte4_neg,diag_235_lte4_neg" />
     <evidenceCondition ionFilter="+H" requiredAny="diag_308_ltc4_pos,diag_179_ltc4_pos,diag_319_ltd_lte_pos" />
@@ -35344,19 +35338,13 @@
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
-      <productIon productKey="diag_272_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H14 N3 O6}</productIon>
-      <productIon productKey="diag_254_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H12 N3 O5}</productIon>
-      <productIon productKey="diag_308_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C10 H18 N3 O6 S1}</productIon>
-      <productIon productKey="diag_179_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H11 N2 O3 S1}</productIon>
       <productIon productKey="diag_301_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C20 H29 O2}</productIon>
       <productIon productKey="diag_189_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C14 H21}</productIon>
       <productIon productKey="diag_205_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C13 H17 O2}</productIon>
-      <productIon productKey="diag_177_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H9 N2 O3 S1}</productIon>
-      <productIon productKey="diag_143_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H7 N2 O3}</productIon>
       <productIon productKey="diag_120_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C3 H6 N1 O2 S1}</productIon>
       <productIon productKey="diag_333_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H29 O2 S1}</productIon>
       <productIon productKey="diag_235_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C15 H23 S1}</productIon>
-      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1;LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
+      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
     </productIonCondition>
     <evidenceCondition ionFilter="-H" requiredAny="diag_272_ltc4,diag_254_ltc4,diag_177_ltd4_neg,diag_143_ltd4_neg,diag_120_lte4_neg,diag_333_lte4_neg,diag_235_lte4_neg" />
     <evidenceCondition ionFilter="+H" requiredAny="diag_308_ltc4_pos,diag_179_ltc4_pos,diag_319_ltd_lte_pos" />
@@ -35379,19 +35367,13 @@
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
-      <productIon productKey="diag_272_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H14 N3 O6}</productIon>
-      <productIon productKey="diag_254_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H12 N3 O5}</productIon>
-      <productIon productKey="diag_308_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C10 H18 N3 O6 S1}</productIon>
       <productIon productKey="diag_179_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H11 N2 O3 S1}</productIon>
       <productIon productKey="diag_301_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C20 H29 O2}</productIon>
       <productIon productKey="diag_189_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C14 H21}</productIon>
       <productIon productKey="diag_205_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C13 H17 O2}</productIon>
       <productIon productKey="diag_177_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H9 N2 O3 S1}</productIon>
       <productIon productKey="diag_143_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H7 N2 O3}</productIon>
-      <productIon productKey="diag_120_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C3 H6 N1 O2 S1}</productIon>
-      <productIon productKey="diag_333_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H29 O2 S1}</productIon>
-      <productIon productKey="diag_235_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C15 H23 S1}</productIon>
-      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1;LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
+      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C20 H31 O3}</productIon>
     </productIonCondition>
     <evidenceCondition ionFilter="-H" requiredAny="diag_272_ltc4,diag_254_ltc4,diag_177_ltd4_neg,diag_143_ltd4_neg,diag_120_lte4_neg,diag_333_lte4_neg,diag_235_lte4_neg" />
     <evidenceCondition ionFilter="+H" requiredAny="diag_308_ltc4_pos,diag_179_ltc4_pos,diag_319_ltd_lte_pos" />
@@ -35414,19 +35396,13 @@
       <productIon productKey="M+H-H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H2 O1}</productIon>
       <productIon productKey="M+H-2H2O" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{H4 O2}</productIon>
       <productIon productKey="M+H-CO" category="C0" level="2" charge="1" ionFilter="+H">O${R1} + $AI - $FM{C1 O1}</productIon>
-      <productIon productKey="diag_272_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H14 N3 O6}</productIon>
-      <productIon productKey="diag_254_ltc4" category="C0" level="2" charge="-1" ionFilter="-H">$FM{C10 H12 N3 O5}</productIon>
-      <productIon productKey="diag_308_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C10 H18 N3 O6 S1}</productIon>
-      <productIon productKey="diag_179_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C5 H11 N2 O3 S1}</productIon>
       <productIon productKey="diag_301_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C20 H29 O2}</productIon>
       <productIon productKey="diag_189_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C14 H21}</productIon>
       <productIon productKey="diag_205_ltc4_pos" category="C0" level="2" charge="1" ionFilter="+H">$FM{C13 H17 O2}</productIon>
-      <productIon productKey="diag_177_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H9 N2 O3 S1}</productIon>
-      <productIon productKey="diag_143_ltd4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1">$FM{C5 H7 N2 O3}</productIon>
       <productIon productKey="diag_120_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C3 H6 N1 O2 S1}</productIon>
       <productIon productKey="diag_333_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H29 O2 S1}</productIon>
       <productIon productKey="diag_235_lte4_neg" category="C0" level="2" charge="-1" ionFilter="-H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C15 H23 S1}</productIon>
-      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTD4@R1;1415-LTD4@R1;11-trans-LTD4@R1;LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
+      <productIon productKey="diag_319_ltd_lte_pos" category="C0" level="2" charge="1" ionFilter="+H" subKeyFilter="LTE4@R1;11-trans-LTE4@R1;1415-LTE4@R1">$FM{C20 H31 O3}</productIon>
     </productIonCondition>
     <evidenceCondition ionFilter="-H" requiredAny="diag_272_ltc4,diag_254_ltc4,diag_177_ltd4_neg,diag_143_ltd4_neg,diag_120_lte4_neg,diag_333_lte4_neg,diag_235_lte4_neg" />
     <evidenceCondition ionFilter="+H" requiredAny="diag_308_ltc4_pos,diag_179_ltc4_pos,diag_319_ltd_lte_pos" />
