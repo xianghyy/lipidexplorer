@@ -99,10 +99,26 @@ LipidExplorer/
 │   ├── mcp/                           # Model Context Protocol (MCP) 标准工具接口
 │   └── plotting/                      # 确定性 MS2 镜像匹配图可视化
 │
-└── dataprocess/                       # 【数据预处理与对齐】(Data Pipeline)
-    ├── align/                         # 色谱峰保留时间与特征对齐算法
-    ├── prossmzml/                     # 原始 mzML 解析与质谱信号提取
-    └── msdial5.py                     # MS-DIAL 5 兼容桥接与格式转换
+├── dataprocess/                       # 【数据预处理与对齐】(Data Pipeline)
+│   ├── align/                         # 色谱峰保留时间与特征对齐算法
+│   ├── prossmzml/                     # 原始 mzML 解析与质谱信号提取
+│   └── msdial5.py                     # MS-DIAL 5 兼容桥接与格式转换
+│
+├── scripts/                           # 【研究实验与评估工具】(Research Scripts & Benchmarks)
+│   ├── clean_lmdb_ground_truth.py     # 真实标签洗血与 LMDB 目标重构工具
+│   ├── eval_clean_csa_accuracy.py     # 清洗后真实数据 CSA/大类/亚类准确率交叉评测
+│   ├── run_clean_dual_training.py     # 仲裁前后双分支对比训练编排器
+│   ├── run_remaining_evals.py         # 剩余分层与消融评估启动器
+│   ├── generate_nature_figure1.py     # Nature 风格主架构图与流程图自动化生成
+│   └── dataprocess_oracle/            # 与 MS-DIAL 5 C# 源码基准对齐与一致性校验工具
+│
+├── plan/                              # 【项目设计与交接规范】(Project Handoff & Training Specs)
+│   ├── jiaojie.md                     # 项目完整交接说明与工程拓扑
+│   └── TRAINING_PLAN_MS2_CE_RT_20260923.md # MS2/CE/RT 多模态重排序执行方案规范
+│
+└── docs/figures/                      # 【论文出版与汇报矢量图】(Publication Figures & Slides)
+    ├── figure1_nature_style.svg / .png / .pptx # Nature 风格论文主图 (矢量/高清/可编辑 PPTX)
+    └── rerank_system_architecture.svg / .pptx # 重排序模型全架构示意图
 ```
 
 ---

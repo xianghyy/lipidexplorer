@@ -1,0 +1,54 @@
+# Arm A ("pre-arbitration"): all admitted theoretical spectra.
+# This is the unmodified baseline data view -- identical filtering to
+# pretrain_phase1.yaml (peak-quality eligibility only, no identity gate).
+# New run_id so the existing phase1_native_theory artifacts are never touched.
+run_id: "v2_arm_a_pre_identity"
+experiment_name: "ArmA_PreIdentity"
+seed: 42
+device: "cuda:0"
+
+wandb:
+  project: "lipidexplorer"
+  name: "v2_arm_a_pre_identity"
+  mode: "online"
+
+model:
+  d_model: 128
+  num_layers: 2
+  num_heads: 4
+  ffn_dim: 384
+  dropout: 0.10
+  mass_n_pairs: 32
+  delta_n_pairs: 16
+  intensity_dim: 16
+  polarity_dim: 8
+  max_encoder_peaks: 1024
+  num_mass_bins: 2000
+
+training:
+  epochs: 20
+  batch_size: 128
+  gradient_accumulation_steps: 2
+  lr: 3.0e-4
+  min_lr: 1.0e-6
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip_norm: 1.0
+  num_workers: 4
+  eval_interval_epochs: 1
+  save_interval_epochs: 1
+
+data:
+  data_cleaned_dir: "/data1/xiahy/software/graph/data_cleaned_v2"
+  output_dir: "/data1/xiahy/software/graph/artifacts/v2_training/arm_a_pre_identity"
+  allowlist_path: null
+  # Provenance note: libraryadd.xml was replaced on 2026-11-03 16:20:22
+  # (d65e16f4... -> 50d1f1c9..., +13 baseStructure/lipidIonCondition classes,
+  # +333 productIon entries) by external library maintenance. The v2 pretraining
+  # corpus was frozen 2026-09-23 from graph/data_cleaned_v1, and pretraining only
+  # hashes libraryadd.xml (it never parses it), so spectrum content is unaffected.
+  # The frozen constant in graph/training/protocol.py is left unchanged; the
+  # observed hash and this reason are recorded in the run manifest.
+  library_drift:
+    acknowledge: true
+    reason: "libraryadd.xml replaced 2026-11-03 16:20:22 (d65e16f4->50d1f1c9, +13 baseStructure/lipidIonCondition, +333 productIon) by external maintenance; v2 corpus frozen 2026-09-23 from data_cleaned_v1 and pretraining never parses libraryadd.xml, so spectrum content unaffected"

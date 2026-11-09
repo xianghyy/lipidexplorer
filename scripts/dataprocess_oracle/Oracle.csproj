@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RunnerDir Condition="'$(RunnerDir)' == ''">$(MSBuildThisFileDirectory)../../web/LipidExploreBE/algorithms/msdial/runner-net8</RunnerDir></PropertyGroup><ItemGroup>
+<Reference Include="Common"><HintPath>$(RunnerDir)/Common.dll</HintPath></Reference>
+<Reference Include="MsdialCore"><HintPath>$(RunnerDir)/MsdialCore.dll</HintPath></Reference>
+<Reference Include="MsdialLcMsApi"><HintPath>$(RunnerDir)/MsdialLcMsApi.dll</HintPath></Reference>
+<Reference Include="RawDataHandler-Vendor-UnSupported"><HintPath>$(RunnerDir)/RawDataHandler-Vendor-UnSupported.dll</HintPath></Reference>
+<None Include="$(RunnerDir)/*.dll" CopyToOutputDirectory="PreserveNewest" />
+</ItemGroup></Project>

@@ -222,8 +222,8 @@ def collate_mona_batch(
                 if csa_idx not in spec_targets:
                     spec_targets.append(csa_idx)
 
-        # Hierarchy degradation: if no candidate marked as ground truth, fallback to Top-1 baseline
-        target_indices_per_spectrum.append(spec_targets if spec_targets else [0])
+        # Hierarchy degradation: only record valid ground truth targets (do NOT falsely assign [0])
+        target_indices_per_spectrum.append(spec_targets)
 
     G = len(cand_uids)
     num_nodes = node_offset
