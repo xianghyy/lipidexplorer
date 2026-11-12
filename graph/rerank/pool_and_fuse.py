@@ -494,11 +494,13 @@ class CandidateLevelResidualFusion(nn.Module):
         baseline_scale: float = 1.0,
         d_model: int = 128,
         use_adaptive_calibration: bool = True,
+        fusion_head: str = "residual",
     ) -> None:
         super().__init__()
         self.a_max = a_max
         self.d_model = d_model
         self.use_adaptive_calibration = use_adaptive_calibration
+        self.fusion_head = fusion_head
 
         self.a_raw = nn.Parameter(torch.tensor(a_raw_init, dtype=torch.float32))
         self.register_buffer("baseline_scale", torch.tensor(baseline_scale, dtype=torch.float32))
@@ -517,6 +519,19 @@ class CandidateLevelResidualFusion(nn.Module):
             nn.init.constant_(self.lambda_net[2].bias, a_raw_init)
         else:
             self.lambda_net = None
+
+        # Gated MLP fusion head: allows unconstrained, spectrum-adaptive reranking
+        if fusion_head == "gated_mlp":
+            in_dim = d_model + 3 + 3  # [zS, unexp_stats, b_bar_C, u_C, b_bar_C - u_C]
+            self.gated_mlp = nn.Sequential(
+                nn.Linear(in_dim, 64),
+                nn.GELU(),
+                nn.Linear(64, 2),
+            )
+            nn.init.zeros_(self.gated_mlp[2].weight)
+            nn.init.zeros_(self.gated_mlp[2].bias)
+        else:
+            self.gated_mlp = None
 
     def set_baseline_scale(self, scale: float) -> None:
         """Set baseline scale (strictly fitted on training split)."""
@@ -586,6 +601,21 @@ class CandidateLevelResidualFusion(nn.Module):
             if valid_mask.sum() >= 2:
                 subset = q_C[valid_mask]
                 u_C[valid_mask] = subset - subset.mean()
+
+        # Gated MLP pathway (if configured)
+        if self.fusion_head == "gated_mlp" and self.gated_mlp is not None and zS is not None and unexp_stats is not None:
+            b_feat = b_bar_C.unsqueeze(-1).to(zS.dtype)
+            u_feat = u_C.unsqueeze(-1).to(zS.dtype)
+            diff_feat = (b_bar_C - u_C).unsqueeze(-1).to(zS.dtype)
+            cand_feats = torch.cat([zS, unexp_stats, b_feat, u_feat, diff_feat], dim=-1)
+            mlp_out = self.gated_mlp(cand_feats)
+            gate = torch.sigmoid(mlp_out[..., 0])       # [G] in (0, 1)
+            delta = mlp_out[..., 1]                     # [G] unconstrained
+            r_C = gate * delta
+            if graph_neural_valid is not None:
+                r_C = torch.where(graph_neural_valid, r_C, torch.zeros_like(r_C))
+            s_C = b_bar_C + r_C
+            return b_bar_C, r_C, s_C
 
         # Compute amplitude (adaptive or static fallback)
         if self.use_adaptive_calibration and self.lambda_net is not None and zS is not None and unexp_stats is not None:

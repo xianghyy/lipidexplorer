@@ -16,6 +16,53 @@ globals().update({k: v for k, v in vars(_cli).items() if not k.startswith("__")}
 from .ms2_match import ms2_evidence_scope, ms2_structural_resolution, _prepare_score_spectrum
 
 
+class _LazyCandidateSortKey:
+    __slots__ = ("numeric_key", "pair", "_identity")
+
+    def __init__(self, numeric_key: tuple, pair: tuple):
+        self.numeric_key = numeric_key
+        self.pair = pair
+        self._identity = None
+
+    def _get_identity(self):
+        if self._identity is None:
+            self._identity = _stable_candidate_identity(self.pair)
+        return self._identity
+
+    def __lt__(self, other: "_LazyCandidateSortKey") -> bool:
+        if self.numeric_key < other.numeric_key:
+            return True
+        if self.numeric_key > other.numeric_key:
+            return False
+        return self._get_identity() < other._get_identity()
+
+    def __le__(self, other: "_LazyCandidateSortKey") -> bool:
+        if self.numeric_key < other.numeric_key:
+            return True
+        if self.numeric_key > other.numeric_key:
+            return False
+        return self._get_identity() <= other._get_identity()
+
+    def __gt__(self, other: "_LazyCandidateSortKey") -> bool:
+        if self.numeric_key > other.numeric_key:
+            return True
+        if self.numeric_key < other.numeric_key:
+            return False
+        return self._get_identity() > other._get_identity()
+
+    def __ge__(self, other: "_LazyCandidateSortKey") -> bool:
+        if self.numeric_key > other.numeric_key:
+            return True
+        if self.numeric_key < other.numeric_key:
+            return False
+        return self._get_identity() >= other._get_identity()
+
+    def __eq__(self, other: "_LazyCandidateSortKey") -> bool:
+        return self.numeric_key == other.numeric_key and self._get_identity() == other._get_identity()
+
+
+
+
 def identify_record(payload, args, db, mz_ranges):
     # Formatting helpers remain shared with the legacy CLI.
     _mz_ranges = mz_ranges
@@ -822,7 +869,7 @@ def identify_record(payload, args, db, mz_ranges):
 
         scored_pairs = _adjusted_pairs
 
-    def _sort_key(pair: tuple[str, object, float | None, float | None, float]) -> tuple:
+    def _sort_key(pair: tuple[str, object, float | None, float | None, float]):
         # pair: (adduct_tok, RuleMs2Score, theo_precursor_mz, precursor_ppm, final_score)
         _adduct_tok, s, _theo_prec, prec_ppm, final_score = pair
 
@@ -832,15 +879,7 @@ def identify_record(payload, args, db, mz_ranges):
         # Treat missing ppm as very bad.
         ppm_abs = abs(float(prec_ppm)) if prec_ppm is not None else 1e12
 
-        # In the new physics-based "intensity coverage" system, total_score natively
-        # resolves ambiguities properly. We remove the compounding external reranks
-        # and simply sort by the clean final_score.
-        # Molecular graph traversal can differ between worker processes and
-        # create ~1e-14 last-bit noise.  It is below any chemical/numerical
-        # significance, but used to alter the order of genuinely tied chain
-        # candidates.  Quantise ranking comparisons only; retain the original
-        # unrounded values in the output and score object.
-        return (
+        numeric_key = (
             round(float(final_score), 12),
             round(float(total_score), 12),
             round(float(getattr(s, "id_score", 0.0)), 12),
@@ -848,8 +887,8 @@ def identify_record(payload, args, db, mz_ranges):
             matched_ions,
             round(-ppm_abs, 12),  # closer ppm ranks higher
             -int(getattr(s, "total_theoretical_ions", 0)),
-            _stable_candidate_identity(pair),
         )
+        return _LazyCandidateSortKey(numeric_key, pair)
 
     # Same class/subclass adduct arbitration:
     # if top-1 adduct has very similar final score but clearly fewer matched ions,
@@ -1060,14 +1099,27 @@ def identify_record(payload, args, db, mz_ranges):
         _vs = getattr(s, "variables_sub_key", None)
         if _vs:
             _sc, _su = 0, 0
-            _has_chain = False
+            _all_chains_parsed = True
             for _v in _vs.values():
                 _m = _CU_PAT.search(str(_v))
                 if _m:
                     _sc += int(_m.group(1))
                     _su += int(_m.group(2))
-                    _has_chain = True
-            if _has_chain:
+                else:
+                    try:
+                        from subkey_chemistry_db import lookup_subkey_chemistry
+                    except ImportError:
+                        try:
+                            from .subkey_chemistry_db import lookup_subkey_chemistry
+                        except ImportError:
+                            lookup_subkey_chemistry = None
+                    info = lookup_subkey_chemistry(str(_v)) if lookup_subkey_chemistry else None
+                    if info is not None:
+                        _sc += info[1]
+                        _su += info[2]
+                    else:
+                        _all_chains_parsed = False
+            if _all_chains_parsed and (_sc > 0 or _su > 0):
                 c_sum, u_sum = _sc, _su
 
         # format class_keyID & chains

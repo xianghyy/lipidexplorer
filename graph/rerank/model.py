@@ -81,13 +81,19 @@ class CandidateRelationReranker(nn.Module):
             charge_dim=cfg.gnn.charge_dim,
             chem_dim=getattr(cfg.gnn, "frag_chem_dim", 12),
         )
-        self.candidate_token_maps = {k:{value:i+1 for i,value in enumerate(cfg.candidate_vocabulary[k])}
-                                     for k in ("class","subclass","adduct")}
-        self.candidate_embeddings = nn.ModuleDict({
-            k:nn.Embedding(len(cfg.candidate_vocabulary[k])+1,16)
-            for k in ("class","subclass","adduct")
-        })
-        self.candidate_projection = nn.Sequential(nn.Linear(48,d_model),nn.LayerNorm(d_model))
+        self.use_ontology_embedding = getattr(cfg.pooling_fusion, "use_ontology_embedding", False)
+        if self.use_ontology_embedding:
+            self.candidate_token_maps = {k:{value:i+1 for i,value in enumerate(cfg.candidate_vocabulary[k])}
+                                         for k in ("class","subclass","adduct")}
+            self.candidate_embeddings = nn.ModuleDict({
+                k:nn.Embedding(len(cfg.candidate_vocabulary[k])+1,16)
+                for k in ("class","subclass","adduct")
+            })
+            self.candidate_projection = nn.Sequential(nn.Linear(48,d_model),nn.LayerNorm(d_model))
+        else:
+            self.candidate_token_maps = None
+            self.candidate_embeddings = None
+            self.candidate_projection = None
         self.chain_encoder = ChainNodeEncoder(
             node_dim=d_model,
             raw_dim=cfg.gnn.chain_raw_dim,
@@ -112,6 +118,7 @@ class CandidateRelationReranker(nn.Module):
             baseline_scale=cfg.pooling_fusion.baseline_scale,
             d_model=d_model,
             use_adaptive_calibration=True,
+            fusion_head=getattr(cfg.pooling_fusion, "fusion_head", "residual"),
         )
         self.csa_pool = CSAPoolingDispatcher(
             train_mode=cfg.pooling_fusion.train_pool_mode,
@@ -121,6 +128,11 @@ class CandidateRelationReranker(nn.Module):
         )
         # Backward compatibility alias
         self.late_fusion = self.candidate_fusion
+
+    @property
+    def baseline_scale(self) -> float:
+        """Get baseline scale for candidate-level residual fusion."""
+        return getattr(self.candidate_fusion, "baseline_scale", 1.0)
 
     def set_baseline_scale(self, scale: float) -> None:
         """Set baseline scale for candidate-level residual fusion."""
@@ -279,8 +291,9 @@ class CandidateRelationReranker(nn.Module):
             edge_mask &= (graph_batch.edge_type != 4) & (graph_batch.edge_type != 5)
         if self.cfg.gnn.variant in ("typed_pool", "spectrum_candidate"):
             # Simple evidence join: observed peak features are pooled into their
-            # matched fragment once; no learned graph propagation is applied.
-            match = (graph_batch.edge_type == 0) | (graph_batch.edge_type == 5)
+            # matched fragment once (REL_MATCH == 0, P -> F); no learned graph propagation is applied.
+            # Note: edge_type 5 is REL_REV_USES_CHAIN (R -> F), which must NOT be treated as a peak match.
+            match = (graph_batch.edge_type == 0)
             messages = torch.zeros_like(node_x)
             degree = node_x.new_zeros((len(node_x), 1))
             if match.any():
@@ -317,16 +330,18 @@ class CandidateRelationReranker(nn.Module):
             frag_graph_idx=frag_graph_idx,
             num_graphs=G,
         )  # [G, 128]
-        ontology = []
-        for position, key in enumerate(("class", "subclass", "adduct")):
-            csa_token_ids = torch.tensor(
-                [self.candidate_token_maps[key].get(k[position], 0) for k in graph_batch.csa_keys],
-                device=device,
-                dtype=torch.long,
-            )
-            ids = csa_token_ids[graph_batch.graph_to_csa]
-            ontology.append(self.candidate_embeddings[key](ids))
-        h_ontology = self.candidate_projection(torch.cat(ontology, dim=-1))
+        if self.use_ontology_embedding and self.candidate_embeddings is not None and self.candidate_token_maps is not None:
+            ontology = []
+            for position, key in enumerate(("class", "subclass", "adduct")):
+                csa_token_ids = torch.tensor(
+                    [self.candidate_token_maps[key].get(k[position], 0) for k in graph_batch.csa_keys],
+                    device=device,
+                    dtype=torch.long,
+                )
+                ids = csa_token_ids[graph_batch.graph_to_csa]
+                ontology.append(self.candidate_embeddings[key](ids))
+            h_ontology = self.candidate_projection(torch.cat(ontology, dim=-1))
+            h_cand_f = h_cand_f + h_ontology
         h_composition = node_x.new_zeros((G,D))
         if num_chains:
             groups = graph_batch.node_graph_index[graph_batch.chain_node_idx]
@@ -335,7 +350,7 @@ class CandidateRelationReranker(nn.Module):
         # A mean would make one and two identical chain bindings indistinguishable.
         if self.cfg.gnn.variant == "spectrum_candidate":
             h_cand_f = torch.zeros_like(h_cand_f)
-        h_cand_f = h_cand_f + h_ontology + h_composition
+        h_cand_f = h_cand_f + h_composition
 
         # Unexplained spectrum context (P1-3)
         unexp_mask = self.build_unexplained_peak_mask(
@@ -361,28 +376,16 @@ class CandidateRelationReranker(nn.Module):
             z_unexp=z_unexp,
         )  # [G]
 
-        # Report available neural support independently of graph evidence.
-        neural_valid = graph_batch.graph_neural_valid
-        signal_available = (peak_mask & (peak_intensity > 0)).any(dim=-1)[graph_batch.graph_to_spectrum]
-        if self.cfg.candidate_vocabulary['class']:
-            # The spectrum/candidate branch remains available when graph
-            # evidence is missing. Its support is reported separately from
-            # fragment-match support; no matched peak is fabricated.
-            csa_known = torch.tensor(
-                [k[0] in self.candidate_token_maps['class'] for k in graph_batch.csa_keys],
-                device=device,
-                dtype=torch.bool,
-            )
-            known = csa_known[graph_batch.graph_to_csa]
-            neural_valid = (neural_valid | known) & signal_available
+        # Physical evidence support & zero-fragment match fallback:
+        # If a candidate matched 0 physical MS2 peaks, we do NOT assign -inf (which breaks
+        # ranking among 0-match candidates and loses precursor m/z evidence).
+        # Instead, neural_valid is set to False for fusion, which gracefully forces
+        # neural residual r_C = 0.0, strictly preserving the baseline score b_C (precursor match)!
+        zero_match_fallback = getattr(self.cfg.pooling_fusion, "zero_match_residual_zero", True)
+        if zero_match_fallback and hasattr(graph_batch, "graph_match_valid"):
+            neural_valid = graph_batch.graph_match_valid
         else:
-            neural_valid = neural_valid & signal_available
-        if neural_valid is not None:
-            q_C = torch.where(
-                neural_valid,
-                q_C,
-                torch.tensor(float("-inf"), device=device, dtype=q_C.dtype),
-            )
+            neural_valid = graph_batch.graph_neural_valid
 
         # ------------------------------------------------------------------
         # 5. Candidate-Level Residual Fusion (P0-1 Fix: Eliminate Frankenstein CSA)

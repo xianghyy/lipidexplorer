@@ -700,16 +700,37 @@ def calc_lcb_exact_mass(c: int, db: int, prefix: str = 'd') -> float:
 
 
 def parse_chain_string(chain_str: str) -> Tuple[str, int, int]:
-    """Parse '18:1', 'P-18:0', 'O-16:0', 'd18:1', 't18:0' into (prefix, c, db)."""
+    """Parse '18:1', 'P-18:0', 'O-16:0', 'd18:1', 't18:0', '8,9-EET' into (prefix, c, db)."""
+    if not chain_str:
+        return '', 0, 0
     s = str(chain_str).strip()
     prefix = ''
     if s.startswith(('O-', 'P-', 'd', 't', 'm', 'h')):
         m = re.match(r'^([A-Za-z]+[-]?)(.*)', s)
         if m:
-            prefix, s = m.group(1), m.group(2)
-    m_cdb = re.search(r'(\d+):(\d+)', s)
+            prefix, s_inner = m.group(1), m.group(2)
+        else:
+            s_inner = s
+    else:
+        s_inner = s
+    m_cdb = re.search(r'(\d+):(\d+)', s_inner)
     if m_cdb:
         return prefix, int(m_cdb.group(1)), int(m_cdb.group(2))
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(s) or lookup_subkey_chemistry(s_inner)
+        if info is not None:
+            p_lk, c_lk, db_lk, _ = info
+            return p_lk or prefix, c_lk, db_lk
     return prefix, 0, 0
 
 

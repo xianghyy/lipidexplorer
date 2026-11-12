@@ -981,16 +981,37 @@ def calc_mg_sodiated_ion_mz(c: int, db: int, p: str = '') -> float:
 
 
 def parse_chain_string(chain_str: str) -> Tuple[str, int, int]:
-    """Parse '18:1', 'P-18:0', 'O-16:0', 'd18:1' into (prefix, c, db)."""
+    """Parse '18:1', 'P-18:0', 'O-16:0', 'd18:1', '8,9-EET', '9-OxoODE' into (prefix, c, db)."""
+    if not chain_str:
+        return '', 0, 0
     s = str(chain_str).strip()
     prefix = ''
     if s.startswith(('O-', 'P-', 'd', 't', 'm', 'h')):
         m = re.match(r'^([A-Za-z]+[-]?)(.*)', s)
         if m:
-            prefix, s = m.group(1), m.group(2)
-    m_cdb = re.search(r'(\d+):(\d+)', s)
+            prefix, s_inner = m.group(1), m.group(2)
+        else:
+            s_inner = s
+    else:
+        s_inner = s
+    m_cdb = re.search(r'(\d+):(\d+)', s_inner)
     if m_cdb:
         return prefix, int(m_cdb.group(1)), int(m_cdb.group(2))
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(s) or lookup_subkey_chemistry(s_inner)
+        if info is not None:
+            p_lk, c_lk, db_lk, _ = info
+            return p_lk or prefix, c_lk, db_lk
     return prefix, 0, 0
 
 
@@ -1024,13 +1045,33 @@ def extract_candidate_chains(candidate: Dict[str, Any]) -> List[str]:
     key_id = candidate.get('class_keyID', '') or c_name
     vars_sub = candidate.get('variables_sub_key') or (candidate.get('details') or {}).get('variables_sub_key') or candidate.get('chain_bindings') or {}
 
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+
+    def _is_valid_chain(val_str: str) -> bool:
+        if not val_str:
+            return False
+        if ':' in val_str:
+            return True
+        if lookup_subkey_chemistry is not None:
+            return lookup_subkey_chemistry(val_str) is not None
+        return False
+
     # 1. Direct variables
     if vars_sub:
-        chains = [str(vars_sub[k]) for k in sorted(vars_sub.keys()) if k.startswith('R') and ':' in str(vars_sub[k])]
+        chains = [str(vars_sub[k]).strip() for k in sorted(vars_sub.keys()) if k.startswith('R') and _is_valid_chain(str(vars_sub[k]).strip())]
         if chains:
             return chains
 
-    # 2. Extract from parenthesized format: e.g. (16:0/18:1), (19:4_19:0COOH), (18:1;O), (16:0)
+    # 2. Extract from parenthesized format: e.g. (16:0/18:1), (19:4_19:0COOH), (18:1;O), (16:0), (13:0/30:0/89-DiHETE)
     for s in (key_id, c_name):
         if not s:
             continue
@@ -1040,9 +1081,12 @@ def extract_candidate_chains(candidate: Dict[str, Any]) -> List[str]:
             parts = re.split(r'[/_]', inside)
             extracted = []
             for p in parts:
-                cm = re.search(r'([O\-Pedth]*\d+:\d+[A-Za-z+]*)', p)
+                p_clean = p.strip()
+                cm = re.search(r'([O\-Pedth]*\d+:\d+[A-Za-z+]*)', p_clean)
                 if cm:
                     extracted.append(cm.group(1))
+                elif _is_valid_chain(p_clean):
+                    extracted.append(p_clean)
             if extracted:
                 return extracted
 

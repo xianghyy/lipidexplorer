@@ -877,6 +877,13 @@ if NUMBA_AVAILABLE:
         output = []
         for bin_id in range(signals.shape[0]):
             signal = signals[bin_id]
+            max_v = 0.0
+            for k in range(signal.shape[0]):
+                if signal[k] > max_v:
+                    max_v = signal[k]
+            if max_v < minimum_amplitude:
+                output.append(np.empty((0, 11), dtype=np.float64))
+                continue
             smoothed = _moving_average_kernel(signal, level)
             rows, count = _detect_peaks_kernel(smoothed, masses[bin_id], times, minimum_datapoints, minimum_amplitude)
             kept = 0

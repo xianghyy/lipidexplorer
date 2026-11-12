@@ -49,6 +49,17 @@ class GNNConfig:
     parent_diff_lambda_max: float = 2000.0
 
 
+def load_default_ontology_vocab() -> dict[str, list[str]]:
+    vocab_p = Path(__file__).parent / "ontology_vocab.json"
+    if vocab_p.exists():
+        try:
+            with open(vocab_p, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"class": [], "subclass": [], "adduct": []}
+
+
 @dataclass
 class PoolingFusionConfig:
     pool_heads: int = 4
@@ -64,6 +75,9 @@ class PoolingFusionConfig:
     tau: float = 1.0                     # Active temperature
     topk_k: int = 3                      # for topk_mean mode
     fusion_mode: str = "candidate_level" # "candidate_level" or "legacy_csa_level"
+    fusion_head: str = "residual"        # "residual" | "gated_mlp" | "neural_only"
+    use_ontology_embedding: bool = False # Whether to inject discrete class/subclass/adduct embedding lookup
+    zero_match_residual_zero: bool = True # Graceful fallback to baseline when 0 fragment matches (preserving precursor evidence)
 
 
 @dataclass
@@ -118,7 +132,7 @@ class TrainConfig:
 @dataclass
 class RerankConfig:
     architecture_version: str = "rerank_v4"
-    candidate_vocabulary: dict[str, list[str]] = field(default_factory=lambda: {"class": [], "subclass": [], "adduct": []})
+    candidate_vocabulary: dict[str, list[str]] = field(default_factory=load_default_ontology_vocab)
     budget: BudgetConfig = field(default_factory=BudgetConfig)
     spectrum_encoder: SpectrumEncoderConfig = field(default_factory=SpectrumEncoderConfig)
     gnn: GNNConfig = field(default_factory=GNNConfig)

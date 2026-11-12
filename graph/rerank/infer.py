@@ -129,16 +129,22 @@ class RerankInferenceEngine:
                     if self.cfg.budget.max_encoder_peaks > 0:
                         retained = sorted(retained, key=lambda p:p.intensity, reverse=True)[:self.cfg.budget.max_encoder_peaks]
                     retained_uids = {p.peak_uid for p in retained}
-                    candidate_items = [{
-                        "candidate_uid": gb.candidate_uid[i],
-                        "csa_key": list(gb.csa_keys[int(gb.graph_to_csa[i])]),
-                        "baseline_score": float(gb.baseline_final_scores[i]),
-                        "residual": float(out.r_C[i]),
-                        "fused_score": float(out.s_C[i]),
-                        "neural_valid": bool(out.candidate_neural_valid[i]),
-                        "graph_evidence_valid": bool(gb.graph_neural_valid[i]),
-                        "chain_bindings": bindings.get(gb.candidate_uid[i], {}),
-                    } for i in candidate_indices]
+                    candidate_items = []
+                    for i in candidate_indices:
+                        has_match_ev = bool(gb.graph_match_valid[i]) if (hasattr(gb, "graph_match_valid") and gb.graph_match_valid is not None) else (len(gb.cand_matched_peak_indices[i]) > 0)
+                        has_theory_ev = bool(gb.graph_theory_valid[i]) if (hasattr(gb, "graph_theory_valid") and gb.graph_theory_valid is not None) else bool(gb.graph_neural_valid[i])
+                        candidate_items.append({
+                            "candidate_uid": gb.candidate_uid[i],
+                            "csa_key": list(gb.csa_keys[int(gb.graph_to_csa[i])]),
+                            "baseline_score": float(gb.baseline_final_scores[i]),
+                            "residual": float(out.r_C[i]),
+                            "fused_score": float(out.s_C[i]),
+                            "neural_valid": bool(out.candidate_neural_valid[i]),
+                            "theory_valid": has_theory_ev,
+                            "matched_evidence_valid": has_match_ev,
+                            "graph_evidence_valid": has_match_ev,
+                            "chain_bindings": bindings.get(gb.candidate_uid[i], {}),
+                        })
                     cand_order = ranked_indices([x["fused_score"] for x in candidate_items],
                                                 [x["baseline_score"] for x in candidate_items],
                                                 [int(gb.baseline_orders[i]) for i in candidate_indices],

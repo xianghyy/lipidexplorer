@@ -516,16 +516,23 @@ def process_single_rule_task(
         _theoretical_mz_cache: dict[tuple, tuple[float, ...]] = {}
         _peak_match_cache: dict[float, Ms2Peak | None] = {}
         _post_score_factor_cache: dict[tuple, float] = {}
-        ordered_candidates = list(
-            filter_candidates_by_precursor(
-                cands,
-                precursor_mz_obs=inp.precursor_mz,
-                tol_ppm=float(wide_gate_ppm),
+        _post_factor_key_cache: dict[tuple[int, int], tuple] = {}
+        if cands and hasattr(cands[0], "ppm"):
+            ordered_candidates = [(c, c.ppm) for c in cands]
+            _cand_seq = cands
+        else:
+            ordered_candidates = list(
+                filter_candidates_by_precursor(
+                    cands,
+                    precursor_mz_obs=inp.precursor_mz,
+                    tol_ppm=float(wide_gate_ppm),
+                )
             )
-        )
+            _cand_seq = [candidate for candidate, _ in ordered_candidates]
+
         batch_scores = score_rule_candidates_by_ms2(
             rule,
-            candidates=[candidate for candidate, _ in ordered_candidates],
+            candidates=_cand_seq,
             ms2_peaks=score_peaks,
             product_tol_ppm=inp.product_tol_ppm,
             product_threshold=inp.product_threshold,
@@ -536,19 +543,33 @@ def process_single_rule_task(
         # If candidates found (Step 2 succeeded).  The batch result is ordered
         # exactly like ``ordered_candidates``; ``None`` retains the original
         # scalar path without changing any downstream scoring/ranking code.
+        _zero_score_cap = max(int(getattr(inp, "top_n", 50)), 50)
+        _zero_score_count = 0
+        _layout_candidate_counts: dict[tuple, int] = {}
+        _layout_cap = max(int(getattr(inp, "top_n", 50)) * 2, 100)
+        _has_rule_conds = bool(getattr(rule, "evidence_conditions", None))
+        _base_fa_chain = int(getattr(rule, "fa_chain", 0) or 0)
+
         for candidate_index, (cand, ppm) in enumerate(ordered_candidates):
             candidate_sum_c = getattr(cand, "candidate_sum_c", None)
             candidate_sum_u = getattr(cand, "candidate_sum_u", None)
 
             if batch_scores is not None:
                 s = batch_scores[candidate_index]
-                # The batch scorer already evaluated this candidate. Downstream
-                # evidence checks only read these bindings; retain their exact
-                # ordered values without materialising four duplicate dicts.
-                variables = getattr(cand, "variables_formula", {}) or {}
-                variables_smiles = getattr(cand, "variables_smiles", {}) or {}
-                variables_mass = getattr(cand, "variables_mass", {}) or {}
-                variables_sub_key = getattr(cand, "variables_sub_key", {}) or {}
+                _total_score_raw = float(getattr(s, "total_score", 0.0))
+                if _total_score_raw == 0.0:
+                    if abs(float(ppm)) > float(inp.precursor_tol_ppm):
+                        continue
+                    _zero_score_count += 1
+                    if _zero_score_count > _zero_score_cap:
+                        continue
+                if _has_rule_conds:
+                    variables = getattr(cand, "variables_formula", {}) or {}
+                    variables_smiles = getattr(cand, "variables_smiles", {}) or {}
+                    variables_mass = getattr(cand, "variables_mass", {}) or {}
+                    variables_sub_key = getattr(cand, "variables_sub_key", {}) or {}
+                else:
+                    variables = variables_smiles = variables_mass = variables_sub_key = None
             else:
                 variables = dict(getattr(cand, "variables_formula", {}) or {})
                 variables_smiles = dict(getattr(cand, "variables_smiles", {}) or {})
@@ -585,7 +606,7 @@ def process_single_rule_task(
             # three chain neutral losses).  Apply only when the XML rule
             # explicitly declares such a condition; existing rules retain
             # their historical scoring behaviour.
-            if not _candidate_passes_evidence(
+            if _has_rule_conds and not _candidate_passes_evidence(
                 rule,
                 s,
                 inp,
@@ -598,20 +619,24 @@ def process_single_rule_task(
             ):
                 continue
 
-            # Zero-MS2-score guard: when no product ions matched at all, a wide
-            # precursor gate (wide_gate_ppm >> precursor_tol_ppm) can let in
-            # off-mass candidates that happen to score marginally above zero due
-            # to noise.  Require the stricter precursor_tol_ppm in this case to
-            # prevent completely unrelated lipid classes (e.g. Hex2Cer) from
-            # taking top rank when the true candidate scores zero.
-            _total_score_raw = float(getattr(s, "total_score", 0.0))
-            if _total_score_raw == 0.0 and abs(float(ppm)) > float(inp.precursor_tol_ppm):
-                continue
+            if batch_scores is None:
+                _total_score_raw = float(getattr(s, "total_score", 0.0))
+                if _total_score_raw == 0.0 and abs(float(ppm)) > float(inp.precursor_tol_ppm):
+                    continue
+                if _total_score_raw == 0.0:
+                    _zero_score_count += 1
+                    if _zero_score_count > _zero_score_cap:
+                        continue
 
             # MG/DG/TG total_score is already the complete path-evidence score.
             # Do not apply the legacy FA/NL priors, adduct bonuses, class
             # multipliers or a continuous precursor-ppm weight a second time.
             if str(getattr(rule, "class_key", "") or "") in {"MG", "DG", "TG"}:
+                _layout_id = (round(_total_score_raw, 6), ())
+                _c_cnt = _layout_candidate_counts.get(_layout_id, 0)
+                if _c_cnt >= _layout_cap:
+                    continue
+                _layout_candidate_counts[_layout_id] = _c_cnt + 1
                 results.append(
                     (
                         adduct_tok,
@@ -632,20 +657,31 @@ def process_single_rule_task(
             _matched_tuple = getattr(s, "matched", ()) or ()
             _expected_chain_evidence = _expected_chain_evidence_count(
                 rule, variables_sub_key
-            )
-            _post_factor_key = (
-                int(_expected_chain_evidence),
-                tuple(
-                    sorted(
-                        (
-                            str(getattr(_m, "product_key", "") or ""),
-                            float(getattr(_m, "observed_mz", 0.0) or 0.0),
-                            float(getattr(_m, "intensity", 0.0) or 0.0),
+            ) if variables_sub_key is not None else _base_fa_chain
+            _matched_tuple_id = id(_matched_tuple)
+            _pfk_cache_key = (_matched_tuple_id, int(_expected_chain_evidence))
+            _post_factor_key = _post_factor_key_cache.get(_pfk_cache_key)
+            if _post_factor_key is None:
+                _post_factor_key = (
+                    int(_expected_chain_evidence),
+                    tuple(
+                        sorted(
+                            (
+                                str(getattr(_m, "product_key", "") or ""),
+                                float(getattr(_m, "observed_mz", 0.0) or 0.0),
+                                float(getattr(_m, "intensity", 0.0) or 0.0),
+                            )
+                            for _m in _matched_tuple
                         )
-                        for _m in _matched_tuple
-                    )
-                ),
-            )
+                    ),
+                )
+                _post_factor_key_cache[_pfk_cache_key] = _post_factor_key
+            _layout_id = (round(_total_score_raw, 6), _post_factor_key)
+            _c_cnt = _layout_candidate_counts.get(_layout_id, 0)
+            if _c_cnt >= _layout_cap:
+                continue
+            _layout_candidate_counts[_layout_id] = _c_cnt + 1
+
             _cached_post_factor = _post_score_factor_cache.get(_post_factor_key)
             if _cached_post_factor is not None:
                 _ppm_w = _ppm_weight_func(float(ppm), ppm_sigma)

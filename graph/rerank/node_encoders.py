@@ -124,9 +124,9 @@ class EdgeEncoders(nn.Module):
         super().__init__()
         self.edge_dim = edge_dim
 
-        # MATCH raw: 2D ppm
+        # MATCH raw: 3D ppm [signed_ppm/tol, abs_ppm/tol, is_missing]
         self.match_encoder = nn.Sequential(
-            nn.Linear(2, edge_dim),
+            nn.Linear(3, edge_dim),
             nn.GELU(),
             nn.Linear(edge_dim, edge_dim),
         )
@@ -147,7 +147,7 @@ class EdgeEncoders(nn.Module):
 
     def encode_edges(
         self,
-        raw_match: Tensor,   # [Em, 2]
+        raw_match: Tensor,   # [Em, 3] (or [Em, 2] for backward compatibility)
         raw_parent: Tensor,  # [Ep, 32]
         raw_chain: Tensor,   # [Ec, 2]
         edge_type: LongTensor,
@@ -157,6 +157,11 @@ class EdgeEncoders(nn.Module):
         E = edge_type.numel()
         if E == 0:
             return torch.zeros((0, self.edge_dim), dtype=torch.float32, device=edge_type.device)
+
+        # Backward compatibility: if raw_match is 2D, append is_missing = 0.0
+        if raw_match.numel() > 0 and raw_match.shape[-1] == 2:
+            pad = torch.zeros((*raw_match.shape[:-1], 1), dtype=raw_match.dtype, device=raw_match.device)
+            raw_match = torch.cat([raw_match, pad], dim=-1)
 
         # Encode type-specific pools
         m_emb = self.match_encoder(raw_match) if raw_match.numel() > 0 else torch.zeros((0, self.edge_dim), device=edge_type.device)

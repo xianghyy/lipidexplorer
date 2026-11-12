@@ -15,7 +15,103 @@ from .peak_detection import detect_peaks
 from .kernels import compile_scalar, NUMBA_AVAILABLE
 
 if NUMBA_AVAILABLE:
+    import numba as _numba
     from .kernels import _detect_peaks_kernel, _detect_model_peaks_kernel
+
+    @_numba.njit(cache=True, nogil=True)
+    def _inverse_kernel(mat):
+        n = mat.shape[0]
+        a = mat.copy()
+        scale = np.empty(n, dtype=np.float64)
+        order = np.arange(n)
+        reverse = 1.0
+        for i in range(n):
+            largest = 0.0
+            for j in range(n):
+                v = abs(a[i, j])
+                if v > largest:
+                    largest = v
+            if largest == 0.0:
+                return np.empty((0, 0), dtype=np.float64), False
+            scale[i] = 1.0 / largest
+
+        for j in range(n):
+            imax = j
+            for i in range(j):
+                value = a[i, j]
+                for k in range(i):
+                    value -= a[i, k] * a[k, j]
+                a[i, j] = value
+            largest = 0.0
+            for i in range(j, n):
+                value = a[i, j]
+                for k in range(j):
+                    value -= a[i, k] * a[k, j]
+                a[i, j] = value
+                scaled = scale[i] * abs(value)
+                if scaled >= largest:
+                    largest = scaled
+                    imax = i
+            if j != imax:
+                for k in range(n):
+                    tmp = a[j, k]
+                    a[j, k] = a[imax, k]
+                    a[imax, k] = tmp
+                tmp_s = scale[j]
+                scale[j] = scale[imax]
+                scale[imax] = tmp_s
+                tmp_o = order[j]
+                order[j] = order[imax]
+                order[imax] = tmp_o
+                reverse = -reverse
+            if a[j, j] == 0.0:
+                a[j, j] = 1e-10
+            factor = 1.0 / a[j, j]
+            for i in range(j + 1, n):
+                a[i, j] *= factor
+
+        determinant = reverse
+        for i in range(n):
+            determinant *= a[i, i]
+        if determinant == 0.0:
+            return np.empty((0, 0), dtype=np.float64), False
+
+        inv = np.zeros((n, n), dtype=np.float64)
+        x = np.empty(n, dtype=np.float64)
+        for col in range(n):
+            for i in range(n):
+                x[i] = 1.0 if col == order[i] else 0.0
+            for i in range(1, n):
+                value = x[i]
+                for j in range(i):
+                    value -= a[i, j] * x[j]
+                x[i] = value
+            x[n - 1] /= a[n - 1, n - 1]
+            for i in range(n - 2, -1, -1):
+                value = x[i]
+                for j in range(i + 1, n):
+                    value -= a[i, j] * x[j]
+                x[i] = value / a[i, i]
+            for i in range(n):
+                inv[i, col] = x[i]
+        return inv, True
+
+    @_numba.njit(cache=True, nogil=True)
+    def _build_basis_matrix_kernel(basis: np.ndarray) -> np.ndarray:
+        m = basis.shape[0]
+        n = basis.shape[1]
+        mat = np.empty((m, m), dtype=np.float64)
+        for i in range(m):
+            for j in range(m):
+                total = 0.0
+                if i == j:
+                    for k in range(n):
+                        total += math.pow(float(basis[i, k]), 2.0)
+                else:
+                    for k in range(n):
+                        total += float(basis[i, k]) * float(basis[j, k])
+                mat[i, j] = total
+        return mat
 
 
 def single(x):
@@ -24,6 +120,11 @@ def single(x):
 
 def _inverse(matrix):
     """MatrixCalculate.MatrixDecompose / DeterminantA / MatrixInverse."""
+    if NUMBA_AVAILABLE:
+        inv, ok = _inverse_kernel(np.asarray(matrix, dtype=np.float64))
+        if not ok:
+            return None
+        return inv.tolist()
     a = [list(row) for row in matrix]
     n = len(a)
     scale, order = [], list(range(n))
@@ -167,20 +268,36 @@ def fit_spectrum(vectors, pattern, top, chromatograms, masses, *, array_output=F
     basis = [target] + [np.asarray(vectors[key], dtype=np.float32).astype(np.float64)
                         for key in _NEIGHBORS[pattern]]
     basis += [[float(i) for i in range(n)], [1.0] * n]
-    matrix = [[_inner(a, b, i == j) for j, b in enumerate(basis)] for i, a in enumerate(basis)]
-    inverse = _inverse(matrix)
-    if inverse is None:
-        if pattern == 'C':
+    basis_arr = np.asarray(basis, dtype=np.float64)
+    if NUMBA_AVAILABLE:
+        matrix = _build_basis_matrix_kernel(basis_arr)
+        inverse_arr, ok = _inverse_kernel(matrix)
+        if not ok:
+            if pattern == 'C':
+                return None
+            return fit_spectrum(vectors, _FALLBACK[pattern], top, chromatograms, masses,
+                array_output=array_output, baseline_times=baseline_times, amplitude_cutoff=amplitude_cutoff)
+        if not len(chromatograms):
             return None
-        return fit_spectrum(vectors, _FALLBACK[pattern], top, chromatograms, masses,
-            array_output=array_output, baseline_times=baseline_times, amplitude_cutoff=amplitude_cutoff)
-    if not len(chromatograms):
-        return None
-    # Convert once for the whole spectrum rather than once per ion/basis dot.
-    rows = _fit_products_compiled(np.asarray(basis, dtype=np.float64),
-        np.asarray(inverse, dtype=np.float64), top,
-        np.asarray(chromatograms, dtype=np.float64), np.asarray(masses, dtype=np.float64),
-        pattern == 'ABCDE', baseline_times, amplitude_cutoff)
+        rows = _fit_products_compiled(basis_arr,
+            inverse_arr, top,
+            np.asarray(chromatograms, dtype=np.float64), np.asarray(masses, dtype=np.float64),
+            pattern == 'ABCDE', baseline_times, amplitude_cutoff)
+    else:
+        matrix = [[_inner(a, b, i == j) for j, b in enumerate(basis)] for i, a in enumerate(basis)]
+        inverse = _inverse(matrix)
+        if inverse is None:
+            if pattern == 'C':
+                return None
+            return fit_spectrum(vectors, _FALLBACK[pattern], top, chromatograms, masses,
+                array_output=array_output, baseline_times=baseline_times, amplitude_cutoff=amplitude_cutoff)
+        if not len(chromatograms):
+            return None
+        # Convert once for the whole spectrum rather than once per ion/basis dot.
+        rows = _fit_products_compiled(basis_arr,
+            np.asarray(inverse, dtype=np.float64), top,
+            np.asarray(chromatograms, dtype=np.float64), np.asarray(masses, dtype=np.float64),
+            pattern == 'ABCDE', baseline_times, amplitude_cutoff)
     if array_output and len(rows) and np.all(np.isfinite(rows[:, 0])):
         return rows[np.argsort(rows[:, 0], kind='mergesort')]
     spectrum = [(float(row[0]), float(row[1])) for row in rows]

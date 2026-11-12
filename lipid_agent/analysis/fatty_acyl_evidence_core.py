@@ -167,7 +167,7 @@ SULFITE_REPORTER_NEG = MASS_H + MASS_S + 3 * MASS_O + MASS_ELECTRON
 
 # ── Chain String Parser & Mass Calculators ──────────────────────────────────
 def parse_chain_string(chain_str: str) -> Tuple[str, int, int]:
-    """Parse chain representation like '16:0', '18:1', 'FA(18:2)', 'O-16:0' into (prefix, carbons, dbs)."""
+    """Parse chain representation like '16:0', '18:1', 'FA(18:2)', 'O-16:0', '8,9-EET' into (prefix, carbons, dbs)."""
     if not chain_str:
         return '', 0, 0
     s = str(chain_str).strip()
@@ -177,6 +177,21 @@ def parse_chain_string(chain_str: str) -> Tuple[str, int, int]:
     m = re.search(r'(\d+)[:_](\d+)', s_clean)
     if m:
         return prefix, int(m.group(1)), int(m.group(2))
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(s) or lookup_subkey_chemistry(s_clean)
+        if info is not None:
+            p_lk, c_lk, db_lk, _ = info
+            return p_lk or prefix, c_lk, db_lk
     return '', 0, 0
 
 
@@ -241,9 +256,30 @@ def extract_candidate_chains(candidate: Dict[str, Any]) -> List[str]:
     c_name = str(candidate.get('name', ''))
     key_id = str(candidate.get('class_keyID') or candidate.get('class_key_id') or '')
     bindings = candidate.get('details', {}).get('variables_sub_key') or {}
+
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+
+    def _is_valid_chain(val_str: str) -> bool:
+        if not val_str:
+            return False
+        if ':' in val_str:
+            return True
+        if lookup_subkey_chemistry is not None:
+            return lookup_subkey_chemistry(val_str) is not None
+        return False
+
     if bindings:
         sorted_keys = sorted(bindings.keys())
-        extracted = [bindings[k] for k in sorted_keys if ':' in str(bindings[k])]
+        extracted = [str(bindings[k]).strip() for k in sorted_keys if _is_valid_chain(str(bindings[k]).strip())]
         if extracted:
             return extracted
 

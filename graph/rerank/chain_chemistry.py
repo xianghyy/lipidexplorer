@@ -92,6 +92,30 @@ def parse_chain_string(chain_str: str) -> dict[str, float]:
         carbon = float(m.group(1))
         double_bonds = float(m.group(2))
     else:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+        if lookup_subkey_chemistry is not None:
+            raw_s = str(chain_str).strip()
+            info = lookup_subkey_chemistry(raw_s) or lookup_subkey_chemistry(s)
+            if info is not None:
+                p_lk, c_lk, db_lk, ox_lk = info
+                return {
+                    "carbon": float(c_lk),
+                    "double_bonds": float(db_lk),
+                    "is_acyl": 1.0 if not p_lk else 0.0,
+                    "is_sphingoid": 1.0 if p_lk in ("d", "t", "m") else 0.0,
+                    "is_ether_alkyl": 1.0 if p_lk == "O-" else 0.0,
+                    "is_ether_alkenyl": 1.0 if p_lk == "P-" else 0.0,
+                    "is_dicarboxyl": 1.0 if raw_s.endswith("COOH") else 0.0,
+                    "is_aldehyde": 1.0 if raw_s.endswith("CHO") else 0.0,
+                    "hydroxyl_count": float(ox_lk),
+                    "parse_valid": 1.0,
+                }
         # Never invent a carbon number for an unsupported chemical name.
         return parse_chain_string("")
 

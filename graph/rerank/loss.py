@@ -67,12 +67,34 @@ class ListwiseRankingLoss(nn.Module):
         self,
         res_lambda: float = 1e-3,
         temperature: float = 1.0,
+        molecular_lambda: float = 1.0,
     ) -> None:
         super().__init__()
         if temperature <= 0 or res_lambda < 0:
             raise ValueError('Loss temperature must be positive and residual penalty nonnegative')
         self.res_lambda = res_lambda
         self.temperature = temperature
+        self.molecular_lambda = molecular_lambda
+
+    def compute_rank_loss(
+        self,
+        scores: Tensor,               # [K] fused scores/logits
+        target_indices: Sequence[int],# 0-based indices of ground-truth items
+    ) -> tuple[Tensor, bool]:
+        """Compute pure listwise ranking loss: logsumexp(all) - logsumexp(targets)."""
+        device = scores.device
+        if any(i < 0 or i >= scores.shape[0] for i in target_indices):
+            raise ValueError('Ranking target index outside candidate pool')
+        target_indices = sorted(set(int(i) for i in target_indices))
+        if not target_indices or scores.shape[0] < 2 or len(set(target_indices)) == scores.shape[0]:
+            zero = torch.tensor(0.0, device=device, requires_grad=True)
+            return zero, False
+
+        logits = scores / self.temperature
+        lse_all = torch.logsumexp(logits, dim=0)
+        target_tensor = logits[list(target_indices)]
+        lse_target = torch.logsumexp(target_tensor, dim=0)
+        return lse_all - lse_target, True
 
     def forward(
         self,
@@ -88,13 +110,8 @@ class ListwiseRankingLoss(nn.Module):
             target_indices: indices in 0..num_csas-1 corresponding to acceptable ground-truth CSAs
         """
         device = s_H.device
-        if any(i < 0 or i >= s_H.shape[0] for i in target_indices):
-            raise ValueError('Ranking target index outside candidate pool')
-        # Acceptable targets form a SET. Duplicated indices would make
-        # logsumexp(logits[targets]) over-count the target mass and can exceed
-        # logsumexp(all), producing a negative loss.
-        target_indices = sorted(set(int(i) for i in target_indices))
-        if not target_indices or s_H.shape[0] < 2 or len(set(target_indices)) == s_H.shape[0]:
+        rank_loss, is_valid = self.compute_rank_loss(s_H, target_indices)
+        if not is_valid:
             zero = torch.tensor(0.0, device=device, requires_grad=True)
             return RankingLossOutput(
                 total_loss=zero,
@@ -104,19 +121,8 @@ class ListwiseRankingLoss(nn.Module):
                 audit_reason="invalid_targets_or_csas",
             )
 
-        logits = s_H / self.temperature  # [num_csas]
-        lse_all = torch.logsumexp(logits, dim=0)
-
-        # Target logits
-        target_tensor = logits[list(target_indices)]
-        lse_target = torch.logsumexp(target_tensor, dim=0)
-
-        # L_rank = -log sum_{y in Y} P(y | S) = logsumexp(all) - logsumexp(target)
-        rank_loss = lse_all - lse_target
-
         # L_res = mean(r_H^2)
-        res_loss = torch.mean(r_H**2)
-
+        res_loss = torch.mean(r_H**2) if r_H.numel() > 0 else torch.tensor(0.0, device=device)
         total_loss = rank_loss + self.res_lambda * res_loss
 
         return RankingLossOutput(

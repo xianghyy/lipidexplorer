@@ -61,7 +61,7 @@ class CandidateLocalGraph:
     # MATCH (P -> F)
     match_src_p: LongTensor       # [Em]
     match_dst_f: LongTensor       # [Em]
-    match_attr: Tensor            # [Em, 2] [ppm/tol, |ppm|/tol]
+    match_attr: Tensor            # [Em, 3] [ppm/tol, |ppm|/tol, is_missing]
 
     # RULE_PARENT (F_parent -> F_child)
     parent_src_f: LongTensor      # [Ep]
@@ -73,8 +73,11 @@ class CandidateLocalGraph:
     chain_dst_r: LongTensor       # [Ec]
     chain_attr: Tensor            # [Ec, 2] [is_direct, is_inherited]
 
-    # Validity flag for empty-fragment candidate invalidation
-    neural_valid: bool = True
+    # Validity flags
+    theory_valid: bool = True            # Whether theoretical fragments exist
+    matched_evidence_valid: bool = False # Whether at least one fragment matched a peak
+    chain_evidence_valid: bool = False   # Whether candidate has chain information
+    neural_valid: bool = True            # Candidate can be evaluated by neural reranker
 
 
 def build_candidate_local_graph(
@@ -150,19 +153,28 @@ def build_candidate_local_graph(
     for f_idx, f in enumerate(valid_fragments):
         if f.matched_peak_uid and f.matched_peak_uid in peak_map:
             p_idx = peak_map[f.matched_peak_uid]
-            ppm_val = float(f.signed_ppm) if f.signed_ppm is not None else 0.0
-            e1 = max(-1.0, min(1.0, ppm_val / tol_ppm))
-            e2 = max(0.0, min(1.0, abs(ppm_val) / tol_ppm))
+            if f.signed_ppm is not None and math.isfinite(f.signed_ppm):
+                ppm_val = float(f.signed_ppm)
+                e1 = max(-1.0, min(1.0, ppm_val / tol_ppm))
+                e2 = max(0.0, min(1.0, abs(ppm_val) / tol_ppm))
+                is_missing = 0.0
+            else:
+                # Do NOT treat missing ppm as perfect 0.0 ppm match!
+                # Explicitly signal missing error with neutral signed error (0.0),
+                # maximal tolerance absolute error (1.0), and missing indicator (1.0).
+                e1 = 0.0
+                e2 = 1.0
+                is_missing = 1.0
             m_src_p.append(p_idx)
             m_dst_f.append(f_idx)
-            m_attrs.append([e1, e2])
+            m_attrs.append([e1, e2, is_missing])
 
     match_src_p = torch.tensor(m_src_p, dtype=torch.long)
     match_dst_f = torch.tensor(m_dst_f, dtype=torch.long)
     match_attr = (
         torch.tensor(m_attrs, dtype=torch.float32)
         if m_attrs
-        else torch.zeros((0, 2), dtype=torch.float32)
+        else torch.zeros((0, 3), dtype=torch.float32)
     )
 
     # RULE_PARENT: F_parent -> F_child
@@ -262,6 +274,9 @@ def build_candidate_local_graph(
         chain_src_f=chain_src_f,
         chain_dst_r=chain_dst_r,
         chain_attr=chain_attr,
+        theory_valid=(num_fragments > 0),
+        matched_evidence_valid=(len(m_src_p) > 0),
+        chain_evidence_valid=(num_chains > 0),
         neural_valid=(num_fragments > 0),
     )
 
@@ -315,6 +330,11 @@ class CandidateGraphBatch:
     # Peak indices matched by each candidate within its spectrum
     cand_matched_peak_indices: list[list[int]] = field(default_factory=list)  # len G
 
+    # Evidence breakdown flags
+    graph_theory_valid: BoolTensor | None = None   # [G]
+    graph_match_valid: BoolTensor | None = None    # [G]
+    graph_chain_valid: BoolTensor | None = None    # [G]
+
     def to(self, device: torch.device | str) -> CandidateGraphBatch:
         """Transfer all batch tensors to target device."""
         self.graph_to_spectrum = self.graph_to_spectrum.to(device)
@@ -323,6 +343,12 @@ class CandidateGraphBatch:
         self.baseline_final_scores = self.baseline_final_scores.to(device)
         self.baseline_orders = self.baseline_orders.to(device)
         self.graph_neural_valid = self.graph_neural_valid.to(device)
+        if self.graph_theory_valid is not None:
+            self.graph_theory_valid = self.graph_theory_valid.to(device)
+        if self.graph_match_valid is not None:
+            self.graph_match_valid = self.graph_match_valid.to(device)
+        if self.graph_chain_valid is not None:
+            self.graph_chain_valid = self.graph_chain_valid.to(device)
         self.node_type = self.node_type.to(device)
         self.node_graph_index = self.node_graph_index.to(device)
         self.peak_global_peak_idx = self.peak_global_peak_idx.to(device)
@@ -529,6 +555,9 @@ def collate_candidate_graphs(
         baseline_final_scores=torch.tensor([g.baseline_final_score for g in graphs], dtype=torch.float64),
         baseline_orders=torch.tensor([g.baseline_order for g in graphs], dtype=torch.long),
         graph_neural_valid=torch.tensor([bool(getattr(g, "neural_valid", True)) for g in graphs], dtype=torch.bool),
+        graph_theory_valid=torch.tensor([bool(getattr(g, "theory_valid", getattr(g, "neural_valid", True))) for g in graphs], dtype=torch.bool),
+        graph_match_valid=torch.tensor([bool(getattr(g, "matched_evidence_valid", False)) for g in graphs], dtype=torch.bool),
+        graph_chain_valid=torch.tensor([bool(getattr(g, "chain_evidence_valid", False)) for g in graphs], dtype=torch.bool),
         num_nodes=num_total_nodes,
         node_type=torch.cat(node_types_list) if node_types_list else torch.zeros(0, dtype=torch.long),
         node_graph_index=node_graph_idx_t,
@@ -544,7 +573,7 @@ def collate_candidate_graphs(
         edge_src=edge_src_t,
         edge_dst=edge_dst_t,
         edge_type=torch.cat(edge_type_list) if edge_type_list else torch.zeros(0, dtype=torch.long),
-        edge_raw_match_attr=torch.cat(match_attrs_list, dim=0) if match_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
+        edge_raw_match_attr=torch.cat(match_attrs_list, dim=0) if match_attrs_list else torch.zeros((0, 3), dtype=torch.float32),
         edge_raw_parent_attr=torch.cat(parent_attrs_list, dim=0) if parent_attrs_list else torch.zeros((0, 32), dtype=torch.float32),
         edge_raw_chain_attr=torch.cat(chain_attrs_list, dim=0) if chain_attrs_list else torch.zeros((0, 2), dtype=torch.float32),
         edge_attr_idx=torch.cat(edge_attr_idx_list) if edge_attr_idx_list else torch.zeros(0, dtype=torch.long),

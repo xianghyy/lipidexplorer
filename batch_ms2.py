@@ -19,11 +19,12 @@ from typing import Iterable, Mapping, Sequence
 
 try:  # Rulelib remains usable in environments without NumPy.
     import numpy as np
+
 except Exception:  # pragma: no cover - exercised only in minimal deployments
     np = None  # type: ignore[assignment]
 
 from .formula import _ELECTRON_MASS, Formula, parse_formula, neutral_mass_from_ion_mz
-from .smiles_formula import smiles_to_formula
+from .smiles_formula import smiles_to_formula, _smiles_atom_items
 from .model import AdductIon, LipidIonCondition, ProductIon
 from .ms2_match import (
     ExprContext,
@@ -44,10 +45,21 @@ from .ms2_match import (
 from .predict_schema import Ms2Peak
 from .precursor_candidate import PrecursorCandidateRef
 
+try:
+    from .ms2_kernel import numba_nearest_peaks, precompute_peaks_tuple, numba_group_layouts
+except Exception:
+    try:
+        from ms2_kernel import numba_nearest_peaks, precompute_peaks_tuple, numba_group_layouts
+    except Exception:
+        numba_nearest_peaks = None
+        precompute_peaks_tuple = None
+        numba_group_layouts = None
+
+
 
 _DISABLE_VALUES = {"0", "false", "no", "off"}
-_MIN_CANDIDATES = 128
-_MIN_CANDIDATE_TARGETS = 8_192
+_MIN_CANDIDATES = 8
+_MIN_CANDIDATE_TARGETS = 64
 
 
 class _BatchFallback(RuntimeError):
@@ -334,69 +346,102 @@ def _compile_plans(
     # Prove element feasibility for the whole linear plan, not just eight
     # sampled candidates. Otherwise batching could reintroduce a fixed C19 or
     # N3 diagnostic into a C18 or N1 member after the scalar guard rejected it.
-    prep=getattr(first_candidate,'prep',None)
-    site_names=set(re.findall(r'\$\{(R\d+)\}',rule.base_structure or ''))
-    option_atoms={}
-    reference_atoms={}
-    candidate_bindings=[_candidate_mapping(c,'variables_smiles') or {} for c in candidates]
-    joined_atoms={}
-    joined_deltas={}
-    for site in site_names:
-        reference_smiles=(context.variables_smiles or {}).get(site)
-        if not reference_smiles:
-            raise _BatchFallback('missing reference element composition')
-        reference_atoms[site]=dict(smiles_to_formula(reference_smiles).atoms)
-        if prep is not None and not candidates:
-            smiles_options={o.smiles for o in prep.options.get(site,())}
-        else:
-            smiles_options={binding.get(site) for binding in candidate_bindings}
-        if not smiles_options or None in smiles_options:
-            raise _BatchFallback('missing option element composition')
-        option_atoms[site]=[dict(smiles_to_formula(s).atoms) for s in smiles_options]
-        if candidates:
-            lookup={s:dict(smiles_to_formula(s).atoms) for s in smiles_options}
-            joined_atoms[site]=[lookup[binding[site]] for binding in candidate_bindings]
+    prep = getattr(first_candidate, "prep", None)
+    site_names = set(re.findall(r"\$\{(R\d+)\}", rule.base_structure or ""))
+    option_atoms = {}
+    reference_atoms = {}
+    site_indices_map = {}
+    site_opt_atoms = {}
+    use_fast_prep = (
+        prep is not None
+        and candidates
+        and hasattr(first_candidate, "option_indices")
+        and all(hasattr(c, "option_indices") for c in candidates[:10])
+    )
 
-    def prove_atom_bounds(product,coefficients,reference_mz):
+    if use_fast_prep:
+        for site in site_names:
+            reference_smiles = (context.variables_smiles or {}).get(site)
+            if not reference_smiles:
+                raise _BatchFallback("missing reference element composition")
+            reference_atoms[site] = dict(smiles_to_formula(reference_smiles).atoms)
+            opts = prep.options.get(site, ())
+            if not opts:
+                raise _BatchFallback("missing option element composition")
+            site_pos = prep.needed.index(site)
+            site_indices_map[site] = np.fromiter(
+                (c.option_indices[site_pos] for c in candidates),
+                dtype=np.int32,
+                count=len(candidates),
+            )
+            _prep_key = (id(prep), site)
+            if _prep_key not in _PREP_SITE_OPT_CACHE:
+                _PREP_SITE_OPT_CACHE[_prep_key] = [dict(_smiles_atom_items(o.smiles)) for o in opts]
+            site_opt_atoms[site] = _PREP_SITE_OPT_CACHE[_prep_key]
+            option_atoms[site] = site_opt_atoms[site]
+    else:
+        candidate_bindings = [_candidate_mapping(c, "variables_smiles") or {} for c in candidates]
+        joined_atoms = {}
+        for site in site_names:
+            reference_smiles = (context.variables_smiles or {}).get(site)
+            if not reference_smiles:
+                raise _BatchFallback("missing reference element composition")
+            reference_atoms[site] = dict(smiles_to_formula(reference_smiles).atoms)
+            if prep is not None and not candidates:
+                smiles_options = {o.smiles for o in prep.options.get(site, ())}
+            else:
+                smiles_options = {binding.get(site) for binding in candidate_bindings}
+            if not smiles_options or None in smiles_options:
+                raise _BatchFallback("missing option element composition")
+            option_atoms[site] = [dict(smiles_to_formula(s).atoms) for s in smiles_options]
+            if candidates:
+                lookup = {s: dict(smiles_to_formula(s).atoms) for s in smiles_options}
+                joined_atoms[site] = [lookup[binding[site]] for binding in candidate_bindings]
+
+    joined_deltas = {}
+
+    def prove_atom_bounds(product, coefficients, reference_mz):
         if context.source_atoms is None:
-            raise _BatchFallback('missing precursor element composition')
-        smiles=tuple(sorted((context.variables_smiles or {}).items()))
-        formulas=tuple(sorted((context.variables or {}).items()))
-        adduct_formula=adduct_ion.formula if '$AI' in product.expression else None
-        atoms=_direct_expression_atom_formula(product.expression,smiles,formulas,adduct_formula)
-        mass=neutral_mass_from_ion_mz(reference_mz,product.charge or 1)
-        if atoms is None or abs(Formula(dict(atoms)).exact_mass()-mass)>1e-7:
-            raise _BatchFallback('unproved direct element expression')
-        product_atoms=dict(atoms);coef=dict(coefficients)
-        base_counts={site:len(re.findall(r'\$\{'+site+r'\}',rule.base_structure or '')) for site in site_names}
-        elements=set(product_atoms)|set(context.source_atoms)
+            raise _BatchFallback("missing precursor element composition")
+        smiles = tuple(sorted((context.variables_smiles or {}).items()))
+        formulas = tuple(sorted((context.variables or {}).items()))
+        adduct_formula = adduct_ion.formula if "$AI" in product.expression else None
+        atoms = _direct_expression_atom_formula(product.expression, smiles, formulas, adduct_formula)
+        mass = neutral_mass_from_ion_mz(reference_mz, product.charge or 1)
+        if atoms is None or abs(Formula(dict(atoms)).exact_mass() - mass) > 1e-7:
+            raise _BatchFallback("unproved direct element expression")
+        product_atoms = dict(atoms)
+        coef = dict(coefficients)
+        base_counts = {site: len(re.findall(r"\$\{" + site + r"\}", rule.base_structure or "")) for site in site_names}
+        elements = set(product_atoms) | set(context.source_atoms)
         elements.update(e for options in option_atoms.values() for a in options for e in a)
         for element in elements:
             if candidates:
-                # Use the same proven affine atom relation on the actual
-                # mass-window join. Independent minima across every library
-                # option invent combinations absent from this candidate batch
-                # and can needlessly force millions of scalar target checks.
-                product_counts=np.full(len(candidates),product_atoms.get(element,0),dtype=np.int64)
-                remaining_counts=np.full(len(candidates),context.source_atoms.get(element,0)-product_atoms.get(element,0),dtype=np.int64)
+                product_counts = np.full(len(candidates), product_atoms.get(element, 0), dtype=np.int64)
+                remaining_counts = np.full(len(candidates), context.source_atoms.get(element, 0) - product_atoms.get(element, 0), dtype=np.int64)
                 for site in site_names:
-                    delta=joined_deltas.get((site,element))
+                    delta = joined_deltas.get((site, element))
                     if delta is None:
-                        delta=np.asarray([a.get(element,0)-reference_atoms[site].get(element,0) for a in joined_atoms[site]],dtype=np.int64)
-                        joined_deltas[(site,element)]=delta
-                    product_counts+=coef.get(site,0)*delta
-                    remaining_counts+=(base_counts[site]-coef.get(site,0))*delta
-                if np.any(product_counts<0) or (element!='H' and np.any(remaining_counts<0)):
-                    raise _BatchFallback('element applicability varies or is not proven')
+                        if site in site_indices_map:
+                            ref_c = reference_atoms[site].get(element, 0)
+                            lut = np.array([a.get(element, 0) - ref_c for a in site_opt_atoms[site]], dtype=np.int64)
+                            delta = lut[site_indices_map[site]]
+                        else:
+                            delta = np.asarray([a.get(element, 0) - reference_atoms[site].get(element, 0) for a in joined_atoms[site]], dtype=np.int64)
+                        joined_deltas[(site, element)] = delta
+                    product_counts += coef.get(site, 0) * delta
+                    remaining_counts += (base_counts[site] - coef.get(site, 0)) * delta
+                if np.any(product_counts < 0) or (element != "H" and np.any(remaining_counts < 0)):
+                    raise _BatchFallback("element applicability varies or is not proven")
                 continue
-            product_min=product_atoms.get(element,0)
-            remaining_min=context.source_atoms.get(element,0)-product_atoms.get(element,0)
+            product_min = product_atoms.get(element, 0)
+            remaining_min = context.source_atoms.get(element, 0) - product_atoms.get(element, 0)
             for site in site_names:
-                deltas=[a.get(element,0)-reference_atoms[site].get(element,0) for a in option_atoms[site]]
-                product_min+=min(coef.get(site,0)*d for d in deltas)
-                remaining_min+=min((base_counts[site]-coef.get(site,0))*d for d in deltas)
-            if product_min<0 or (element!='H' and remaining_min<0):
-                raise _BatchFallback('element applicability varies or is not proven')
+                deltas = [a.get(element, 0) - reference_atoms[site].get(element, 0) for a in option_atoms[site]]
+                product_min += min(coef.get(site, 0) * d for d in deltas)
+                remaining_min += min((base_counts[site] - coef.get(site, 0)) * d for d in deltas)
+            if product_min < 0 or (element != "H" and remaining_min < 0):
+                raise _BatchFallback("element applicability varies or is not proven")
 
     plans: list[_TargetPlan] = []
     references: dict[tuple[str, tuple[object, object]], tuple] = {}
@@ -494,18 +539,31 @@ def _mass_columns(
         key=lambda name: int(name[1:]) if name[1:].isdigit() else name,
     )
     columns: dict[str, np.ndarray] = {}
+    c0 = candidates[0] if candidates else None
+    prep = getattr(c0, "prep", None)
+    use_fast_mass = (
+        prep is not None
+        and hasattr(c0, "option_indices")
+        and all(hasattr(c, "option_indices") for c in candidates[:10])
+    )
     for name in names:
         try:
-            column = np.fromiter(
-                (
-                    float(candidate.option(name).mass)
-                    if bool(getattr(candidate, "is_lightweight_candidate", False))
-                    else float(getattr(candidate, "variables_mass")[name])
-                    for candidate in candidates
-                ),
-                dtype=np.float64,
-                count=len(candidates),
-            )
+            if use_fast_mass and name in prep.options and name in prep.needed:
+                pos = prep.needed.index(name)
+                lut = np.array([float(o.mass) for o in prep.options[name]], dtype=np.float64)
+                indices = np.fromiter((c.option_indices[pos] for c in candidates), dtype=np.int32, count=len(candidates))
+                column = lut[indices]
+            else:
+                column = np.fromiter(
+                    (
+                        float(candidate.option(name).mass)
+                        if bool(getattr(candidate, "is_lightweight_candidate", False))
+                        else float(getattr(candidate, "variables_mass")[name])
+                        for candidate in candidates
+                    ),
+                    dtype=np.float64,
+                    count=len(candidates),
+                )
         except (KeyError, TypeError, ValueError, AttributeError) as exc:
             raise _BatchFallback("incomplete candidate mass column") from exc
         if not bool(np.all(np.isfinite(column))):
@@ -563,12 +621,26 @@ def _nearest_peak_indices(
     peaks: Sequence[Ms2Peak],
     tolerance_ppm: float,
     guard: "np.ndarray",
+    peaks_tuple: tuple | None = None,
 ) -> tuple["np.ndarray", "np.ndarray"]:
     count = len(theory)
     if not peaks:
         return (
             np.full(count, -1, dtype=np.int32),
             np.zeros(count, dtype=np.bool_),
+        )
+
+    if numba_nearest_peaks is not None:
+        if peaks_tuple is None:
+            peaks_tuple = precompute_peaks_tuple(peaks)
+        unique_observed, unique_original, observed = peaks_tuple
+        return numba_nearest_peaks(
+            theory,
+            unique_observed,
+            unique_original,
+            observed,
+            float(tolerance_ppm),
+            guard,
         )
 
     observed = np.asarray([float(peak.mz) for peak in peaks], dtype=np.float64)
@@ -723,6 +795,8 @@ def score_rule_candidates_by_ms2(
             peak_index = spectrum_context.peak_index
             peak_position = spectrum_context.peak_position
 
+        peaks_tuple = precompute_peaks_tuple(peaks) if precompute_peaks_tuple is not None else None
+
         # Product-major NumPy work replaces candidate-major Python expression
         # traversal.  Only numerically ambiguous cells are recomputed by the
         # original scalar functions before their layout value is accepted.
@@ -733,6 +807,7 @@ def score_rule_candidates_by_ms2(
                 peaks,
                 float(product_tol_ppm),
                 guard,
+                peaks_tuple=peaks_tuple,
             )
             audit_indices = set(
                 int(index)
@@ -773,40 +848,68 @@ def score_rule_candidates_by_ms2(
         aggregation_cache: dict[tuple, RuleMs2Score] = {}
         theoretical_cache: dict[tuple, tuple[float, ...]] = {}
         peak_cache: dict[float, Ms2Peak | None] = {}
-        templates: dict[bytes, RuleMs2Score] = {}
         output: list[RuleMs2Score] = []
 
-        for candidate_index, candidate in enumerate(candidates):
-            layout_key = (layout[candidate_index].tobytes(), molecular_layout[candidate_index].tobytes())
-            template = templates.get(layout_key)
-            if template is None:
-                # Validate every first-layout representative with the exact
-                # scalar target functions before allowing any candidate to use
-                # the vector grouping.
+        if numba_group_layouts is not None and count >= 32:
+            rep_indices, group_ids = numba_group_layouts(layout, molecular_layout)
+            templates_by_rep: list[RuleMs2Score] = []
+            for rep_row in rep_indices:
+                rep_cand = candidates[rep_row]
                 exact_row = np.empty(len(plans), dtype=np.int32)
                 for column_index, plan in enumerate(plans):
                     exact_row[column_index], _ = _exact_peak_position(
                         plan,
-                        candidate,
+                        rep_cand,
                         batch=batch,
                         peaks=peaks,
                         peak_index=peak_index,
                         peak_position=peak_position,
                     )
-                if not bool(np.array_equal(exact_row, layout[candidate_index])):
+                if not bool(np.array_equal(exact_row, layout[rep_row])):
                     raise _BatchFallback("representative layout mismatch")
                 template = _score_one(
                     batch,
-                    candidate,
+                    rep_cand,
                     aggregation_cache=aggregation_cache,
                     theoretical_mz_cache=theoretical_cache,
                     peak_match_cache=peak_cache,
                 )
-                templates[layout_key] = template
+                templates_by_rep.append(template)
+            for candidate_index, candidate in enumerate(candidates):
+                gid = group_ids[candidate_index]
+                output.append(
+                    _DeferredRuleMs2Score.from_template(templates_by_rep[gid], batch, candidate)
+                )
+        else:
+            templates: dict[bytes, RuleMs2Score] = {}
+            for candidate_index, candidate in enumerate(candidates):
+                layout_key = (layout[candidate_index].tobytes(), molecular_layout[candidate_index].tobytes())
+                template = templates.get(layout_key)
+                if template is None:
+                    exact_row = np.empty(len(plans), dtype=np.int32)
+                    for column_index, plan in enumerate(plans):
+                        exact_row[column_index], _ = _exact_peak_position(
+                            plan,
+                            candidate,
+                            batch=batch,
+                            peaks=peaks,
+                            peak_index=peak_index,
+                            peak_position=peak_position,
+                        )
+                    if not bool(np.array_equal(exact_row, layout[candidate_index])):
+                        raise _BatchFallback("representative layout mismatch")
+                    template = _score_one(
+                        batch,
+                        candidate,
+                        aggregation_cache=aggregation_cache,
+                        theoretical_mz_cache=theoretical_cache,
+                        peak_match_cache=peak_cache,
+                    )
+                    templates[layout_key] = template
 
-            output.append(
-                _DeferredRuleMs2Score.from_template(template, batch, candidate)
-            )
+                output.append(
+                    _DeferredRuleMs2Score.from_template(template, batch, candidate)
+                )
         # Deferred scores require the batch's reference relation, not this
         # temporary exact-check context. Do not retain it beyond scoring.
         batch._exact_context_entry = None
@@ -816,3 +919,5 @@ def score_rule_candidates_by_ms2(
     except Exception:
         if (os.environ.get("LIPIDEXPLORER_BATCH_MS2_RAISE") or os.environ.get("RULELIB_BATCH_MS2_RAISE", "0")) == "1":
             raise
+
+_PREP_SITE_OPT_CACHE: dict[tuple[int, str], list[dict[str, int]]] = {}

@@ -12,9 +12,14 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Tuple, Any, Optional
 
-from lipid_agent.analysis.physical_evidence_core import (
-    parse_chain_string, extract_candidate_chains, LYSO_BACKBONE_DELTA_NEG
-)
+try:
+    from physical_evidence_core import (
+        parse_chain_string, extract_candidate_chains, LYSO_BACKBONE_DELTA_NEG
+    )
+except ImportError:
+    from lipid_agent.analysis.physical_evidence_core import (
+        parse_chain_string, extract_candidate_chains, LYSO_BACKBONE_DELTA_NEG
+    )
 
 
 def resolve_candidate_nomenclature(

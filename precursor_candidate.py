@@ -169,6 +169,34 @@ class RulePrep:
     reference_neutral_mass: float
     validation_error_da: float
     mass_index: RuleCandidateIndex
+    site_to_pos: Mapping[str, int] = field(default_factory=dict)
+    _attr_sites: Mapping[str, tuple[str, ...] | None] = field(default_factory=dict)
+
+
+def _compute_attr_sites(
+    needed: tuple[str, ...],
+    options: Mapping[str, tuple[CandidateOption, ...]],
+) -> dict[str, tuple[str, ...] | None]:
+    res: dict[str, tuple[str, ...] | None] = {}
+    for attr in ("residue_formula", "modification_keys"):
+        sites = []
+        is_constant = True
+        for s in needed:
+            opts = options.get(s, ())
+            if not opts:
+                continue
+            has_any = any(bool(getattr(o, attr, None)) for o in opts)
+            has_all = all(bool(getattr(o, attr, None)) for o in opts)
+            if has_all:
+                sites.append(s)
+            elif has_any:
+                is_constant = False
+                break
+        if is_constant:
+            res[attr] = tuple(sites)
+        else:
+            res[attr] = None
+    return res
 
 
 _RULE_PREP_CACHE: dict[int, RulePrep] = {}
@@ -428,6 +456,8 @@ def _get_rule_prep(db: DatabaseCondition, rule: LipidIonCondition) -> RulePrep:
         reference_mass,
         validation_error,
         index,
+        site_to_pos={s: i for i, s in enumerate(needed)},
+        _attr_sites=_compute_attr_sites(needed, adjusted_options),
     )
     _RULE_PREP_CACHE[rid] = prep
     _RULE_MASS_INDEX_CACHE[rid] = index
@@ -582,6 +612,12 @@ class _CandidateOptionView(Mapping[str, object]):
     def _sites(self) -> tuple[str, ...]:
         if not self.omit_empty:
             return self.candidate.prep.needed
+        prep = self.candidate.prep
+        attr_sites = getattr(prep, "_attr_sites", None)
+        if attr_sites and self.attribute in attr_sites:
+            cached = attr_sites[self.attribute]
+            if cached is not None:
+                return cached
         return tuple(
             site
             for site in self.candidate.prep.needed
@@ -600,7 +636,18 @@ class _CandidateOptionView(Mapping[str, object]):
         return iter(self._sites())
 
     def __len__(self) -> int:
+        if not self.omit_empty:
+            return len(self.candidate.prep.needed)
+        prep = self.candidate.prep
+        attr_sites = getattr(prep, "_attr_sites", None)
+        if attr_sites and self.attribute in attr_sites:
+            cached = attr_sites[self.attribute]
+            if cached is not None:
+                return len(cached)
         return len(self._sites())
+
+    def __bool__(self) -> bool:
+        return len(self) > 0
 
     def items(self):
         return _CandidateOptionItems(self)
@@ -643,13 +690,16 @@ class PrecursorCandidateRef(Mapping[str, str]):
     candidate_sum_u: int | None = None
     composition_only: bool = False
     is_lightweight_candidate: bool = True
+    ppm: float = 0.0
 
     def option(self, site: str) -> CandidateOption:
-        try:
-            position = self.prep.needed.index(site)
-        except ValueError as exc:
-            raise KeyError(site) from exc
-        return self.prep.options[site][self.option_indices[position]]
+        pos = self.prep.site_to_pos.get(site) if self.prep.site_to_pos else None
+        if pos is None:
+            try:
+                pos = self.prep.needed.index(site)
+            except ValueError as exc:
+                raise KeyError(site) from exc
+        return self.prep.options[site][self.option_indices[pos]]
 
     # Mapping itself is the variables_sub_key view.  This avoids allocating a
     # separate dict for every one of hundreds of thousands of CL candidates.
@@ -761,9 +811,23 @@ _subkey_cu_pat = re.compile(r".*?(\d+):(\d+)(?:CHO|COOH)?$")
 
 def _subkey_composition(sub_key: str) -> tuple[int | None, int | None]:
     match = _subkey_cu_pat.match(sub_key or "")
-    if match is None:
-        return None, None
-    return int(match.group(1)), int(match.group(2))
+    if match is not None:
+        return int(match.group(1)), int(match.group(2))
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(sub_key or "")
+        if info is not None:
+            return info[1], info[2]
+    return None, None
 
 
 def _subkey_carbon_count(sub_key: str) -> int | None:
@@ -820,17 +884,34 @@ def _subkey_to_residue_formula(sub_key: str) -> str | None:
     """
 
     m = _subkey_cu_pat.match(sub_key or "")
-    if not m:
-        return None
-    c = int(m.group(1))
-    u = int(m.group(2))
+    if m:
+        c = int(m.group(1))
+        u = int(m.group(2))
+        h = 2 * c - 1 - 2 * u
+        if h < 0:
+            return None
+        return f"C{c} H{h} O1"
 
-    # Residue form: acyl chain attached via ester/amide typically loses OH.
-    # Using the same convention as ms2_match._fa_residue_formula: Cn H(2n-1-2u) O1
-    h = 2 * c - 1 - 2 * u
-    if h < 0:
-        return None
-    return f"C{c} H{h} O1"
+    try:
+        from subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from .subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            try:
+                from lipid_agent.analysis.subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(sub_key or "")
+        if info is not None:
+            _, c, u, ox = info
+            h = 2 * c - 1 - 2 * u
+            o_cnt = 1 + ox
+            if h >= 0:
+                return f"C{c} H{h} O{o_cnt}"
+
+    return None
 
 
 def _adduct_tokens(adduct_ion_conditions: tuple[str, ...]) -> list[str]:
@@ -1215,32 +1296,72 @@ def enumerate_precursor_candidate_refs(
     hits: list[
         tuple[float, tuple[int, ...], PrecursorCandidateRef]
     ] = []
-    for positional in positional_hits:
-        # Keep the identical Python summation order used by
-        # _candidate_from_selection; NumPy reduction here would perturb ppm
-        # tie ordering at the last bit.
-        neutral_mass = float(prep.reference_neutral_mass) + sum(
-            prep.options[site][option_index].index_mass
-            for site, option_index in zip(prep.needed, positional)
-        )
-        precursor_mz = ion_mz_from_neutral_mass(
-            neutral_mass + adduct_mass,
-            adduct.charge,
-        )
-        ppm = precursor_ppm_error(observed_mz, precursor_mz)
-        if abs(ppm) > tol_ppm + 1e-9:
-            continue
-        candidate = PrecursorCandidateRef(
-            rule=rule,
-            adduct=adduct,
-            prep=prep,
-            option_indices=tuple(int(index) for index in positional),
-            neutral_mass=float(neutral_mass),
-            precursor_mz=float(precursor_mz),
-        )
-        hits.append((abs(float(ppm)), candidate.option_indices, candidate))
+    needed_site_masses = [
+        tuple(o.index_mass for o in prep.options[site]) for site in prep.needed
+    ]
+    ref_nm = float(prep.reference_neutral_mass)
+    num_sites = len(prep.needed)
+    z_chg = adduct.charge
 
-    hits.sort(key=lambda item: (item[0], item[1]))
+    if num_sites == 4:
+        sm0, sm1, sm2, sm3 = needed_site_masses
+        for positional in positional_hits:
+            p0, p1, p2, p3 = positional
+            neutral_mass = ref_nm + (sm0[p0] + sm1[p1] + sm2[p2] + sm3[p3])
+            precursor_mz = ion_mz_from_neutral_mass(neutral_mass + adduct_mass, z_chg)
+            ppm = (observed_mz - precursor_mz) / precursor_mz * 1e6
+            if abs(ppm) > tol_ppm + 1e-9:
+                continue
+            candidate = PrecursorCandidateRef(
+                rule=rule,
+                adduct=adduct,
+                prep=prep,
+                option_indices=positional,
+                neutral_mass=float(neutral_mass),
+                precursor_mz=float(precursor_mz),
+                ppm=float(ppm),
+            )
+            hits.append((abs(float(ppm)), positional, candidate))
+    elif num_sites == 2:
+        sm0, sm1 = needed_site_masses
+        for positional in positional_hits:
+            p0, p1 = positional
+            neutral_mass = ref_nm + (sm0[p0] + sm1[p1])
+            precursor_mz = ion_mz_from_neutral_mass(neutral_mass + adduct_mass, z_chg)
+            ppm = (observed_mz - precursor_mz) / precursor_mz * 1e6
+            if abs(ppm) > tol_ppm + 1e-9:
+                continue
+            candidate = PrecursorCandidateRef(
+                rule=rule,
+                adduct=adduct,
+                prep=prep,
+                option_indices=positional,
+                neutral_mass=float(neutral_mass),
+                precursor_mz=float(precursor_mz),
+                ppm=float(ppm),
+            )
+            hits.append((abs(float(ppm)), positional, candidate))
+    else:
+        for positional in positional_hits:
+            neutral_mass = ref_nm + sum(
+                needed_site_masses[i][positional[i]] for i in range(num_sites)
+            )
+            precursor_mz = ion_mz_from_neutral_mass(neutral_mass + adduct_mass, z_chg)
+            ppm = (observed_mz - precursor_mz) / precursor_mz * 1e6
+            if abs(ppm) > tol_ppm + 1e-9:
+                continue
+            candidate = PrecursorCandidateRef(
+                rule=rule,
+                adduct=adduct,
+                prep=prep,
+                option_indices=positional,
+                neutral_mass=float(neutral_mass),
+                precursor_mz=float(precursor_mz),
+                ppm=float(ppm),
+            )
+            hits.append((abs(float(ppm)), positional, candidate))
+
+    hits.sort()  # total order on (abs(ppm), positional); positional is strictly unique
     return [candidate for _, _, candidate in hits]
 
 
@@ -1400,6 +1521,8 @@ def filter_candidates_by_precursor(
     from .ms2_match import precursor_ppm_error
 
     for c in candidates:
-        ppm = precursor_ppm_error(precursor_mz_obs, c.precursor_mz)
-        if abs(ppm) <= tol_ppm:
+        ppm = getattr(c, 'ppm', None)
+        if ppm is None:
+            ppm = precursor_ppm_error(precursor_mz_obs, c.precursor_mz)
+        if abs(ppm) <= tol_ppm + 1e-9:
             yield c, ppm

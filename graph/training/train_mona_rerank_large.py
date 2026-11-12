@@ -68,7 +68,7 @@ class MonaTheoreticalDataset(Dataset):
             env = lmdb.open(self.lmdb_path, readonly=True, lock=False)
             with env.begin() as txn:
                 cursor = txn.cursor()
-                self.uids = [cursor.key().decode("utf-8") for cursor in cursor]
+                self.uids = [k.decode("utf-8") for k in cursor.iternext(keys=True, values=False)]
             env.close()
         self.length = len(self.uids)
         self.env: Optional[lmdb.Environment] = None
@@ -423,6 +423,14 @@ def main():
         "--vocab_cache", type=str, default="",
         help="Optional JSON cache for the scanned vocabulary; written if absent.",
     )
+    parser.add_argument(
+        "--full_graph", action="store_true",
+        help="Use full candidate relational graph collation (P, F, R nodes and edges).",
+    )
+    parser.add_argument(
+        "--fusion_head", type=str, default="gated_mlp", choices=["residual", "gated_mlp"],
+        help="Fusion head architecture (residual or gated_mlp).",
+    )
     args = parser.parse_args()
 
     torch.manual_seed(args.seed)
@@ -450,6 +458,20 @@ def main():
     train_ds = MonaTheoreticalDataset(args.lmdb_path, uids=train_keys)
     val_ds = MonaTheoreticalDataset(args.lmdb_path, uids=val_keys)
 
+    # Build the reranker configuration with ontology vocabulary & fusion head
+    cfg = apply_arch(RerankConfig(), args.arch)
+    cfg.pooling_fusion.fusion_head = args.fusion_head
+
+    if args.full_graph:
+        from graph.rerank.collate_fullgraph import collate_fullgraph_batch
+        train_collate_fn = lambda b: collate_fullgraph_batch(b, cfg=cfg)
+        val_collate_fn = lambda b: collate_fullgraph_batch(b, cfg=cfg)
+        print("Using FULL candidate relational graph collation (P, F, R nodes and edges) + Gated MLP.")
+    else:
+        train_collate_fn = collate_mona_batch
+        val_collate_fn = collate_mona_batch
+        print("Using legacy peak-only collation.")
+
     train_loader = DataLoader(
         train_ds,
         batch_size=args.batch_size,
@@ -458,7 +480,7 @@ def main():
         pin_memory=True,
         persistent_workers=(args.num_workers > 0),
         prefetch_factor=4 if args.num_workers > 0 else None,
-        collate_fn=collate_mona_batch,
+        collate_fn=train_collate_fn,
     )
 
     val_loader = DataLoader(
@@ -469,11 +491,8 @@ def main():
         pin_memory=True,
         persistent_workers=(args.num_workers > 0),
         prefetch_factor=2 if args.num_workers > 0 else None,
-        collate_fn=collate_mona_batch,
+        collate_fn=val_collate_fn,
     )
-
-    # 2. Build the reranker with the selected size preset
-    cfg = apply_arch(RerankConfig(), args.arch)
 
     if args.use_identity:
         vocab = None

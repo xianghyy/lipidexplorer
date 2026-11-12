@@ -111,8 +111,8 @@ class _PackedIndex:
 
 _CACHE: OrderedDict[int, _PackedIndex] = OrderedDict()
 _CACHE_BYTES = 0
-_CACHE_LIMIT_BYTES = 16 * 1024 * 1024
-_CACHE_LIMIT_ITEMS = 4096
+_CACHE_LIMIT_BYTES = 512 * 1024 * 1024
+_CACHE_LIMIT_ITEMS = 65536
 _COMPILATION_AVAILABLE = njit is not None
 
 

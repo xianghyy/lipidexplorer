@@ -218,6 +218,10 @@ def _stable_candidate_identity(pair: tuple) -> tuple[str, ...]:
     """
 
     adduct, score = pair[0], pair[1]
+    cached = getattr(score, "_cached_stable_id", None)
+    if cached is not None and len(cached) > 6 and cached[6] == str(adduct):
+        return cached
+
     rule = getattr(score, "rule", None)
     variables_sub_key = getattr(score, "variables_sub_key", None) or {}
     positional = tuple(
@@ -226,7 +230,7 @@ def _stable_candidate_identity(pair: tuple) -> tuple[str, ...]:
             variables_sub_key.items(), key=lambda item: (str(item[0]), str(item[1]))
         )
     )
-    return (
+    res = (
         str(getattr(rule, "group", "") or ""),
         str(getattr(rule, "class_key", "") or ""),
         str(getattr(rule, "subclass_key", "") or ""),
@@ -236,6 +240,11 @@ def _stable_candidate_identity(pair: tuple) -> tuple[str, ...]:
         str(adduct),
         *positional,
     )
+    try:
+        object.__setattr__(score, "_cached_stable_id", res)
+    except Exception:
+        pass
+    return res
 
 
 def _select_diverse_pairs_with_tg_backfill(

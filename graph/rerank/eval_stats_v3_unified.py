@@ -599,9 +599,20 @@ def _chain_core_token(token):
     token = re.sub(r"^(O-|P-|d|t|m)", "", token, flags=re.IGNORECASE)
     token = re.sub(r"(CHO|COOH)$", "", token, flags=re.IGNORECASE)
     m = re.search(r"(\d+):(\d+)", token)
-    if not m:
-        return None
-    return int(m.group(1)), int(m.group(2))
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    try:
+        from .subkey_chemistry_db import lookup_subkey_chemistry
+    except ImportError:
+        try:
+            from subkey_chemistry_db import lookup_subkey_chemistry
+        except ImportError:
+            lookup_subkey_chemistry = None
+    if lookup_subkey_chemistry is not None:
+        info = lookup_subkey_chemistry(token)
+        if info is not None:
+            return info[1], info[2]
+    return None
 
 
 def _chain_match_values(s):
@@ -653,7 +664,24 @@ def _chain_exact_values(s):
         token = re.sub(r";.*$", "", token)
         token = re.sub(r"\(.*?\)", "", token)
         m = re.search(r"(\d+:\d+)", token)
-        core_parts.append(m.group(1) if m else token)
+        if m:
+            core_parts.append(m.group(1))
+        else:
+            try:
+                from .subkey_chemistry_db import lookup_subkey_chemistry
+            except ImportError:
+                try:
+                    from subkey_chemistry_db import lookup_subkey_chemistry
+                except ImportError:
+                    lookup_subkey_chemistry = None
+            if lookup_subkey_chemistry is not None:
+                info = lookup_subkey_chemistry(token)
+                if info is not None:
+                    core_parts.append(f"{info[1]}:{info[2]}")
+                else:
+                    core_parts.append(token)
+            else:
+                core_parts.append(token)
     if all(re.match(r"^\d+:\d+$", cp) for cp in core_parts):
         vals.add("_".join(sorted(core_parts)))
     return vals

@@ -403,16 +403,49 @@ def query_rule_candidate_index(
             substituent_mass_high=substituent_mass_high)
     target = (substituent_mass_low + substituent_mass_high) / 2.0
     site_pos = {site: pos for pos, site in enumerate(index.sites)}
+    left_entries = index.left_entries
+    right_entries = index.right_all.entries
+    left_pos = [site_pos[site] for site in index.left_sites]
+    right_pos = [site_pos[site] for site in index.right_sites]
+    num_left = len(left_pos)
+    num_right = len(right_pos)
+    num_sites = len(index.sites)
+    pos = [0] * num_sites
+
     hits = []
-    for left_position, right_position in pairs:
-        left = index.left_entries[left_position]
-        right = index.right_all.entries[right_position]
-        positional = [0] * len(index.sites)
-        for site, option_idx in zip(index.left_sites, left.option_indices):
-            positional[site_pos[site]] = option_idx
-        for site, option_idx in zip(index.right_sites, right.option_indices):
-            positional[site_pos[site]] = option_idx
-        total_mass = left.mass + right.mass
-        hits.append((abs(total_mass - target), tuple(positional)))
-    hits.sort(key=lambda item: (item[0], item[1]))
-    return [indices for _, indices in hits]
+    if num_sites == 4 and num_left == 2 and num_right == 2:
+        l0, l1 = left_pos
+        r0, r1 = right_pos
+        for left_position, right_position in pairs:
+            left = left_entries[left_position]
+            right = right_entries[right_position]
+            l_idx = left.option_indices
+            r_idx = right.option_indices
+            pos[l0] = l_idx[0]
+            pos[l1] = l_idx[1]
+            pos[r0] = r_idx[0]
+            pos[r1] = r_idx[1]
+            hits.append((pos[0], pos[1], pos[2], pos[3]))
+        return hits
+    elif num_sites == 2 and num_left == 1 and num_right == 1:
+        l0 = left_pos[0]
+        r0 = right_pos[0]
+        for left_position, right_position in pairs:
+            left = left_entries[left_position]
+            right = right_entries[right_position]
+            pos[l0] = left.option_indices[0]
+            pos[r0] = right.option_indices[0]
+            hits.append((pos[0], pos[1]))
+        return hits
+    else:
+        for left_position, right_position in pairs:
+            left = left_entries[left_position]
+            right = right_entries[right_position]
+            l_idx = left.option_indices
+            for i in range(num_left):
+                pos[left_pos[i]] = l_idx[i]
+            r_idx = right.option_indices
+            for i in range(num_right):
+                pos[right_pos[i]] = r_idx[i]
+            hits.append(tuple(pos))
+        return hits
