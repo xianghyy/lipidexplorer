@@ -230,6 +230,7 @@ def main():
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--device", type=str, default="cuda:0")
     parser.add_argument("--max_residual_bound", type=float, default=0.05)
+    parser.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume training from")
     args = parser.parse_args()
 
     os.makedirs(args.output_dir, exist_ok=True)
@@ -287,8 +288,32 @@ def main():
 
     best_mrr = -1.0
     history = []
+    start_epoch = 1
 
-    for epoch in range(1, args.epochs + 1):
+    if args.resume and os.path.isfile(args.resume):
+        print(f"Loading checkpoint to resume from {args.resume}...", flush=True)
+        ckpt = torch.load(args.resume, map_location=device, weights_only=False)
+        model.load_state_dict(ckpt["model_state_dict"])
+        if "optimizer_state_dict" in ckpt:
+            try:
+                optimizer.load_state_dict(ckpt["optimizer_state_dict"])
+                print("Loaded optimizer state successfully.", flush=True)
+            except Exception as e:
+                print(f"Could not load optimizer state: {e}", flush=True)
+        start_epoch = ckpt.get("epoch", 0) + 1
+        best_mrr = ckpt.get("val_metrics", {}).get("mrr", -1.0)
+        print(f"Resuming training: starting at Epoch {start_epoch}, previous best MRR: {best_mrr:.4f}", flush=True)
+
+        history_path = os.path.join(args.output_dir, "ablation_history.json")
+        if os.path.isfile(history_path):
+            try:
+                with open(history_path, "r") as f:
+                    history = json.load(f)
+                print(f"Loaded existing history with {len(history)} entries.", flush=True)
+            except Exception as e:
+                print(f"Could not load existing history: {e}", flush=True)
+
+    for epoch in range(start_epoch, args.epochs + 1):
         model.train()
         t0 = time.time()
         running_loss = 0.0
