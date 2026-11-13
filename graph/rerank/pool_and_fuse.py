@@ -144,9 +144,9 @@ class UnexplainedSpectrumPool(nn.Module):
             scores = torch.einsum("gd,gnd->gn", Q, K) / (self.d_model ** 0.5)
             log_I = torch.log(torch.clamp(I_cand_peaks, min=1e-4))
             scores = scores + log_I
-            scores = scores.masked_fill(~unexplained_mask, float("-inf"))
             has_unexp = unexplained_mask.any(dim=-1, keepdim=True)  # [G, 1]
-            probs = torch.where(has_unexp, F.softmax(scores, dim=-1), torch.zeros_like(scores))
+            safe_scores = scores.masked_fill(~unexplained_mask, -1e9)
+            probs = torch.where(has_unexp, F.softmax(safe_scores, dim=-1), torch.zeros_like(scores))
             probs = torch.nan_to_num(probs, nan=0.0)
             z_context = torch.einsum("gn,gnd->gd", probs, V)        # [G, D]
         else:
@@ -163,9 +163,9 @@ class UnexplainedSpectrumPool(nn.Module):
 
                 scores_c = torch.einsum("gd,gnd->gn", Q_c, K_c) / (self.d_model ** 0.5)
                 scores_c = scores_c + torch.log(torch.clamp(I_c, min=1e-4))
-                scores_c = scores_c.masked_fill(~mask_c, float("-inf"))
                 has_c = mask_c.any(dim=-1, keepdim=True)
-                p_c = torch.where(has_c, F.softmax(scores_c, dim=-1), torch.zeros_like(scores_c))
+                safe_scores_c = scores_c.masked_fill(~mask_c, -1e9)
+                p_c = torch.where(has_c, F.softmax(safe_scores_c, dim=-1), torch.zeros_like(scores_c))
                 p_c = torch.nan_to_num(p_c, nan=0.0)
                 z_c = torch.einsum("gn,gnd->gd", p_c, V_c)
 
@@ -720,15 +720,13 @@ class CSAPoolingDispatcher(nn.Module):
                 inv_win_idx = torch.zeros(num_csas, device=device, dtype=torch.long)
                 inv_win_idx.scatter_reduce_(0, graph_to_csa[is_b_max], cand_idx_tensor[is_b_max], reduce="amin", include_self=False)
 
-                winning_cand_idx[all_invalid] = inv_win_idx[all_invalid]
-                b_bar_H[all_invalid] = b_bar_C[inv_win_idx[all_invalid]]
-                r_H[all_invalid] = 0.0
-                delta_H[all_invalid] = 0.0
+                winning_cand_idx = torch.where(all_invalid, inv_win_idx, winning_cand_idx)
+                b_bar_H = torch.where(all_invalid, b_bar_C[inv_win_idx], b_bar_H)
+                r_H = torch.where(all_invalid, torch.zeros_like(r_H), r_H)
+                delta_H = torch.where(all_invalid, torch.zeros_like(delta_H), delta_H)
 
             if mode == "hardmax":
-                S_H = s_max
-                if graph_neural_valid is not None and all_invalid.any():
-                    S_H[all_invalid] = b_bar_H[all_invalid]
+                S_H = torch.where(all_invalid, b_bar_H, s_max) if (graph_neural_valid is not None and all_invalid.any()) else s_max
             elif mode == "logmeanexp":
                 x = s_C / active_tau
                 m = torch.full((num_csas,), float("-inf"), device=device, dtype=s_C.dtype)

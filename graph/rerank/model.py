@@ -111,6 +111,18 @@ class CandidateRelationReranker(nn.Module):
             dropout=cfg.pooling_fusion.pool_dropout,
             use_unexplained=True,
         )
+        self.use_evidence_mlp = getattr(cfg.pooling_fusion, "use_evidence_mlp", True)
+        if self.use_evidence_mlp:
+            self.evidence_mlp = nn.Sequential(
+                nn.Linear(6, 64),
+                nn.GELU(),
+                nn.Dropout(cfg.gnn.dropout),
+                nn.Linear(64, 1),
+            )
+            nn.init.zeros_(self.evidence_mlp[3].weight)
+            nn.init.zeros_(self.evidence_mlp[3].bias)
+        else:
+            self.evidence_mlp = None
 
         # 5. Candidate-Level Fusion & CSA Pooling (V3)
         self.candidate_fusion = CandidateLevelResidualFusion(
@@ -375,6 +387,11 @@ class CandidateRelationReranker(nn.Module):
             zS=zS_per_graph,
             z_unexp=z_unexp,
         )  # [G]
+
+        if self.evidence_mlp is not None and getattr(graph_batch, "evidence_vec", None) is not None:
+            ev_input = graph_batch.evidence_vec.to(device=device, dtype=q_C.dtype)
+            q_evidence = self.evidence_mlp(ev_input).squeeze(-1)
+            q_C = q_C + q_evidence
 
         # Physical evidence support & zero-fragment match fallback:
         # If a candidate matched 0 physical MS2 peaks, we do NOT assign -inf (which breaks

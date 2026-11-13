@@ -334,6 +334,7 @@ class CandidateGraphBatch:
     graph_theory_valid: BoolTensor | None = None   # [G]
     graph_match_valid: BoolTensor | None = None    # [G]
     graph_chain_valid: BoolTensor | None = None    # [G]
+    evidence_vec: Tensor | None = None             # [G, 6] physical evidence completeness vector
 
     def to(self, device: torch.device | str) -> CandidateGraphBatch:
         """Transfer all batch tensors to target device."""
@@ -349,6 +350,8 @@ class CandidateGraphBatch:
             self.graph_match_valid = self.graph_match_valid.to(device)
         if self.graph_chain_valid is not None:
             self.graph_chain_valid = self.graph_chain_valid.to(device)
+        if self.evidence_vec is not None:
+            self.evidence_vec = self.evidence_vec.to(device)
         self.node_type = self.node_type.to(device)
         self.node_graph_index = self.node_graph_index.to(device)
         self.peak_global_peak_idx = self.peak_global_peak_idx.to(device)

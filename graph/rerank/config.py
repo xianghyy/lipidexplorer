@@ -78,6 +78,7 @@ class PoolingFusionConfig:
     fusion_head: str = "residual"        # "residual" | "gated_mlp" | "neural_only"
     use_ontology_embedding: bool = False # Whether to inject discrete class/subclass/adduct embedding lookup
     zero_match_residual_zero: bool = True # Graceful fallback to baseline when 0 fragment matches (preserving precursor evidence)
+    use_evidence_mlp: bool = True        # Explicit physical evidence completeness MLP gating
 
 
 @dataclass

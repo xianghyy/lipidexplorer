@@ -55,15 +55,16 @@ from graph.rerank.dataset import collate_precomputed_batch
 class MonaTheoreticalDataset(Dataset):
     """Zero-copy fast dataset accessing MoNA spectra and candidates from LMDB with lazy env initialization."""
 
-    def __init__(self, lmdb_path: str | Path, uids: Optional[List[str]] = None) -> None:
+    def __init__(self, lmdb_path: str | Path, uids: Optional[List[str]] = None, check_keys: bool = False) -> None:
         self.lmdb_path = str(lmdb_path)
         self.uids = uids
         if self.uids is not None:
-            # Filter keys that exist in this specific LMDB
-            env = lmdb.open(self.lmdb_path, readonly=True, lock=False)
-            with env.begin() as txn:
-                self.uids = [k for k in self.uids if txn.get(k.encode("utf-8")) is not None]
-            env.close()
+            if check_keys:
+                # Filter keys that exist in this specific LMDB
+                env = lmdb.open(self.lmdb_path, readonly=True, lock=False)
+                with env.begin() as txn:
+                    self.uids = [k for k in self.uids if txn.get(k.encode("utf-8")) is not None]
+                env.close()
         else:
             env = lmdb.open(self.lmdb_path, readonly=True, lock=False)
             with env.begin() as txn:
