@@ -217,27 +217,41 @@ def process_single_spectrum(spec_data: dict) -> dict:
     post_candidates = []
     post_targets = []
     
-    # Flatten candidates with underlying isomers
+    # Flatten candidates with underlying isomers (deduplicating identical clones while preserving structural isomers)
     expanded_cands = []
+    seen_iso_keys = set()
     for c in post_res[:50]:
-        expanded_cands.append(c)
+        c_name = str(c.get("name") or c.get("representative_name") or "").strip()
+        c_add = str(c.get("adduct", "")).strip()
+        c_key = (c_name.lower(), c_add)
+        if c_key not in seen_iso_keys:
+            seen_iso_keys.add(c_key)
+            expanded_cands.append(c)
         for iso in c.get("underlying_isomers", []):
             if isinstance(iso, str):
-                expanded_cands.append({
-                    "name": iso,
-                    "representative_name": iso,
-                    "class_key": c.get("class_key"),
-                    "subclass_key": c.get("subclass_key"),
-                    "adduct": c.get("adduct"),
-                    "arbitration_score": c.get("arbitration_score"),
-                    "final_score": c.get("final_score"),
-                    "total_score": c.get("total_score"),
-                    "details": c.get("details")
-                })
+                iso_name = iso.strip()
+                iso_key = (iso_name.lower(), c_add)
+                if iso_key not in seen_iso_keys:
+                    seen_iso_keys.add(iso_key)
+                    expanded_cands.append({
+                        "name": iso_name,
+                        "representative_name": iso_name,
+                        "class_key": c.get("class_key"),
+                        "subclass_key": c.get("subclass_key"),
+                        "adduct": c.get("adduct"),
+                        "arbitration_score": c.get("arbitration_score"),
+                        "final_score": c.get("final_score"),
+                        "total_score": c.get("total_score"),
+                        "details": c.get("details")
+                    })
             elif isinstance(iso, dict):
-                iso_copy = dict(c)
-                iso_copy.update(iso)
-                expanded_cands.append(iso_copy)
+                iso_name = str(iso.get("name") or iso.get("representative_name") or c_name).strip()
+                iso_key = (iso_name.lower(), c_add)
+                if iso_key not in seen_iso_keys:
+                    seen_iso_keys.add(iso_key)
+                    iso_copy = dict(c)
+                    iso_copy.update(iso)
+                    expanded_cands.append(iso_copy)
                 
     for i, r in enumerate(expanded_cands[:50]):
         c_name = str(r.get("name") or r.get("representative_name") or "")

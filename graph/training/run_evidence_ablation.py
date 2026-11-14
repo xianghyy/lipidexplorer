@@ -398,6 +398,8 @@ def main():
         val_metrics["epoch"] = epoch
         val_metrics["train_loss"] = epoch_loss
         history.append(val_metrics)
+        with open(os.path.join(args.output_dir, "ablation_history.json"), "w") as f:
+            json.dump(history, f, indent=2)
 
         print(f"=== [{args.arm}] Epoch {epoch} Summary ===", flush=True)
         print(f"Train Loss: {epoch_loss:.4f} | Val MRR: {val_metrics['mrr']:.4f} | Val Top-1: {val_metrics['top1']:.2f}% | Pure Neural Top-1: {val_metrics['pure_neural_top1']:.2f}%", flush=True)

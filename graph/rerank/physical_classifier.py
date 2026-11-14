@@ -57,9 +57,9 @@ def classify_peak_semantics(
     class_key: str,
     adduct: str,
     chains_parsed: List[Tuple[str, int, int]],
-    tol_da: float = 0.05,
-    tol_ppm: float = 35.0,
-) -> Tuple[List[float], int]:
+    tol_da: float = 0.015,
+    tol_ppm: float = 25.0,
+) -> Tuple[List[float], int, float]:
     """Classify an experimental matched peak into a 12-dim fragment chemical vector.
     
     Features:
@@ -86,21 +86,24 @@ def classify_peak_semantics(
     is_prec = 0.0
     is_bb = 0.0
     matched_chain_idx = -1
+    theo_matched = 0.0
 
     # 1. Check headgroup diagnostic ions and characteristic neutral losses
     for d in diag_list:
         role = d.get("role", "")
         if "mz" in d:
-            diff = abs(mz - d["mz"])
-            ppm = diff / d["mz"] * 1e6
+            t_mz = float(d["mz"])
+            diff = abs(mz - t_mz)
+            ppm = diff / t_mz * 1e6
             if diff <= tol_da or ppm <= tol_ppm:
                 if role.startswith("headgroup"):
                     is_hg = 1.0
                 elif role == "backbone":
                     is_bb = 1.0
+                theo_matched = t_mz
                 break
         elif "nl_mass" in d:
-            theo_mz = prec_mz - d["nl_mass"]
+            theo_mz = prec_mz - float(d["nl_mass"])
             if theo_mz > 0:
                 diff = abs(mz - theo_mz)
                 ppm = diff / max(theo_mz, 1.0) * 1e6
@@ -108,6 +111,7 @@ def classify_peak_semantics(
                     is_nl = 1.0
                     if role.startswith("headgroup"):
                         is_hg = 1.0
+                    theo_matched = theo_mz
                     break
 
     # 2. Check fatty acyl chains
@@ -121,22 +125,30 @@ def classify_peak_semantics(
             if diff <= tol_da or ppm <= tol_ppm:
                 is_chain = 1.0
                 matched_chain_idx = ci
+                theo_matched = theo_c
                 break
         else:
             theo_mg = calc_mg_product_ion_mz(c, db)
             theo_acyl = calc_acylium_mz(c, db)
             diff_mg = abs(mz - theo_mg)
             diff_ac = abs(mz - theo_acyl)
-            if (diff_mg <= tol_da or (diff_mg / theo_mg * 1e6) <= tol_ppm) or \
-               (diff_ac <= tol_da or (diff_ac / theo_acyl * 1e6) <= tol_ppm):
+            if diff_mg <= tol_da or (diff_mg / theo_mg * 1e6) <= tol_ppm:
                 is_chain = 1.0
                 matched_chain_idx = ci
+                theo_matched = theo_mg
+                break
+            elif diff_ac <= tol_da or (diff_ac / theo_acyl * 1e6) <= tol_ppm:
+                is_chain = 1.0
+                matched_chain_idx = ci
+                theo_matched = theo_acyl
                 break
 
     # 3. Precursor derived
     diff_prec = abs(mz - prec_mz)
     if diff_prec <= tol_da or (prec_mz > 0 and (diff_prec / prec_mz * 1e6) <= tol_ppm):
         is_prec = 1.0
+        if theo_matched == 0.0:
+            theo_matched = prec_mz
 
     # Assign category flags
     cat_c0 = 1.0 if is_hg else 0.0
@@ -145,15 +157,19 @@ def classify_peak_semantics(
     cat_c01 = 1.0 if (is_nl and is_chain) else 0.0
     cat_other = 1.0 if (cat_c0 == 0.0 and cat_c1 == 0.0 and cat_c2 == 0.0 and cat_c01 == 0.0) else 0.0
 
-    norm_chains = (1.0 / 3.0) if is_chain else 0.0
+    # Authentic continuous chain normalization and evidence flags
+    n_chains_tot = max(1, len(chains_parsed))
+    norm_chains = ((matched_chain_idx + 1.0) / float(n_chains_tot)) if is_chain and matched_chain_idx >= 0 else 0.0
+    has_parent = 1.0 if (is_prec > 0.5 or is_nl > 0.5) else 0.0
+    is_level3 = 1.0 if is_chain > 0.5 else 0.0
 
     feat = [
         is_chain,
         is_nl,
         is_hg,
         is_prec,
-        0.0,  # has_parent
-        0.0,  # is_level3
+        has_parent,
+        is_level3,
         norm_chains,
         cat_c0,
         cat_c1,
@@ -161,7 +177,7 @@ def classify_peak_semantics(
         cat_c01,
         cat_other,
     ]
-    return feat, matched_chain_idx
+    return feat, matched_chain_idx, theo_matched
 
 
 def compute_candidate_evidence_vector(

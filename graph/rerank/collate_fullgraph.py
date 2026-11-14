@@ -46,6 +46,50 @@ _CHAIN_RE = re.compile(r"\((\d+):(\d+)(?:_(\d+):(\d+))?(?:_(\d+):(\d+))?\)")
 _FOURIER_ENC = MassFourierEncoder(n_pairs=16, lambda_min=0.001, lambda_max=2000.0)
 
 
+def normalize_adduct(s: str) -> str:
+    """Normalize adduct string into standard short format (e.g. [M+H]+ -> +H, -H -> -H)."""
+    if not s:
+        return ""
+    s = str(s).strip()
+    m = re.search(r"\[M([\+\-][A-Za-z0-9]+)\]", s)
+    if m:
+        return m.group(1)
+    m2 = re.search(r"([\+\-][A-Za-z0-9]+)", s)
+    if m2:
+        return m2.group(1)
+    return s.strip("[]")
+
+
+def parse_lipid_species(name: str) -> Tuple[str, int, int, List[Tuple[int, int]]]:
+    """Parse lipid class, total carbons, double bonds, and individual chains from name/ID.
+
+    Returns:
+        (class_prefix, total_carbons, total_double_bonds, sorted_chains_list)
+    """
+    if not name:
+        return ("", 0, 0, [])
+    # Strip adduct/modification suffixes
+    s = re.sub(r"[\+\-\_]H.*$", "", name.strip())
+    s = re.sub(r"\[M.*$", "", s).strip()
+    m = re.match(r"^([A-Za-z0-9\-_]+)[\s\(]+([^\)]+)\)?", s)
+    if not m:
+        return (s, 0, 0, [])
+    cls = m.group(1).strip()
+    chain_str = m.group(2).strip()
+    parts = re.split(r"[_/]", chain_str)
+    total_c = 0
+    total_u = 0
+    chains = []
+    for p in parts:
+        cm = re.search(r"(\d+):(\d+)", p)
+        if cm:
+            c, u = int(cm.group(1)), int(cm.group(2))
+            total_c += c
+            total_u += u
+            chains.append((c, u))
+    return (cls, total_c, total_u, sorted(chains))
+
+
 def parse_chains(name: str) -> list[tuple[int, int]]:
     """Extract (carbon, double_bond) tuples from lipid name."""
     if not name or "(" not in name or ")" not in name:
@@ -64,6 +108,7 @@ def collate_fullgraph_batch(
     cfg: RerankConfig | None = None,
     max_peaks: int = 100,
     max_cands_per_spec: int = 50,
+    legacy_mode: bool = False,
 ) -> Dict[str, Any]:
     """Collate spectra and construct full candidate relational graphs dynamically."""
     B = len(batch_samples)
@@ -118,6 +163,9 @@ def collate_fullgraph_batch(
     raw_chain_attrs: List[List[float]] = []
 
     target_indices_per_spectrum: List[List[int]] = []
+    molecular_targets_per_spec: List[List[int]] = []
+    csa_targets_per_spec: List[List[int]] = []
+    class_targets_per_spec: List[List[int]] = []
     cand_matched_peaks: List[List[int]] = []
 
     global_node_offset = 0
@@ -146,12 +194,33 @@ def collate_fullgraph_batch(
                     max_p_int = pint
                     base_peak_idx = p_i
 
-        cands = s.get("candidates", [])[:max_cands_per_spec]
-        spec_targets = []
+        # Deduplicate identical candidate clones while strictly preserving structural isomers
+        raw_cands = s.get("candidates", [])[:max_cands_per_spec]
+        seen_cand_keys = set()
+        cands = []
+        for c in raw_cands:
+            c_name = str(c.get("name", "")).strip().lower()
+            c_adduct = str(c.get("adduct", "")).strip()
+            c_key = (c_name, c_adduct)
+            if c_key not in seen_cand_keys:
+                seen_cand_keys.add(c_key)
+                cands.append(c)
         gt_dict = s.get("ground_truth") or {}
-        gt_name = gt_dict.get("name") or s.get("gt_class") or s.get("target") or ""
+        gt_name = str(gt_dict.get("name") or s.get("gt_class") or s.get("target") or "").strip()
+        gt_lipid_id = str(gt_dict.get("lipid_id") or "").strip()
+        gt_group_key = str(gt_dict.get("lipid_group_key") or "").strip()
         raw_gt_cls = gt_name.split()[0].split("(")[0].strip() if gt_name else ""
         norm_gt_cls = CLASS_SYNONYMS.get(raw_gt_cls, raw_gt_cls)
+
+        gt_adduct_raw = gt_dict.get("adduct_type") or gt_lipid_id or gt_group_key or ""
+        gt_adduct = normalize_adduct(gt_adduct_raw)
+        gt_cls_p, gt_c, gt_u, gt_chains = parse_lipid_species(gt_lipid_id or gt_name)
+        if not norm_gt_cls and gt_cls_p:
+            norm_gt_cls = CLASS_SYNONYMS.get(gt_cls_p, gt_cls_p)
+
+        spec_targets_csa = []
+        spec_targets_mol = []
+        spec_targets_cls = []
 
         for c_i, c in enumerate(cands):
             g_idx = len(cand_uids)
@@ -179,6 +248,9 @@ def collate_fullgraph_batch(
             baseline_scores.append(float(c.get("score", 0.0)))
 
             m_peaks = [p for p in c.get("matched_peaks", []) if 0 <= p < nP]
+            if not legacy_mode:
+                # Deterministic sorting by m/z guarantees permutation invariance (Experiment A)
+                m_peaks = sorted(m_peaks, key=lambda p_idx: float(peak_mz[b_idx, p_idx].item()))
             cand_matched_peaks.append(m_peaks)
 
             # Strict Matched-only validation: candidates with 0 matched peaks are neural-invalid
@@ -193,6 +265,9 @@ def collate_fullgraph_batch(
 
             # 1. P nodes (Peaks matched by candidate)
             cand_p_nodes = []
+            cand_f_nodes = []
+            cand_f_mzs = []
+            cand_f_chain_matches = []
             cand_frag_feats = []
             cand_matched_chains: Set[int] = set()
             cand_explained_int = 0.0
@@ -208,7 +283,6 @@ def collate_fullgraph_batch(
                 peak_node_indices.append(p_node)
 
             # 2. F nodes (Theoretical fragments matching peaks)
-            cand_f_nodes = []
             for p_node, p_idx in cand_p_nodes:
                 f_node = global_node_offset
                 global_node_offset += 1
@@ -221,13 +295,14 @@ def collate_fullgraph_batch(
                 f_mz = float(peak_mz[b_idx, p_idx].item())
                 f_int = float(peak_int[b_idx, p_idx].item())
                 cand_explained_int += f_int
+                cand_f_mzs.append(f_mz)
 
                 frag_mz.append(f_mz)
                 frag_delta.append(f_mz - prec_m)
                 frag_charge.append(1 if pol >= 0 else -1)
 
                 # Compute authentic 12-dim fragment chemical semantics
-                f_attr, matched_ch = classify_peak_semantics(
+                sem_res = classify_peak_semantics(
                     mz=f_mz,
                     prec_mz=prec_m,
                     pol=pol,
@@ -235,14 +310,33 @@ def collate_fullgraph_batch(
                     adduct=csa_k[2],
                     chains_parsed=chains_parsed,
                 )
+                if len(sem_res) == 3:
+                    f_attr, matched_ch, theo_matched = sem_res
+                else:
+                    f_attr, matched_ch = sem_res
+                    theo_matched = 0.0
+
                 frag_chem_attr.append(f_attr)
                 cand_frag_feats.append(f_attr)
+                cand_f_chain_matches.append(matched_ch)
                 if matched_ch >= 0:
                     cand_matched_chains.add(matched_ch)
 
                 # Match edges: P -> F (type 0) and F -> P (type 1)
                 m_attr_idx = len(raw_match_attrs)
-                raw_match_attrs.append([f_int, 0.0])
+                if legacy_mode:
+                    raw_match_attrs.append([f_int, 0.0])
+                else:
+                    # Normalized mass error [signed_ppm / tol, abs_ppm / tol, is_missing]
+                    if theo_matched > 0.0:
+                        diff_ppm = (f_mz - theo_matched) / max(theo_matched, 1.0) * 1e6
+                        tol_p = 35.0
+                        e_signed = max(-1.0, min(1.0, diff_ppm / tol_p))
+                        e_abs = max(0.0, min(1.0, abs(diff_ppm) / tol_p))
+                    else:
+                        e_signed = 0.0
+                        e_abs = 0.0
+                    raw_match_attrs.append([e_signed, e_abs, 0.0])
 
                 edge_src.append(p_node)
                 edge_dst.append(f_node)
@@ -260,8 +354,12 @@ def collate_fullgraph_batch(
                 for i in range(n_f - 1):
                     f1 = cand_f_nodes[i]
                     f2 = cand_f_nodes[i + 1]
-                    dm = abs(frag_mz[f2 - global_node_offset + len(cand_f_nodes)] -
-                             frag_mz[f1 - global_node_offset + len(cand_f_nodes)])
+                    if legacy_mode:
+                        dm = abs(frag_mz[f2 - global_node_offset + len(cand_f_nodes)] -
+                                 frag_mz[f1 - global_node_offset + len(cand_f_nodes)])
+                    else:
+                        # Correct local fragment mass difference
+                        dm = abs(cand_f_mzs[i + 1] - cand_f_mzs[i])
 
                     p_attr_idx = len(raw_parent_attrs)
                     raw_parent_attrs.append(torch.tensor([dm], dtype=torch.float32))
@@ -303,20 +401,40 @@ def collate_fullgraph_batch(
                 ]
                 chain_chem_attr.append(r_attr)
 
-                # Connect all F nodes to this R node
-                for f_node in cand_f_nodes:
-                    c_attr_idx = len(raw_chain_attrs)
-                    raw_chain_attrs.append([1.0, 0.0])
+            if legacy_mode:
+                # Connect all F nodes to this R node (bipartite)
+                for r_node in cand_r_nodes:
+                    for f_node in cand_f_nodes:
+                        c_attr_idx = len(raw_chain_attrs)
+                        raw_chain_attrs.append([1.0, 0.0])
 
-                    edge_src.append(f_node)
-                    edge_dst.append(r_node)
-                    edge_type.append(4)
-                    edge_attr_idx.append(c_attr_idx)
+                        edge_src.append(f_node)
+                        edge_dst.append(r_node)
+                        edge_type.append(4)
+                        edge_attr_idx.append(c_attr_idx)
 
-                    edge_src.append(r_node)
-                    edge_dst.append(f_node)
-                    edge_type.append(5)
-                    edge_attr_idx.append(c_attr_idx)
+                        edge_src.append(r_node)
+                        edge_dst.append(f_node)
+                        edge_type.append(5)
+                        edge_attr_idx.append(c_attr_idx)
+            else:
+                # Selective authentic F-R chain connections
+                for fi, f_node in enumerate(cand_f_nodes):
+                    m_ch = cand_f_chain_matches[fi]
+                    if 0 <= m_ch < len(cand_r_nodes):
+                        r_node = cand_r_nodes[m_ch]
+                        c_attr_idx = len(raw_chain_attrs)
+                        raw_chain_attrs.append([1.0, 0.0])
+
+                        edge_src.append(f_node)
+                        edge_dst.append(r_node)
+                        edge_type.append(4)
+                        edge_attr_idx.append(c_attr_idx)
+
+                        edge_src.append(r_node)
+                        edge_dst.append(f_node)
+                        edge_type.append(5)
+                        edge_attr_idx.append(c_attr_idx)
 
             # 5. Compute candidate physical evidence completeness vector [6D]
             ev_vec = compute_candidate_evidence_vector(
@@ -330,18 +448,121 @@ def collate_fullgraph_batch(
             )
             cand_evidence_vectors.append(ev_vec)
 
-            # Ground truth determination: match clean normalized lipid class
-            is_gt = False
-            if norm_gt_cls:
-                is_gt = (norm_cand_cls == norm_gt_cls)
-            else:
-                is_gt = bool(c.get("is_ground_truth", False))
+            # Ground truth determination: 3-tier hierarchy (Molecular, CSA, Class)
+            cand_name = str(c.get("name", "")).strip()
+            c_cls_p, c_c, c_u, c_chains = parse_lipid_species(cand_name)
+            cand_adduct = normalize_adduct(str(c.get("adduct", "")))
 
-            if is_gt:
-                if csa_idx not in spec_targets:
-                    spec_targets.append(csa_idx)
+            # 1. Molecular match
+            is_mol_gt = False
+            if norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
+                adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
+                if adduct_match:
+                    if gt_chains and c_chains and gt_chains == c_chains:
+                        is_mol_gt = True
+                    elif gt_c > 0 and c_c == gt_c and c_u == gt_u:
+                        is_mol_gt = True
+                    elif cand_name.lower() == str(gt_dict.get("name", "")).strip().lower():
+                        is_mol_gt = True
 
-        target_indices_per_spectrum.append(spec_targets)
+            # 2. CSA match
+            is_csa_gt = False
+            if norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
+                adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
+                if adduct_match:
+                    gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
+                    cand_sub = str(c.get("subclass_key") or "").strip().lower()
+                    if gt_sub and cand_sub:
+                        sub_match = (gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub)
+                    else:
+                        sub_match = True
+                    if sub_match:
+                        is_csa_gt = True
+
+            # 3. Class match (Legacy permissive)
+            is_cls_gt = (norm_cand_cls == norm_gt_cls) if norm_gt_cls else bool(c.get("is_ground_truth", False))
+
+            if is_mol_gt and g_idx not in spec_targets_mol:
+                spec_targets_mol.append(g_idx)
+            if is_csa_gt and csa_idx not in spec_targets_csa:
+                spec_targets_csa.append(csa_idx)
+            if is_cls_gt and csa_idx not in spec_targets_cls:
+                spec_targets_cls.append(csa_idx)
+
+        # Select target indices for ranking loss / evaluation
+        if legacy_mode:
+            target_indices_per_spectrum.append(spec_targets_cls)
+        else:
+            target_indices_per_spectrum.append(spec_targets_csa)
+        molecular_targets_per_spec.append(spec_targets_mol)
+        csa_targets_per_spec.append(spec_targets_csa)
+        class_targets_per_spec.append(spec_targets_cls)
+
+    G = len(cand_uids)
+    num_nodes = global_node_offset
+
+    # Prepare Parent mass Fourier embeddings
+    if raw_parent_attrs:
+        parent_dms = torch.cat(raw_parent_attrs, dim=0)
+        parent_attr_tensor = _FOURIER_ENC(parent_dms)
+    else:
+        parent_attr_tensor = torch.zeros((0, 32), dtype=torch.float32)
+
+    gb = CandidateGraphBatch(
+        num_graphs=G,
+        candidate_uid=cand_uids,
+        csa_keys=csa_keys,
+        graph_to_csa=torch.tensor(graph_to_csa, dtype=torch.long),
+        csa_to_spectrum=torch.tensor(csa_to_spectrum, dtype=torch.long),
+        graph_to_spectrum=torch.tensor(graph_to_spectrum, dtype=torch.long),
+        baseline_final_scores=torch.tensor(baseline_scores, dtype=torch.float32),
+        baseline_orders=torch.zeros(G, dtype=torch.long),
+        graph_neural_valid=torch.tensor(cand_neural_valids, dtype=torch.bool),
+        graph_match_valid=torch.tensor(cand_neural_valids, dtype=torch.bool),
+        evidence_vec=torch.tensor(cand_evidence_vectors, dtype=torch.float32),
+        num_nodes=num_nodes,
+        node_type=torch.tensor(node_types, dtype=torch.long) if node_types else torch.zeros(0, dtype=torch.long),
+        node_graph_index=torch.tensor(node_graph_indices, dtype=torch.long) if node_graph_indices else torch.zeros(0, dtype=torch.long),
+        peak_global_peak_idx=torch.tensor(peak_globals, dtype=torch.long) if peak_globals else torch.zeros(0, dtype=torch.long),
+        peak_node_idx=torch.tensor(peak_node_indices, dtype=torch.long) if peak_node_indices else torch.zeros(0, dtype=torch.long),
+        frag_mz=torch.tensor(frag_mz, dtype=torch.float64) if frag_mz else torch.zeros(0, dtype=torch.float64),
+        frag_delta=torch.tensor(frag_delta, dtype=torch.float64) if frag_delta else torch.zeros(0, dtype=torch.float64),
+        frag_charge=torch.tensor(frag_charge, dtype=torch.long) if frag_charge else torch.zeros(0, dtype=torch.long),
+        frag_node_idx=torch.tensor(frag_node_indices, dtype=torch.long) if frag_node_indices else torch.zeros(0, dtype=torch.long),
+        frag_chem_attr=torch.tensor(frag_chem_attr, dtype=torch.float32) if frag_chem_attr else torch.zeros((0, 12), dtype=torch.float32),
+        chain_node_idx=torch.tensor(chain_node_indices, dtype=torch.long) if chain_node_indices else torch.zeros(0, dtype=torch.long),
+        chain_chem_attr=torch.tensor(chain_chem_attr, dtype=torch.float32) if chain_chem_attr else torch.zeros((0, 10), dtype=torch.float32),
+        edge_src=torch.tensor(edge_src, dtype=torch.long) if edge_src else torch.zeros(0, dtype=torch.long),
+        edge_dst=torch.tensor(edge_dst, dtype=torch.long) if edge_dst else torch.zeros(0, dtype=torch.long),
+        edge_type=torch.tensor(edge_type, dtype=torch.long) if edge_type else torch.zeros(0, dtype=torch.long),
+        edge_raw_match_attr=torch.tensor(raw_match_attrs, dtype=torch.float32) if raw_match_attrs else torch.zeros((0, 3 if not legacy_mode else 2), dtype=torch.float32),
+        edge_raw_parent_attr=parent_attr_tensor,
+        edge_raw_chain_attr=torch.tensor(raw_chain_attrs, dtype=torch.float32) if raw_chain_attrs else torch.zeros((0, 2), dtype=torch.float32),
+        edge_attr_idx=torch.tensor(edge_attr_idx, dtype=torch.long) if edge_attr_idx else torch.zeros(0, dtype=torch.long),
+        cand_matched_peak_indices=cand_matched_peaks,
+    )
+
+    target_csa_mask = torch.zeros(len(csa_keys), dtype=torch.bool)
+    for targets in target_indices_per_spectrum:
+        for t in targets:
+            if 0 <= t < len(csa_keys):
+                target_csa_mask[t] = True
+
+    return {
+        "precursor_mz": precursor_mz,
+        "polarity": polarity,
+        "peak_mz": peak_mz,
+        "peak_intensity": peak_int,
+        "peak_mask": peak_mask,
+        "graph_batch": gb,
+        "csa_baselines": torch.tensor(csa_baselines, dtype=torch.float64),
+        "target_indices_per_spectrum": target_indices_per_spectrum,
+        "target_csa_mask": target_csa_mask,
+        "molecular_targets_per_spectrum": molecular_targets_per_spec,
+        "csa_targets_per_spectrum": csa_targets_per_spec,
+        "class_targets_per_spectrum": class_targets_per_spec,
+        "spectrum_uids": [s["spectrum_uid"] for s in batch_samples],
+    }
 
     G = len(cand_uids)
     num_nodes = global_node_offset
