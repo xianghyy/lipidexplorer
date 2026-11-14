@@ -467,12 +467,14 @@ def collate_fullgraph_batch(
 
             # 2. CSA match
             is_csa_gt = False
-            if norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
+            if bool(c.get("is_ground_truth", False)):
+                is_csa_gt = True
+            elif norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
                 adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
                 if adduct_match:
                     gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
                     cand_sub = str(c.get("subclass_key") or "").strip().lower()
-                    if gt_sub and cand_sub:
+                    if gt_sub and cand_sub and gt_sub != norm_gt_cls:
                         sub_match = (gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub)
                     else:
                         sub_match = True
