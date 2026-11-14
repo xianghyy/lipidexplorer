@@ -21,8 +21,11 @@ from typing import Any, Dict, List, Optional
 import lmdb
 import numpy as np
 import torch
+import torch.distributed as dist
 import torch.nn as nn
+from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader, Dataset
+from torch.utils.data.distributed import DistributedSampler
 
 from graph.rerank.config import RerankConfig
 from graph.rerank.collate_fullgraph import collate_fullgraph_batch
@@ -233,15 +236,30 @@ def main():
     parser.add_argument("--resume", type=str, default=None, help="Path to checkpoint to resume training from")
     args = parser.parse_args()
 
-    os.makedirs(args.output_dir, exist_ok=True)
-    device = torch.device(args.device if torch.cuda.is_available() else "cpu")
-    print(f"=== Starting Ablation Arm: {args.arm} on {device} ===")
+    is_ddp = "WORLD_SIZE" in os.environ and int(os.environ.get("WORLD_SIZE", "1")) > 1
+    if is_ddp:
+        dist.init_process_group("nccl")
+        rank = int(os.environ["RANK"])
+        world_size = int(os.environ["WORLD_SIZE"])
+        local_rank = int(os.environ["LOCAL_RANK"])
+        device = torch.device(f"cuda:{local_rank}")
+        torch.cuda.set_device(device)
+    else:
+        rank = 0
+        world_size = 1
+        local_rank = 0
+        device = torch.device(args.device if torch.cuda.is_available() else "cpu")
+
+    if rank == 0:
+        os.makedirs(args.output_dir, exist_ok=True)
+        print(f"=== Starting Ablation Arm: {args.arm} (DDP={is_ddp}, world_size={world_size}) on {device} ===")
 
     with open(args.splits_path, "r", encoding="utf-8") as f:
         splits = json.load(f)
     train_keys = splits["train_theory_keys"]
     val_keys = splits["val_theory_keys"][:5000]  # Standard 5k validation subset for fast, robust evaluation
-    print(f"Dataset splits: Train={len(train_keys):,}, Val={len(val_keys):,}")
+    if rank == 0:
+        print(f"Dataset splits: Train={len(train_keys):,}, Val={len(val_keys):,}")
 
     train_ds = MonaTheoreticalDataset(args.lmdb_path, uids=train_keys)
     val_ds = MonaTheoreticalDataset(args.lmdb_path, uids=val_keys)
@@ -253,14 +271,17 @@ def main():
 
     if args.vocab_cache and Path(args.vocab_cache).exists():
         cfg.candidate_vocabulary = json.loads(Path(args.vocab_cache).read_text())
-        print(f"Loaded identity vocabulary from {args.vocab_cache}")
+        if rank == 0:
+            print(f"Loaded identity vocabulary from {args.vocab_cache}")
 
     collate_fn = create_ablation_collate_fn(args.arm, cfg)
 
+    train_sampler = DistributedSampler(train_ds, shuffle=True) if is_ddp else None
     train_loader = DataLoader(
         train_ds,
         batch_size=args.batch_size,
-        shuffle=True,
+        shuffle=(train_sampler is None),
+        sampler=train_sampler,
         num_workers=args.num_workers,
         pin_memory=True,
         persistent_workers=(args.num_workers > 0),
@@ -280,7 +301,11 @@ def main():
 
     model = CandidateRelationReranker(cfg).to(device)
     total_params = sum(p.numel() for p in model.parameters())
-    print(f"Initialized CandidateRelationReranker [{args.arm}]: {total_params:,} parameters")
+    if rank == 0:
+        print(f"Initialized CandidateRelationReranker [{args.arm}]: {total_params:,} parameters")
+
+    if is_ddp:
+        model = DDP(model, device_ids=[local_rank], find_unused_parameters=True)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-2)
     loss_fn = ListwiseRankingLoss(res_lambda=1e-3, temperature=1.0)
@@ -291,29 +316,38 @@ def main():
     start_epoch = 1
 
     if args.resume and os.path.isfile(args.resume):
-        print(f"Loading checkpoint to resume from {args.resume}...", flush=True)
+        if rank == 0:
+            print(f"Loading checkpoint to resume from {args.resume}...", flush=True)
         ckpt = torch.load(args.resume, map_location=device, weights_only=False)
-        model.load_state_dict(ckpt["model_state_dict"])
+        raw_m = model.module if is_ddp else model
+        raw_m.load_state_dict(ckpt["model_state_dict"])
         if "optimizer_state_dict" in ckpt:
             try:
                 optimizer.load_state_dict(ckpt["optimizer_state_dict"])
-                print("Loaded optimizer state successfully.", flush=True)
+                if rank == 0:
+                    print("Loaded optimizer state successfully.", flush=True)
             except Exception as e:
-                print(f"Could not load optimizer state: {e}", flush=True)
+                if rank == 0:
+                    print(f"Could not load optimizer state: {e}", flush=True)
         start_epoch = ckpt.get("epoch", 0) + 1
         best_mrr = ckpt.get("val_metrics", {}).get("mrr", -1.0)
-        print(f"Resuming training: starting at Epoch {start_epoch}, previous best MRR: {best_mrr:.4f}", flush=True)
+        if rank == 0:
+            print(f"Resuming training: starting at Epoch {start_epoch}, previous best MRR: {best_mrr:.4f}", flush=True)
 
         history_path = os.path.join(args.output_dir, "ablation_history.json")
         if os.path.isfile(history_path):
             try:
                 with open(history_path, "r") as f:
                     history = json.load(f)
-                print(f"Loaded existing history with {len(history)} entries.", flush=True)
+                if rank == 0:
+                    print(f"Loaded existing history with {len(history)} entries.", flush=True)
             except Exception as e:
-                print(f"Could not load existing history: {e}", flush=True)
+                if rank == 0:
+                    print(f"Could not load existing history: {e}", flush=True)
 
     for epoch in range(start_epoch, args.epochs + 1):
+        if is_ddp and train_sampler is not None:
+            train_sampler.set_epoch(epoch)
         model.train()
         t0 = time.time()
         running_loss = 0.0
@@ -384,42 +418,51 @@ def main():
             running_loss += loss.item()
             total_steps += 1
 
-            if (b_i + 1) % 50 == 0 or (b_i + 1) == len(train_loader):
+            if rank == 0 and ((b_i + 1) % 50 == 0 or (b_i + 1) == len(train_loader)):
                 elapsed = time.time() - t0
-                rate = (b_i + 1) * args.batch_size / max(elapsed, 1e-3)
-                eta = (len(train_loader) - (b_i + 1)) * args.batch_size / max(rate, 1e-3) / 60.0
+                rate = (b_i + 1) * args.batch_size * world_size / max(elapsed, 1e-3)
+                eta = (len(train_loader) - (b_i + 1)) * args.batch_size * world_size / max(rate, 1e-3) / 60.0
                 print(f"[{args.arm}] Epoch {epoch:2d}/{args.epochs:2d} | Step {b_i+1:4d}/{len(train_loader)} | Loss: {loss.item():.4f} (Avg: {running_loss/total_steps:.4f}) | Speed: {rate:.1f} spec/s | ETA: {eta:.1f}m", flush=True)
 
         scheduler.step()
         epoch_loss = running_loss / max(total_steps, 1)
 
-        print(f"Evaluating {args.arm} Epoch {epoch} on Validation Set...", flush=True)
-        val_metrics = evaluate_model(model, val_loader, device, args.arm)
-        val_metrics["epoch"] = epoch
-        val_metrics["train_loss"] = epoch_loss
-        history.append(val_metrics)
+        if rank == 0:
+            print(f"Evaluating {args.arm} Epoch {epoch} on Validation Set...", flush=True)
+            raw_model = model.module if is_ddp else model
+            val_metrics = evaluate_model(raw_model, val_loader, device, args.arm)
+            val_metrics["epoch"] = epoch
+            val_metrics["train_loss"] = epoch_loss
+            history.append(val_metrics)
+            with open(os.path.join(args.output_dir, "ablation_history.json"), "w") as f:
+                json.dump(history, f, indent=2)
+
+            print(f"=== [{args.arm}] Epoch {epoch} Summary ===", flush=True)
+            print(f"Train Loss: {epoch_loss:.4f} | Val MRR: {val_metrics['mrr']:.4f} | Val Top-1: {val_metrics['top1']:.2f}% | Pure Neural Top-1: {val_metrics['pure_neural_top1']:.2f}%", flush=True)
+            print(f"PC Subset ({val_metrics['pc_total']} specs): Fused Top-1: {val_metrics['pc_top1']:.2f}% | Pure Neural Top-1: {val_metrics['pc_pure_neural_top1']:.2f}%", flush=True)
+
+            if val_metrics["mrr"] > best_mrr:
+                best_mrr = val_metrics["mrr"]
+                torch.save({
+                    "epoch": epoch,
+                    "arm": args.arm,
+                    "model_state_dict": raw_model.state_dict(),
+                    "optimizer_state_dict": optimizer.state_dict(),
+                    "cfg": cfg,
+                    "val_metrics": val_metrics,
+                }, os.path.join(args.output_dir, "best_checkpoint.pt"))
+                print(f"Saved new best checkpoint with Val MRR: {best_mrr:.4f}", flush=True)
+
+        if is_ddp:
+            dist.barrier()
+
+    if rank == 0:
         with open(os.path.join(args.output_dir, "ablation_history.json"), "w") as f:
             json.dump(history, f, indent=2)
+        print(f"Ablation arm {args.arm} finished successfully!", flush=True)
 
-        print(f"=== [{args.arm}] Epoch {epoch} Summary ===", flush=True)
-        print(f"Train Loss: {epoch_loss:.4f} | Val MRR: {val_metrics['mrr']:.4f} | Val Top-1: {val_metrics['top1']:.2f}% | Pure Neural Top-1: {val_metrics['pure_neural_top1']:.2f}%", flush=True)
-        print(f"PC Subset ({val_metrics['pc_total']} specs): Fused Top-1: {val_metrics['pc_top1']:.2f}% | Pure Neural Top-1: {val_metrics['pc_pure_neural_top1']:.2f}%", flush=True)
-
-        if val_metrics["mrr"] > best_mrr:
-            best_mrr = val_metrics["mrr"]
-            torch.save({
-                "epoch": epoch,
-                "arm": args.arm,
-                "model_state_dict": model.state_dict(),
-                "optimizer_state_dict": optimizer.state_dict(),
-                "cfg": cfg,
-                "val_metrics": val_metrics,
-            }, os.path.join(args.output_dir, "best_checkpoint.pt"))
-            print(f"Saved new best checkpoint with Val MRR: {best_mrr:.4f}", flush=True)
-
-    with open(os.path.join(args.output_dir, "ablation_history.json"), "w") as f:
-        json.dump(history, f, indent=2)
-    print(f"Ablation arm {args.arm} finished successfully!", flush=True)
+    if is_ddp:
+        dist.destroy_process_group()
 
 
 if __name__ == "__main__":

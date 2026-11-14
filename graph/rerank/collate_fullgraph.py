@@ -194,17 +194,7 @@ def collate_fullgraph_batch(
                     max_p_int = pint
                     base_peak_idx = p_i
 
-        # Deduplicate identical candidate clones while strictly preserving structural isomers
-        raw_cands = s.get("candidates", [])[:max_cands_per_spec]
-        seen_cand_keys = set()
-        cands = []
-        for c in raw_cands:
-            c_name = str(c.get("name", "")).strip().lower()
-            c_adduct = str(c.get("adduct", "")).strip()
-            c_key = (c_name, c_adduct)
-            if c_key not in seen_cand_keys:
-                seen_cand_keys.add(c_key)
-                cands.append(c)
+        # Ground truth metadata
         gt_dict = s.get("ground_truth") or {}
         gt_name = str(gt_dict.get("name") or s.get("gt_class") or s.get("target") or "").strip()
         gt_lipid_id = str(gt_dict.get("lipid_id") or "").strip()
@@ -217,6 +207,50 @@ def collate_fullgraph_batch(
         gt_cls_p, gt_c, gt_u, gt_chains = parse_lipid_species(gt_lipid_id or gt_name)
         if not norm_gt_cls and gt_cls_p:
             norm_gt_cls = CLASS_SYNONYMS.get(gt_cls_p, gt_cls_p)
+        gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
+
+        # Hardest-Negative Class-Adversarial Representative Mining (Choice 1):
+        # 1. Ground Truth CSA keeps strictly the authentic Ground Truth candidate.
+        # 2. Every competing CSA keeps strictly its single highest-scoring candidate (Hardest Adversary).
+        raw_cands = s.get("candidates", [])[:max_cands_per_spec]
+        gt_cand = None
+        competing_csa_best = {}
+
+        for c in raw_cands:
+            csa_k = c.get("csa_key")
+            if not isinstance(csa_k, tuple):
+                csa_k = (str(c.get("class_key")), str(c.get("subclass_key")), str(c.get("adduct")))
+            norm_c_cls = CLASS_SYNONYMS.get(csa_k[0], csa_k[0])
+            cand_adduct = normalize_adduct(str(csa_k[2]))
+            cand_sub = str(csa_k[1]).strip().lower()
+            csa_tuple = (norm_c_cls, cand_sub, cand_adduct)
+
+            is_gt = bool(c.get("is_ground_truth", False))
+            if not is_gt and norm_c_cls and norm_gt_cls and norm_c_cls == norm_gt_cls:
+                if not gt_adduct or not cand_adduct or cand_adduct == gt_adduct:
+                    if gt_sub and cand_sub and gt_sub != norm_gt_cls.lower():
+                        if gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub:
+                            is_gt = True
+                    else:
+                        is_gt = True
+
+            if is_gt:
+                if gt_cand is None or float(c.get("score", 0.0)) > float(gt_cand[1].get("score", 0.0)):
+                    gt_cand = (csa_tuple, c)
+            else:
+                score = float(c.get("score", 0.0))
+                if csa_tuple not in competing_csa_best or score > float(competing_csa_best[csa_tuple].get("score", 0.0)):
+                    competing_csa_best[csa_tuple] = c
+
+        cands = []
+        if gt_cand is not None:
+            cands.append(gt_cand[1])
+            gt_csa = gt_cand[0]
+            if gt_csa in competing_csa_best:
+                del competing_csa_best[gt_csa]
+        cands.extend(competing_csa_best.values())
+        if not cands and raw_cands:
+            cands = raw_cands[:1]
 
         spec_targets_csa = []
         spec_targets_mol = []
