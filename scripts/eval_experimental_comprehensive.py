@@ -3,21 +3,22 @@
 
 Evaluates Clean Reranker checkpoints on:
 1. LipidSearch (biological tissue extracts: brain, liver, plasma)
-2. MS2Lipid (authentic pure chemical standards)
-3. GNPS (crowdsourced public community repository)
+2. GNPS (crowdsourced public community repository)
+3. MS2Lipid (authentic pure chemical standards)
 
 Outputs:
 - Answerable / Evaluated spectra counts
-- Rule Baseline Top-1, Top-3, Top-5, MRR
-- Clean Model Fused Top-1, Top-3, Top-5, MRR
-- Clean Model Pure Neural Top-1, MRR (ranking by r_H alone)
+- Rule Baseline Top-1, Top-3, Top-5, Top-10, Top-20, MRR
+- Clean Model Fused Top-1, Top-3, Top-5, Top-10, Top-20, MRR
+- Clean Model Pure Neural Top-1, Top-3, Top-5, MRR (ranking by r_H alone)
 - Net Gain (% improvement over baseline)
 - Win / Loss / Tie counts
-- PC (Phosphatidylcholine) subset accuracy
+- Per-class breakdown (PC, PE, TG, SM, Cer, PS, PI, PG, FA, DG, LPC, LPE)
 """
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import json
 import os
 from pathlib import Path
@@ -41,12 +42,13 @@ def evaluate_dataset(
     lmdb_path: str,
     cfg: RerankConfig,
     device: torch.device,
-    batch_size: int = 128,
-    num_workers: int = 4,
+    batch_size: int = 256,
+    num_workers: int = 6,
     max_samples: int = 0,
 ) -> dict:
     ds = MonaTheoreticalDataset(lmdb_path)
-    if max_samples > 0:
+    total_uids = len(ds.uids)
+    if max_samples > 0 and max_samples < total_uids:
         ds.uids = ds.uids[:max_samples]
         ds.length = len(ds.uids)
 
@@ -64,9 +66,10 @@ def evaluate_dataset(
 
     n = 0
     no_gt = 0
-    base_hit = [0, 0, 0]  # top 1, 3, 5
-    mod_hit = [0, 0, 0]
-    pure_neural_hit = [0, 0, 0]
+    k_cutoffs = [1, 3, 5, 10, 20]
+    base_hit = [0] * len(k_cutoffs)
+    mod_hit = [0] * len(k_cutoffs)
+    pure_neural_hit = [0] * len(k_cutoffs)
     base_mrr = 0.0
     mod_mrr = 0.0
     neural_mrr = 0.0
@@ -75,10 +78,12 @@ def evaluate_dataset(
     losses = 0
     ties = 0
 
-    pc_total = 0
-    pc_base_top1 = 0
-    pc_mod_top1 = 0
-    pc_neural_top1 = 0
+    class_stats = defaultdict(lambda: {
+        "total": 0,
+        "base_top1": 0,
+        "mod_top1": 0,
+        "neural_top1": 0,
+    })
 
     t0 = time.time()
     with torch.no_grad():
@@ -111,12 +116,6 @@ def evaluate_dataset(
             for i, s in enumerate(csa_to_spec):
                 csa_groups.setdefault(int(s), []).append(i)
 
-            csa_of_cand = gb.graph_to_csa.detach().cpu().numpy()
-            spec_of_cand = gb.graph_to_spectrum.detach().cpu().numpy()
-            pos_by_spec = {}
-            for p, s in enumerate(spec_of_cand):
-                pos_by_spec.setdefault(int(s), []).append(p)
-
             B = len(batch["spectrum_uids"])
             targets_per_spec = batch.get("target_indices_per_spectrum", [[] for _ in range(B)])
 
@@ -141,18 +140,21 @@ def evaluate_dataset(
 
                 if rb:
                     base_mrr += 1.0 / rb
-                    for k in range(3):
-                        base_hit[k] += int(rb <= (k * 2 + 1 if k > 0 else 1))
+                    for ki, k in enumerate(k_cutoffs):
+                        if rb <= k:
+                            base_hit[ki] += 1
                 if rm:
                     mod_mrr += 1.0 / rm
-                    for k in range(3):
-                        mod_hit[k] += int(rm <= (k * 2 + 1 if k > 0 else 1))
+                    for ki, k in enumerate(k_cutoffs):
+                        if rm <= k:
+                            mod_hit[ki] += 1
                 if rn:
                     neural_mrr += 1.0 / rn
-                    for k in range(3):
-                        pure_neural_hit[k] += int(rn <= (k * 2 + 1 if k > 0 else 1))
+                    for ki, k in enumerate(k_cutoffs):
+                        if rn <= k:
+                            pure_neural_hit[ki] += 1
 
-                # Win / Loss
+                # Win / Loss / Tie
                 if rm and rb:
                     if rm < rb:
                         wins += 1
@@ -161,64 +163,90 @@ def evaluate_dataset(
                     else:
                         ties += 1
 
-                # Check PC
-                is_pc = False
+                # Class breakdown
+                gt_cls_set = set()
                 for tgt in gt_csas:
-                    if tgt < len(gb.csa_keys) and gb.csa_keys[tgt][0] == "PC":
-                        is_pc = True
-                        break
-                if is_pc:
-                    pc_total += 1
+                    if tgt < len(gb.csa_keys):
+                        gt_cls_set.add(gb.csa_keys[tgt][0])
+                for cls_name in gt_cls_set:
+                    cst = class_stats[cls_name]
+                    cst["total"] += 1
                     if rb == 1:
-                        pc_base_top1 += 1
+                        cst["base_top1"] += 1
                     if rm == 1:
-                        pc_mod_top1 += 1
+                        cst["mod_top1"] += 1
                     if rn == 1:
-                        pc_neural_top1 += 1
+                        cst["neural_top1"] += 1
 
-            if (bi + 1) % 25 == 0:
+            if (bi + 1) % 30 == 0 or (bi + 1) == len(loader):
                 elapsed = time.time() - t0
-                print(f"  Step {bi+1}/{len(loader)} | Evaluated {n} specs | Speed: {n/elapsed:.1f} spec/s", flush=True)
+                rate = n / elapsed if elapsed > 0 else 0
+                eta = (len(ds.uids) - n) / rate / 60 if rate > 0 else 0
+                print(f"  Step {bi+1:4d}/{len(loader)} | Evaluated {n:5d}/{len(ds.uids)} specs | Speed: {rate:6.1f} spec/s | ETA: {eta:.1f}m", flush=True)
 
     denom = max(1, n - no_gt)
-    return {
+    res = {
+        "total_spectra": len(ds.uids),
         "spectra_evaluated": n,
         "answerable_spectra": denom,
         "answerable_rate": denom / max(1, n) * 100.0,
         "baseline_top1": base_hit[0] / denom * 100.0,
         "baseline_top3": base_hit[1] / denom * 100.0,
         "baseline_top5": base_hit[2] / denom * 100.0,
+        "baseline_top10": base_hit[3] / denom * 100.0,
+        "baseline_top20": base_hit[4] / denom * 100.0,
         "baseline_mrr": base_mrr / denom,
         "model_fused_top1": mod_hit[0] / denom * 100.0,
         "model_fused_top3": mod_hit[1] / denom * 100.0,
         "model_fused_top5": mod_hit[2] / denom * 100.0,
+        "model_fused_top10": mod_hit[3] / denom * 100.0,
+        "model_fused_top20": mod_hit[4] / denom * 100.0,
         "model_fused_mrr": mod_mrr / denom,
         "pure_neural_top1": pure_neural_hit[0] / denom * 100.0,
+        "pure_neural_top3": pure_neural_hit[1] / denom * 100.0,
+        "pure_neural_top5": pure_neural_hit[2] / denom * 100.0,
+        "pure_neural_top10": pure_neural_hit[3] / denom * 100.0,
+        "pure_neural_top20": pure_neural_hit[4] / denom * 100.0,
         "pure_neural_mrr": neural_mrr / denom,
         "wins": wins,
         "losses": losses,
         "ties": ties,
         "net_gain": (mod_hit[0] - base_hit[0]) / denom * 100.0,
-        "pc_total": pc_total,
-        "pc_baseline_top1": pc_base_top1 / max(1, pc_total) * 100.0 if pc_total > 0 else 0.0,
-        "pc_model_top1": pc_mod_top1 / max(1, pc_total) * 100.0 if pc_total > 0 else 0.0,
-        "pc_pure_neural_top1": pc_neural_top1 / max(1, pc_total) * 100.0 if pc_total > 0 else 0.0,
+        "classes": {},
     }
+
+    # Format class breakdown
+    for cls_name, cst in sorted(class_stats.items(), key=lambda kv: -kv[1]["total"]):
+        tot = cst["total"]
+        if tot >= 20:  # Only report classes with meaningful sample count
+            res["classes"][cls_name] = {
+                "total": tot,
+                "baseline_top1": cst["base_top1"] / tot * 100.0,
+                "model_fused_top1": cst["mod_top1"] / tot * 100.0,
+                "pure_neural_top1": cst["neural_top1"] / tot * 100.0,
+                "net_gain": (cst["mod_top1"] - cst["base_top1"]) / tot * 100.0,
+            }
+
+    return res
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ckpt", default="/data1/xiahy/software/graph/artifacts/v2_training/theoretical_369w_pre_clean_evidence/best_checkpoint.pt")
-    parser.add_argument("--device", default="cuda:1")
-    parser.add_argument("--batch_size", type=int, default=128)
-    parser.add_argument("--num_workers", type=int, default=4)
-    parser.add_argument("--max_samples", type=int, default=2000, help="Number of samples to evaluate per dataset (e.g. 2000)")
-    parser.add_argument("--out", default="/data1/xiahy/software/graph/artifacts/v2_training/experimental_benchmarks_evaluation.json")
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--batch_size", type=int, default=256)
+    parser.add_argument("--num_workers", type=int, default=6)
+    parser.add_argument("--max_samples", type=int, default=0, help="0 for full evaluation, or e.g. 5000")
+    parser.add_argument("--datasets", nargs="+", default=["LipidSearch", "GNPS"], help="Datasets to evaluate (LipidSearch, GNPS, MS2Lipid)")
+    parser.add_argument("--out", default="/data1/xiahy/software/graph/artifacts/v2_training/full_experimental_benchmarks_results.json")
     args = parser.parse_args()
 
     dev = torch.device(args.device if torch.cuda.is_available() else "cpu")
     print(f"Loading checkpoint from: {args.ckpt}")
-    print(f"Running on device: {dev}")
+    print(f"Device: {dev} | Batch Size: {args.batch_size} | Workers: {args.num_workers}")
+    print(f"Datasets to evaluate: {args.datasets}")
+    print(f"Sample limit: {'FULL (all entries)' if args.max_samples == 0 else args.max_samples}")
+
     ckpt = torch.load(args.ckpt, map_location="cpu")
     cfg = ckpt["cfg"]
 
@@ -226,19 +254,24 @@ def main():
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
 
-    test_datasets = {
-        "LipidSearch (Biological Tissue)": "/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/LipidSearch_input/lmdb_post",
-        "MS2Lipid (Chemical Standards)": "/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/MS2Lipid_input/lmdb_post",
-        "GNPS (Public Repository)": "/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/GNPS_input/lmdb_post",
+    all_dataset_paths = {
+        "LipidSearch": ("/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/LipidSearch_input/lmdb_post", "Biological Tissue Extracts (Brain, Liver, Plasma)"),
+        "GNPS": ("/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/GNPS_input/lmdb_post", "Crowdsourced Community Mass Spectrometry Repository"),
+        "MS2Lipid": ("/data1/xiahy/software/graph/artifacts/v2_training/union_top50_20261105/MS2Lipid_input/lmdb_post", "Commercial Authentic Chemical Standards"),
     }
 
     results = {}
-    for name, path in test_datasets.items():
-        print(f"\n=======================================================")
-        print(f"Evaluating on: {name}")
+    for ds_key in args.datasets:
+        if ds_key not in all_dataset_paths:
+            print(f"Unknown dataset: {ds_key}, skipping.")
+            continue
+        path, desc = all_dataset_paths[ds_key]
+        print(f"\n{'='*70}")
+        print(f"FULL BENCHMARK EVALUATION: {ds_key}")
+        print(f"Description: {desc}")
         print(f"LMDB Path: {path}")
-        print(f"Max Samples: {args.max_samples}")
-        print(f"=======================================================")
+        print(f"{'='*70}")
+
         res = evaluate_dataset(
             model=model,
             lmdb_path=path,
@@ -248,19 +281,23 @@ def main():
             num_workers=args.num_workers,
             max_samples=args.max_samples,
         )
-        results[name] = res
-        print(f"\n--- {name} Results Summary ---")
-        print(f"  Evaluated: {res['spectra_evaluated']} | Answerable: {res['answerable_spectra']} ({res['answerable_rate']:.1f}%)")
-        print(f"  Baseline Top-1: {res['baseline_top1']:.2f}% | MRR: {res['baseline_mrr']:.4f}")
-        print(f"  Model Fused Top-1: {res['model_fused_top1']:.2f}% | MRR: {res['model_fused_mrr']:.4f} (Net Gain: {res['net_gain']:+.2f}%)")
-        print(f"  Pure Neural Top-1: {res['pure_neural_top1']:.2f}% | MRR: {res['pure_neural_mrr']:.4f}")
-        print(f"  Wins/Losses/Ties: {res['wins']} / {res['losses']} / {res['ties']}")
-        if res['pc_total'] > 0:
-            print(f"  PC Subset (N={res['pc_total']}): Baseline={res['pc_baseline_top1']:.2f}% -> Fused={res['pc_model_top1']:.2f}%, Neural={res['pc_pure_neural_top1']:.2f}%")
+        results[ds_key] = res
+
+        print(f"\n--- {ds_key} Full Evaluation Summary ---")
+        print(f"  Total: {res['total_spectra']} | Answerable: {res['answerable_spectra']} ({res['answerable_rate']:.1f}%)")
+        print(f"  Baseline Top-1: {res['baseline_top1']:.2f}% | Top-3: {res['baseline_top3']:.2f}% | Top-5: {res['baseline_top5']:.2f}% | MRR: {res['baseline_mrr']:.4f}")
+        print(f"  Model Fused Top-1: {res['model_fused_top1']:.2f}% | Top-3: {res['model_fused_top3']:.2f}% | Top-5: {res['model_fused_top5']:.2f}% | MRR: {res['model_fused_mrr']:.4f}")
+        print(f"  Net Gain: {res['net_gain']:+.2f}% | Wins: {res['wins']} | Losses: {res['losses']} | Ties: {res['ties']}")
+        print(f"  Pure Neural Top-1: {res['pure_neural_top1']:.2f}% | Top-3: {res['pure_neural_top3']:.2f}% | MRR: {res['pure_neural_mrr']:.4f}")
+
+        if res["classes"]:
+            print(f"\n  Top Lipid Classes Breakdown:")
+            for cls_name, cinfo in list(res["classes"].items())[:8]:
+                print(f"    - {cls_name:6s} (N={cinfo['total']:4d}): Baseline={cinfo['baseline_top1']:.2f}% -> Fused={cinfo['model_fused_top1']:.2f}% (Gain: {cinfo['net_gain']:+.2f}%), Neural={cinfo['pure_neural_top1']:.2f}%")
 
     with open(args.out, "w") as f:
         json.dump(results, f, indent=2)
-    print(f"\nSaved all results to: {args.out}")
+    print(f"\nAll complete evaluation results saved to: {args.out}")
 
 
 if __name__ == "__main__":
