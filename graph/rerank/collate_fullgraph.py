@@ -209,48 +209,100 @@ def collate_fullgraph_batch(
             norm_gt_cls = CLASS_SYNONYMS.get(gt_cls_p, gt_cls_p)
         gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
 
-        # Hardest-Negative Class-Adversarial Representative Mining (Choice 1):
-        # 1. Ground Truth CSA keeps strictly the authentic Ground Truth candidate.
-        # 2. Every competing CSA keeps strictly its single highest-scoring candidate (Hardest Adversary).
-        raw_cands = s.get("candidates", [])[:max_cands_per_spec]
-        gt_cand = None
-        competing_csa_best = {}
+        # CSA-only hard-negative representative selection.
+        #
+        # The explicit target signal (target_indices / is_ground_truth) is
+        # authoritative.  Do not infer additional GT candidates merely because
+        # they share a class and adduct: that can replace the authentic target
+        # with an earlier, equally-scored sibling (observed on fa_b000_00050).
+        #
+        # For each target CSA keep the highest-scoring target representative.
+        # For every non-target CSA keep the highest-scoring candidate.  A
+        # target CSA is never represented by a non-target candidate.
+        all_cands = s.get("candidates", [])
+        target_indices = {
+            int(i)
+            for i in s.get("target_indices", [])
+            if isinstance(i, (int, float)) and int(i) >= 0
+        }
 
-        for c in raw_cands:
+        def _csa_tuple(c: Dict[str, Any]) -> tuple[str, str, str]:
             csa_k = c.get("csa_key")
-            if not isinstance(csa_k, tuple):
-                csa_k = (str(c.get("class_key")), str(c.get("subclass_key")), str(c.get("adduct")))
-            norm_c_cls = CLASS_SYNONYMS.get(csa_k[0], csa_k[0])
-            cand_adduct = normalize_adduct(str(csa_k[2]))
-            cand_sub = str(csa_k[1]).strip().lower()
-            csa_tuple = (norm_c_cls, cand_sub, cand_adduct)
+            if not isinstance(csa_k, (tuple, list)):
+                csa_k = (c.get("class_key"), c.get("subclass_key"), c.get("adduct"))
+            return (
+                CLASS_SYNONYMS.get(str(csa_k[0]), str(csa_k[0])),
+                str(csa_k[1]).strip().lower(),
+                normalize_adduct(str(csa_k[2])),
+            )
 
-            is_gt = bool(c.get("is_ground_truth", False))
-            if not is_gt and norm_c_cls and norm_gt_cls and norm_c_cls == norm_gt_cls:
-                if not gt_adduct or not cand_adduct or cand_adduct == gt_adduct:
-                    if gt_sub and cand_sub and gt_sub != norm_gt_cls.lower():
-                        if gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub:
-                            is_gt = True
-                    else:
-                        is_gt = True
+        def _score(c: Dict[str, Any]) -> float:
+            try:
+                return float(c.get("score", 0.0))
+            except (TypeError, ValueError):
+                return 0.0
 
-            if is_gt:
-                if gt_cand is None or float(c.get("score", 0.0)) > float(gt_cand[1].get("score", 0.0)):
-                    gt_cand = (csa_tuple, c)
+        target_by_csa: dict[tuple[str, str, str], Dict[str, Any]] = {}
+        competing_csa_best: dict[tuple[str, str, str], Dict[str, Any]] = {}
+        explicit_target_seen = False
+
+        for idx, c in enumerate(all_cands):
+            csa_tuple = _csa_tuple(c)
+            is_target = idx in target_indices or bool(c.get("is_ground_truth", False))
+            explicit_target_seen = explicit_target_seen or is_target
+
+            if is_target:
+                current = target_by_csa.get(csa_tuple)
+                if current is None or _score(c) > _score(current):
+                    target_by_csa[csa_tuple] = c
             else:
-                score = float(c.get("score", 0.0))
-                if csa_tuple not in competing_csa_best or score > float(competing_csa_best[csa_tuple].get("score", 0.0)):
+                current = competing_csa_best.get(csa_tuple)
+                if current is None or _score(c) > _score(current):
                     competing_csa_best[csa_tuple] = c
 
-        cands = []
-        if gt_cand is not None:
-            cands.append(gt_cand[1])
-            gt_csa = gt_cand[0]
-            if gt_csa in competing_csa_best:
-                del competing_csa_best[gt_csa]
-        cands.extend(competing_csa_best.values())
-        if not cands and raw_cands:
-            cands = raw_cands[:1]
+        # Fallback for old/experimental payloads without per-candidate target
+        # flags: use an explicit CSA if one was stored, otherwise retain the
+        # first candidate as a graph placeholder but leave it non-target.
+        if not explicit_target_seen:
+            gt_csa_raw = gt_dict.get("csa_key") or gt_dict.get("csa")
+            gt_subclass = str(
+                gt_dict.get("subclass_name")
+                or gt_dict.get("subclass")
+                or s.get("gt_subclass")
+                or ""
+            ).strip().lower()
+            if gt_csa_raw:
+                try:
+                    gt_csa_tuple = tuple(gt_csa_raw)
+                    gt_csa_tuple = (
+                        CLASS_SYNONYMS.get(str(gt_csa_tuple[0]), str(gt_csa_tuple[0])),
+                        str(gt_csa_tuple[1]).strip().lower(),
+                        normalize_adduct(str(gt_csa_tuple[2])),
+                    )
+                    if gt_csa_tuple in competing_csa_best:
+                        target_by_csa[gt_csa_tuple] = competing_csa_best.pop(gt_csa_tuple)
+                except (TypeError, ValueError, IndexError):
+                    pass
+            elif gt_subclass:
+                for csa_tuple, c in competing_csa_best.items():
+                    if csa_tuple[0] == norm_gt_cls and csa_tuple[1] == gt_subclass:
+                        target_by_csa[csa_tuple] = c
+                        del competing_csa_best[csa_tuple]
+                        break
+
+        target_csa_keys = set(target_by_csa)
+        cands = list(target_by_csa.values())
+        # Keep the hardest competitor from every remaining CSA, then apply the
+        # graph budget.  Targets are ordered first so they survive the budget.
+        remaining = sorted(
+            ((k, v) for k, v in competing_csa_best.items() if k not in target_by_csa),
+            key=lambda kv: _score(kv[1]),
+            reverse=True,
+        )
+        cands.extend(c for _, c in remaining)
+        cands = cands[:max_cands_per_spec]
+        if not cands and all_cands:
+            cands = all_cands[:1]
 
         spec_targets_csa = []
         spec_targets_mol = []
@@ -499,21 +551,28 @@ def collate_fullgraph_batch(
                     elif cand_name.lower() == str(gt_dict.get("name", "")).strip().lower():
                         is_mol_gt = True
 
-            # 2. CSA match
-            is_csa_gt = False
-            if bool(c.get("is_ground_truth", False)):
-                is_csa_gt = True
-            elif norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
-                adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
-                if adduct_match:
-                    gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
-                    cand_sub = str(c.get("subclass_key") or "").strip().lower()
-                    if gt_sub and cand_sub and gt_sub != norm_gt_cls:
-                        sub_match = (gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub)
-                    else:
-                        sub_match = True
-                    if sub_match:
-                        is_csa_gt = True
+            # 2. CSA match.  When explicit per-candidate targets exist, use
+            # exactly the target CSA representatives selected above.  The old
+            # class+adduct fallback is retained only for truly unlabeled inputs;
+            # applying it to labeled data marks sibling subclasses as GT.
+            csa_compare = (norm_cand_cls, str(csa_k[1]).strip().lower(), cand_adduct)
+            if explicit_target_seen or target_csa_keys:
+                is_csa_gt = csa_compare in target_csa_keys
+            else:
+                is_csa_gt = False
+                if bool(c.get("is_ground_truth", False)):
+                    is_csa_gt = True
+                elif norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
+                    adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
+                    if adduct_match:
+                        gt_sub = str(gt_dict.get("subclass_name") or gt_dict.get("subclass") or "").strip().lower()
+                        cand_sub = str(c.get("subclass_key") or "").strip().lower()
+                        if gt_sub and cand_sub and gt_sub != norm_gt_cls:
+                            sub_match = (gt_sub == cand_sub or cand_sub in gt_sub or gt_sub in cand_sub)
+                        else:
+                            sub_match = True
+                        if sub_match:
+                            is_csa_gt = True
 
             # 3. Class match (Legacy permissive)
             is_cls_gt = (norm_cand_cls == norm_gt_cls) if norm_gt_cls else bool(c.get("is_ground_truth", False))
