@@ -12,6 +12,7 @@ Constructs complete CandidateGraphBatch with:
 """
 from __future__ import annotations
 
+import math
 import re
 from typing import Any, Dict, List, Set, Tuple
 import torch
@@ -208,6 +209,8 @@ def collate_fullgraph_batch(
         if not norm_gt_cls and gt_cls_p:
             norm_gt_cls = CLASS_SYNONYMS.get(gt_cls_p, gt_cls_p)
         gt_sub = str(gt_dict.get("subclass_name") or "").strip().lower()
+        source_tier = str(s.get("annotation_level") or "").strip()
+        gt_candidate_uids = set(s.get("gt_candidate_uids") or [])
 
         # CSA-only hard-negative representative selection.
         #
@@ -220,6 +223,7 @@ def collate_fullgraph_batch(
         # For every non-target CSA keep the highest-scoring candidate.  A
         # target CSA is never represented by a non-target candidate.
         all_cands = s.get("candidates", [])
+        candidate_source_index = {id(c): idx for idx, c in enumerate(all_cands)}
         target_indices = {
             int(i)
             for i in s.get("target_indices", [])
@@ -311,6 +315,7 @@ def collate_fullgraph_batch(
         for c_i, c in enumerate(cands):
             g_idx = len(cand_uids)
             c_uid = f"{s['spectrum_uid']}_{c_i}"
+            source_i = candidate_source_index.get(id(c))
             cand_uids.append(c_uid)
             graph_to_spectrum.append(b_idx)
 
@@ -411,9 +416,9 @@ def collate_fullgraph_batch(
                 # Match edges: P -> F (type 0) and F -> P (type 1)
                 m_attr_idx = len(raw_match_attrs)
                 if legacy_mode:
-                    raw_match_attrs.append([f_int, 0.0])
+                    raw_match_attrs.append([f_int, 0.0, 0.0, 0.0, 0.0, 0.0])
                 else:
-                    # Normalized mass error [signed_ppm / tol, abs_ppm / tol, is_missing]
+                    # Normalized mass error [signed_ppm / tol, abs_ppm / tol]
                     if theo_matched > 0.0:
                         diff_ppm = (f_mz - theo_matched) / max(theo_matched, 1.0) * 1e6
                         tol_p = 35.0
@@ -422,7 +427,19 @@ def collate_fullgraph_batch(
                     else:
                         e_signed = 0.0
                         e_abs = 0.0
-                    raw_match_attrs.append([e_signed, e_abs, 0.0])
+
+                    # Physical Peak Intensity features:
+                    # 1. Linear relative intensity to base peak [0, 1]
+                    rel_int = min(1.0, max(0.0, f_int / max(max_p_int, 1e-6)))
+                    # 2. Log-scaled relative intensity capturing 4 orders of dynamic range [0, 1]
+                    log_rel_int = math.log10(1.0 + 1000.0 * rel_int) / 3.000434  # log10(1001)/3 -> [0, 1]
+                    # 3. Fraction of total spectrum ion current (TIC ratio) [0, 1]
+                    tic_frac = min(1.0, max(0.0, f_int / max(total_spec_tic, 1e-6)))
+                    # 4. Base peak indicator flag
+                    is_base = 1.0 if (p_idx == base_peak_idx) else 0.0
+
+                    # 6D Match Edge Feature: [signed_ppm, abs_ppm, log_rel_int, rel_int, tic_frac, is_base]
+                    raw_match_attrs.append([e_signed, e_abs, log_rel_int, rel_int, tic_frac, is_base])
 
                 edge_src.append(p_node)
                 edge_dst.append(f_node)
@@ -539,14 +556,19 @@ def collate_fullgraph_batch(
             c_cls_p, c_c, c_u, c_chains = parse_lipid_species(cand_name)
             cand_adduct = normalize_adduct(str(c.get("adduct", "")))
 
-            # 1. Molecular match
+            # 1. Molecular match.  A total C/U match is never a molecular
+            # target: sum-composition and partial-chain samples may only carry
+            # CSA/sum constraints until direct chain evidence is available.
             is_mol_gt = False
-            if norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
+            is_explicit_target = (
+                (source_i is not None and source_i in target_indices)
+                or bool(c.get("is_ground_truth", False))
+                or (str(c.get("candidate_uid") or "") in gt_candidate_uids)
+            )
+            if source_tier == "molecular_species" and is_explicit_target and norm_cand_cls and norm_gt_cls and norm_cand_cls == norm_gt_cls:
                 adduct_match = (not gt_adduct or not cand_adduct or cand_adduct == gt_adduct)
                 if adduct_match:
                     if gt_chains and c_chains and gt_chains == c_chains:
-                        is_mol_gt = True
-                    elif gt_c > 0 and c_c == gt_c and c_u == gt_u:
                         is_mol_gt = True
                     elif cand_name.lower() == str(gt_dict.get("name", "")).strip().lower():
                         is_mol_gt = True
@@ -630,7 +652,7 @@ def collate_fullgraph_batch(
         edge_src=torch.tensor(edge_src, dtype=torch.long) if edge_src else torch.zeros(0, dtype=torch.long),
         edge_dst=torch.tensor(edge_dst, dtype=torch.long) if edge_dst else torch.zeros(0, dtype=torch.long),
         edge_type=torch.tensor(edge_type, dtype=torch.long) if edge_type else torch.zeros(0, dtype=torch.long),
-        edge_raw_match_attr=torch.tensor(raw_match_attrs, dtype=torch.float32) if raw_match_attrs else torch.zeros((0, 3 if not legacy_mode else 2), dtype=torch.float32),
+        edge_raw_match_attr=torch.tensor(raw_match_attrs, dtype=torch.float32) if raw_match_attrs else torch.zeros((0, 6), dtype=torch.float32),
         edge_raw_parent_attr=parent_attr_tensor,
         edge_raw_chain_attr=torch.tensor(raw_chain_attrs, dtype=torch.float32) if raw_chain_attrs else torch.zeros((0, 2), dtype=torch.float32),
         edge_attr_idx=torch.tensor(edge_attr_idx, dtype=torch.long) if edge_attr_idx else torch.zeros(0, dtype=torch.long),
@@ -656,68 +678,5 @@ def collate_fullgraph_batch(
         "molecular_targets_per_spectrum": molecular_targets_per_spec,
         "csa_targets_per_spectrum": csa_targets_per_spec,
         "class_targets_per_spectrum": class_targets_per_spec,
-        "spectrum_uids": [s["spectrum_uid"] for s in batch_samples],
-    }
-
-    G = len(cand_uids)
-    num_nodes = global_node_offset
-
-    # Prepare Parent mass Fourier embeddings
-    if raw_parent_attrs:
-        parent_dms = torch.cat(raw_parent_attrs, dim=0)
-        parent_attr_tensor = _FOURIER_ENC(parent_dms)
-    else:
-        parent_attr_tensor = torch.zeros((0, 32), dtype=torch.float32)
-
-    gb = CandidateGraphBatch(
-        num_graphs=G,
-        candidate_uid=cand_uids,
-        csa_keys=csa_keys,
-        graph_to_csa=torch.tensor(graph_to_csa, dtype=torch.long),
-        csa_to_spectrum=torch.tensor(csa_to_spectrum, dtype=torch.long),
-        graph_to_spectrum=torch.tensor(graph_to_spectrum, dtype=torch.long),
-        baseline_final_scores=torch.tensor(baseline_scores, dtype=torch.float32),
-        baseline_orders=torch.zeros(G, dtype=torch.long),
-        graph_neural_valid=torch.tensor(cand_neural_valids, dtype=torch.bool),
-        graph_match_valid=torch.tensor(cand_neural_valids, dtype=torch.bool),
-        evidence_vec=torch.tensor(cand_evidence_vectors, dtype=torch.float32),
-        num_nodes=num_nodes,
-        node_type=torch.tensor(node_types, dtype=torch.long) if node_types else torch.zeros(0, dtype=torch.long),
-        node_graph_index=torch.tensor(node_graph_indices, dtype=torch.long) if node_graph_indices else torch.zeros(0, dtype=torch.long),
-        peak_global_peak_idx=torch.tensor(peak_globals, dtype=torch.long) if peak_globals else torch.zeros(0, dtype=torch.long),
-        peak_node_idx=torch.tensor(peak_node_indices, dtype=torch.long) if peak_node_indices else torch.zeros(0, dtype=torch.long),
-        frag_mz=torch.tensor(frag_mz, dtype=torch.float64) if frag_mz else torch.zeros(0, dtype=torch.float64),
-        frag_delta=torch.tensor(frag_delta, dtype=torch.float64) if frag_delta else torch.zeros(0, dtype=torch.float64),
-        frag_charge=torch.tensor(frag_charge, dtype=torch.long) if frag_charge else torch.zeros(0, dtype=torch.long),
-        frag_node_idx=torch.tensor(frag_node_indices, dtype=torch.long) if frag_node_indices else torch.zeros(0, dtype=torch.long),
-        frag_chem_attr=torch.tensor(frag_chem_attr, dtype=torch.float32) if frag_chem_attr else torch.zeros((0, 12), dtype=torch.float32),
-        chain_node_idx=torch.tensor(chain_node_indices, dtype=torch.long) if chain_node_indices else torch.zeros(0, dtype=torch.long),
-        chain_chem_attr=torch.tensor(chain_chem_attr, dtype=torch.float32) if chain_chem_attr else torch.zeros((0, 10), dtype=torch.float32),
-        edge_src=torch.tensor(edge_src, dtype=torch.long) if edge_src else torch.zeros(0, dtype=torch.long),
-        edge_dst=torch.tensor(edge_dst, dtype=torch.long) if edge_dst else torch.zeros(0, dtype=torch.long),
-        edge_type=torch.tensor(edge_type, dtype=torch.long) if edge_type else torch.zeros(0, dtype=torch.long),
-        edge_raw_match_attr=torch.tensor(raw_match_attrs, dtype=torch.float32) if raw_match_attrs else torch.zeros((0, 2), dtype=torch.float32),
-        edge_raw_parent_attr=parent_attr_tensor,
-        edge_raw_chain_attr=torch.tensor(raw_chain_attrs, dtype=torch.float32) if raw_chain_attrs else torch.zeros((0, 2), dtype=torch.float32),
-        edge_attr_idx=torch.tensor(edge_attr_idx, dtype=torch.long) if edge_attr_idx else torch.zeros(0, dtype=torch.long),
-        cand_matched_peak_indices=cand_matched_peaks,
-    )
-
-    target_csa_mask = torch.zeros(len(csa_keys), dtype=torch.bool)
-    for targets in target_indices_per_spectrum:
-        for t in targets:
-            if 0 <= t < len(csa_keys):
-                target_csa_mask[t] = True
-
-    return {
-        "precursor_mz": precursor_mz,
-        "polarity": polarity,
-        "peak_mz": peak_mz,
-        "peak_intensity": peak_int,
-        "peak_mask": peak_mask,
-        "graph_batch": gb,
-        "csa_baselines": torch.tensor(csa_baselines, dtype=torch.float64),
-        "target_indices_per_spectrum": target_indices_per_spectrum,
-        "target_csa_mask": target_csa_mask,
         "spectrum_uids": [s["spectrum_uid"] for s in batch_samples],
     }

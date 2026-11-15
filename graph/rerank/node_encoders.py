@@ -120,13 +120,14 @@ class ChainNodeEncoder(nn.Module):
 class EdgeEncoders(nn.Module):
     """Relation-specific encoders mapping raw edge features to unified 32D embeddings."""
 
-    def __init__(self, edge_dim: int = 32) -> None:
+    def __init__(self, edge_dim: int = 32, match_raw_dim: int = 6) -> None:
         super().__init__()
         self.edge_dim = edge_dim
+        self.match_raw_dim = match_raw_dim
 
-        # MATCH raw: 3D ppm [signed_ppm/tol, abs_ppm/tol, is_missing]
+        # MATCH raw: 6D physical features [signed_ppm/tol, abs_ppm/tol, log_rel_int, rel_int, tic_frac, is_base]
         self.match_encoder = nn.Sequential(
-            nn.Linear(3, edge_dim),
+            nn.Linear(match_raw_dim, edge_dim),
             nn.GELU(),
             nn.Linear(edge_dim, edge_dim),
         )
@@ -147,7 +148,7 @@ class EdgeEncoders(nn.Module):
 
     def encode_edges(
         self,
-        raw_match: Tensor,   # [Em, 3] (or [Em, 2] for backward compatibility)
+        raw_match: Tensor,   # [Em, 6] (or [Em, 3]/[Em, 2] for backward compatibility)
         raw_parent: Tensor,  # [Ep, 32]
         raw_chain: Tensor,   # [Ec, 2]
         edge_type: LongTensor,
@@ -158,10 +159,13 @@ class EdgeEncoders(nn.Module):
         if E == 0:
             return torch.zeros((0, self.edge_dim), dtype=torch.float32, device=edge_type.device)
 
-        # Backward compatibility: if raw_match is 2D, append is_missing = 0.0
-        if raw_match.numel() > 0 and raw_match.shape[-1] == 2:
-            pad = torch.zeros((*raw_match.shape[:-1], 1), dtype=raw_match.dtype, device=raw_match.device)
-            raw_match = torch.cat([raw_match, pad], dim=-1)
+        # Backward compatibility: if raw_match has < 6 dims, pad with zeros; if > 6, slice
+        if raw_match.numel() > 0:
+            if raw_match.shape[-1] < self.match_raw_dim:
+                pad = torch.zeros((*raw_match.shape[:-1], self.match_raw_dim - raw_match.shape[-1]), dtype=raw_match.dtype, device=raw_match.device)
+                raw_match = torch.cat([raw_match, pad], dim=-1)
+            elif raw_match.shape[-1] > self.match_raw_dim:
+                raw_match = raw_match[..., :self.match_raw_dim]
 
         # Encode type-specific pools
         m_emb = self.match_encoder(raw_match) if raw_match.numel() > 0 else torch.zeros((0, self.edge_dim), device=edge_type.device)
